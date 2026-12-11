@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+# AGENTS
+
+- Clinical score formulas live in src/lib/calculos.ts with tests in src/test/calculos.test.ts — keeps medical logic verifiable.
