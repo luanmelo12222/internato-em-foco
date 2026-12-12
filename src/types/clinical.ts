@@ -144,7 +144,7 @@ export const AREAS: AreaMeta[] = [
     id: "upa",
     label: "UPA / Pronto Socorro",
     shortLabel: "UPA / PS",
-    subtitle: "Ficha Verde completa — analgesia, Dengue, TB e condutas",
+    subtitle: "Ficha Verde + Guia da UPA 2026 completos (165 condutas)",
     badgeClass:
       "bg-orange-500/12 text-orange-700 border-orange-500/25 dark:bg-orange-400/15 dark:text-orange-300 dark:border-orange-400/25",
     accentClass: "border-l-orange-500",
@@ -166,7 +166,7 @@ export const AREAS: AreaMeta[] = [
     id: "pediatria",
     label: "Pediatria",
     shortLabel: "Pediatria",
-    subtitle: "Doses automáticas por peso (kg) em mL e gotas",
+    subtitle: "PS Pediatria Ficha Verde à Vermelha + doses por peso (kg)",
     badgeClass:
       "bg-amber-500/12 text-amber-800 border-amber-500/25 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/25",
     accentClass: "border-l-amber-500",
@@ -177,7 +177,7 @@ export const AREAS: AreaMeta[] = [
     id: "ubs",
     label: "UBS / MFC",
     shortLabel: "UBS",
-    subtitle: "Atenção primária, crônicos e demanda espontânea",
+    subtitle: "UBS de Bolso 2026 completo — família, criança, adulto e saúde mental",
     badgeClass:
       "bg-emerald-500/12 text-emerald-700 border-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/25",
     accentClass: "border-l-emerald-600",

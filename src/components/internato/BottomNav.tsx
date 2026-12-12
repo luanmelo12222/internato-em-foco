@@ -34,7 +34,7 @@ const ITEMS: {
   icon: typeof BookOpen;
 }[] = [
   { id: "inicio", label: "Início", desc: "Especialidades e favoritos", icon: BookOpen },
-  { id: "buscar", label: "Buscar", desc: "Busca em 540+ protocolos", icon: Search },
+  { id: "buscar", label: "Buscar", desc: "Busca em 840+ protocolos", icon: Search },
   { id: "modelos", label: "Modelos", desc: "Evolução e IA anti-alucinação", icon: FileText },
   { id: "calculadoras", label: "Calculadoras", desc: "Doses, escores e SSVV", icon: Calculator },
 ];

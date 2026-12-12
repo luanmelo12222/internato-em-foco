@@ -2,9 +2,11 @@ import clinicaRaw from "./clinica.json";
 import goRaw from "./go.json";
 import dermatoRaw from "./dermato.json";
 import upaRaw from "./upa.json";
+import guiaUpaRaw from "./guia-upa.json";
 import salaVermelhaRaw from "./sala-vermelha.json";
+import ubsRaw from "./ubs.json";
+import pediatriaRaw from "./pediatria.json";
 import referenceRaw from "./reference.json";
-import { STARTER_PROTOCOLS } from "@/data/starter-data";
 import type {
   MedicalAbbreviation,
   Protocol,
@@ -15,24 +17,31 @@ const clinicaProtocols = clinicaRaw as Protocol[];
 const goProtocols = goRaw as Protocol[];
 const dermatoProtocols = dermatoRaw as Protocol[];
 const upaProtocols = upaRaw as Protocol[];
+const guiaUpaProtocols = guiaUpaRaw as Protocol[];
 const salaVermelhaProtocols = salaVermelhaRaw as Protocol[];
-
-// Mantém protocolos iniciais de Pediatria (com fórmulas automáticas por peso kg) e UBS
-const baseUbsAndPediatria = STARTER_PROTOCOLS.filter(
-  (p) => p.area === "ubs" || p.area === "pediatria",
-);
+const ubsProtocols = ubsRaw as Protocol[];
+const pediatriaProtocols = pediatriaRaw as Protocol[];
 
 /**
- * Catálogo completo embutido offline (543 protocolos extraídos integralmente dos 5 PDFs
- * + protocolos interativos por peso de Pediatria e UBS).
+ * Catálogo completo embutido offline com TODOS os 8 PDFs (842 protocolos clínicos):
+ * 1. Receituário de Clínica Médica (200 receitas)
+ * 2. Receituário de Ginecologia & Obstetrícia (120 receitas)
+ * 3. Receituário de Dermatologia Clínica (120 receitas)
+ * 4. UBS de Bolso — Médicos do Futuro 2026 (120 protocolos)
+ * 5. Prescrição no PS — Ficha Verde Adulto (43 protocolos)
+ * 6. Guia da UPA 2026 — Médicos do Futuro (122 protocolos)
+ * 7. Prescrição no PS — Ficha Amarela/Vermelha Adulto (60 protocolos + DVA/IOT + Siglas)
+ * 8. Prescrição no PS — Pediatria Ficha Verde à Vermelha (57 protocolos com cálculo por peso)
  */
 export const FULL_CATALOG_PROTOCOLS: Protocol[] = [
   ...clinicaProtocols,
+  ...ubsProtocols,
+  ...pediatriaProtocols,
   ...goProtocols,
   ...dermatoProtocols,
   ...upaProtocols,
+  ...guiaUpaProtocols,
   ...salaVermelhaProtocols,
-  ...baseUbsAndPediatria,
 ];
 
 export const QUICK_GUIDES: QuickGuideSection[] = (

@@ -8,9 +8,9 @@ import {
 } from "@/data/catalog";
 import { AREAS } from "@/types/clinical";
 
-describe("Catálogo clínico completo dos 5 PDFs", () => {
-  it("contém todos os protocolos esperados de cada PDF e cobre as 7 grandes áreas", () => {
-    expect(FULL_CATALOG_PROTOCOLS.length).toBeGreaterThanOrEqual(540);
+describe("Catálogo clínico completo dos 8 PDFs", () => {
+  it("contém todos os protocolos esperados de cada um dos 8 PDFs e cobre as 7 grandes áreas", () => {
+    expect(FULL_CATALOG_PROTOCOLS.length).toBeGreaterThanOrEqual(840);
 
     const byArea = new Map<string, number>();
     for (const p of FULL_CATALOG_PROTOCOLS) {
@@ -20,7 +20,9 @@ describe("Catálogo clínico completo dos 5 PDFs", () => {
     expect(byArea.get("clinica")).toBe(200);
     expect(byArea.get("go")).toBe(120);
     expect(byArea.get("dermato")).toBe(120);
-    expect(byArea.get("upa")).toBeGreaterThanOrEqual(40);
+    expect(byArea.get("ubs")).toBeGreaterThanOrEqual(120);
+    expect(byArea.get("pediatria")).toBeGreaterThanOrEqual(55);
+    expect(byArea.get("upa")).toBeGreaterThanOrEqual(160);
     expect(byArea.get("sala_vermelha")).toBeGreaterThanOrEqual(55);
 
     for (const area of AREAS) {
@@ -28,10 +30,12 @@ describe("Catálogo clínico completo dos 5 PDFs", () => {
     }
   });
 
-  it("não contém dados pessoais ou marcas d'água de comprador nos protocolos", () => {
+  it("não contém dados pessoais, marcas d'água ou rodapés promocionais nos protocolos", () => {
     const serialized = JSON.stringify(FULL_CATALOG_PROTOCOLS);
     expect(serialized).not.toContain("02397299275");
     expect(serialized).not.toContain("Marcos -");
+    expect(serialized).not.toContain("Não Compre Drive");
+    expect(serialized).not.toContain("NUNCA COMPRE DRIVE");
   });
 
   it("garante integridade estrutural (id, slug único, título e prescrição) em todos os protocolos", () => {

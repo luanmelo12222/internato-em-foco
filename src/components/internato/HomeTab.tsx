@@ -466,7 +466,7 @@ export function HomeTab({
               Internato de Bolso
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-white/80 sm:text-base">
-              Receituários completos de Clínica Médica, G.O., Dermatologia, UPA e Sala Vermelha — tudo estruturado para o plantão e 100% offline.
+              Todos os 8 manuais completos: UBS de Bolso, Clínica Médica, Pediatria PS, G.O., Dermatologia, Guia da UPA, Ficha Verde e Sala Vermelha — 100% offline.
             </p>
           </div>
 

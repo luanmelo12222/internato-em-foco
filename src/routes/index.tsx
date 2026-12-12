@@ -49,13 +49,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Consulta rápida em 10 segundos no plantão e ambulatório: 540+ protocolos clínicos completos, doses pediátricas por peso, modelos de evolução com IA e calculadoras offline.",
+          "Consulta rápida em 10 segundos no plantão e ambulatório: 840+ protocolos clínicos completos dos 8 manuais, doses pediátricas por peso, modelos de evolução com IA e calculadoras offline.",
       },
       { property: "og:title", content: "Internato de Bolso" },
       {
         property: "og:description",
         content:
-          "540+ protocolos clínicos completos, modelos com IA e calculadoras offline para o internato médico.",
+          "840+ protocolos clínicos completos, modelos com IA e calculadoras offline para o internato médico.",
       },
       { property: "og:type", content: "website" },
     ],
