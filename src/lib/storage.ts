@@ -6,11 +6,13 @@ import type { AreaId, ClinicalTemplate, Protocol } from "@/types/clinical";
 
 const KEYS = {
   protocolsCache: "internato_bolso_v2_protocols",
-  templatesCache: "internato_bolso_v2_templates",
+  templatesCache: "internato_bolso_v3_templates",
   favoriteProtocols: "internato_bolso_v1_favorite_protocols",
   currentRotation: "internato_bolso_v1_current_rotation",
   theme: "internato_bolso_v1_theme",
   recentProtocols: "internato_bolso_v1_recent_protocols",
+  protocolNotes: "internato_bolso_v1_protocol_notes",
+  iosInstallDismissed: "internato_bolso_v1_ios_install_dismissed",
 } as const;
 
 function hasStorage(): boolean {
@@ -96,4 +98,35 @@ export function pushRecentProtocolId(id: string): string[] {
   const next = [id, ...prev].slice(0, 8);
   writeJson(KEYS.recentProtocols, next);
   return next;
+}
+
+/** Anotações pessoais de estudo/preferência do preceptor por protocolo (100% local, sem dados de pacientes) */
+export function getProtocolNote(protocolId: string): string {
+  const all = readJson<Record<string, string>>(KEYS.protocolNotes, {});
+  return all[protocolId] ?? "";
+}
+
+export function setProtocolNote(protocolId: string, note: string): void {
+  const all = readJson<Record<string, string>>(KEYS.protocolNotes, {});
+  const trimmed = note.trim();
+  if (!trimmed) {
+    delete all[protocolId];
+  } else {
+    all[protocolId] = note;
+  }
+  writeJson(KEYS.protocolNotes, all);
+}
+
+export function getIosInstallDismissed(): boolean {
+  if (!hasStorage()) return true;
+  return window.localStorage.getItem(KEYS.iosInstallDismissed) === "1";
+}
+
+export function setIosInstallDismissed(): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.setItem(KEYS.iosInstallDismissed, "1");
+  } catch {
+    // Ignora falha em navegação privada
+  }
 }

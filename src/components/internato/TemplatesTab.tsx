@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -7,10 +7,13 @@ import {
   Eraser,
   FileText,
   Loader2,
+  Mic,
+  MicOff,
   Plus,
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  Target,
   Trash2,
   WifiOff,
 } from "lucide-react";
@@ -76,6 +79,84 @@ export function TemplatesTab({
   const [aiResult, setAiResult] = useState("");
   const [isFillingAi, setIsFillingAi] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isDictating, setIsDictating] = useState(false);
+  const manualTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+
+  const jumpToNextPlaceholder = () => {
+    const el = manualTextareaRef.current;
+    if (!el) return;
+    const token = "[PREENCHER]";
+    const upperText = manualText.toUpperCase();
+    const startSearch = el.selectionEnd ?? 0;
+    let idx = upperText.indexOf(token, startSearch);
+    if (idx === -1) idx = upperText.indexOf(token, 0);
+    if (idx === -1) {
+      toast.success("Todos os [PREENCHER] já foram preenchidos!");
+      return;
+    }
+    el.focus();
+    el.setSelectionRange(idx, idx + token.length);
+  };
+
+  const toggleVoiceDictation = () => {
+    if (typeof window === "undefined") return;
+    if (isDictating && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setIsDictating(false);
+      return;
+    }
+
+    type SpeechRecognitionCtor = new () => {
+      lang: string;
+      continuous: boolean;
+      interimResults: boolean;
+      onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+      onerror: (() => void) | null;
+      onend: (() => void) | null;
+      start: () => void;
+      stop: () => void;
+    };
+
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    const Rec = win.SpeechRecognition ?? win.webkitSpeechRecognition;
+    if (!Rec) {
+      toast.error("Ditado por voz não suportado neste navegador. Use o microfone do teclado do iPhone.");
+      return;
+    }
+
+    const rec = new Rec();
+    rec.lang = "pt-BR";
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.onresult = (event) => {
+      let chunk = "";
+      for (let i = 0; i < event.results.length; i += 1) {
+        const res = event.results[i];
+        if (res?.[0]?.transcript) {
+          chunk += `${res[0].transcript} `;
+        }
+      }
+      if (chunk.trim()) {
+        setRawNotes((prev) => `${prev ? `${prev.trim()} ` : ""}${chunk.trim()}`);
+      }
+    };
+    rec.onerror = () => {
+      setIsDictating(false);
+      toast.error("Não foi possível captar áudio. Verifique permissão do microfone.");
+    };
+    rec.onend = () => {
+      setIsDictating(false);
+    };
+
+    recognitionRef.current = rec;
+    setIsDictating(true);
+    rec.start();
+    toast.info("Ditado ativo em pt-BR — fale os achados clínicos.");
+  };
 
   // Estado do modal "+ Novo Modelo"
   const [newOpen, setNewOpen] = useState(false);
@@ -284,13 +365,21 @@ export function TemplatesTab({
                   Edite diretamente abaixo e copie em 1 clique — funciona sem internet.
                 </span>
                 {manualPending > 0 && (
-                  <Badge variant="outline" className="border-amber-300 bg-amber-50 text-[11px] text-amber-900">
-                    {manualPending} [PREENCHER] restante(s)
-                  </Badge>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={jumpToNextPlaceholder}
+                    className="h-7 gap-1.5 rounded-lg border-amber-400/60 bg-amber-500/10 px-2.5 text-[11px] font-semibold text-amber-800 hover:bg-amber-500/20 dark:text-amber-200"
+                  >
+                    <Target className="h-3 w-3" />
+                    Próximo [PREENCHER] ({manualPending})
+                  </Button>
                 )}
               </div>
 
               <Textarea
+                ref={manualTextareaRef}
                 value={manualText}
                 onChange={(e) =>
                   setManualText(
@@ -341,10 +430,29 @@ export function TemplatesTab({
 
             {/* MODO PREENCHER COM IA */}
             <TabsContent value="ia" className="mt-4 space-y-4">
-              <div className="space-y-2 rounded-xl border bg-card p-3.5 shadow-2xs">
-                <Label htmlFor="ai-notes" className="text-sm font-semibold">
-                  Anotações brutas ou ditadas por voz do atendimento
-                </Label>
+              <div className="space-y-2 rounded-2xl border bg-card p-3.5 shadow-2xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label htmlFor="ai-notes" className="text-sm font-semibold">
+                    Anotações brutas ou ditadas por voz
+                  </Label>
+                  <Button
+                    type="button"
+                    variant={isDictating ? "destructive" : "outline"}
+                    size="sm"
+                    onClick={toggleVoiceDictation}
+                    className="h-7 gap-1.5 rounded-lg px-2.5 text-xs"
+                  >
+                    {isDictating ? (
+                      <>
+                        <MicOff className="h-3.5 w-3.5" /> Parar ditado
+                      </>
+                    ) : (
+                      <>
+                        <Mic className="h-3.5 w-3.5" /> Ditar (voz)
+                      </>
+                    )}
+                  </Button>
+                </div>
                 <Textarea
                   id="ai-notes"
                   rows={5}

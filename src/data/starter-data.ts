@@ -239,6 +239,140 @@ Condutas já realizadas no PS: [PREENCHER]
 9. CUIDADOS ESPECÍFICOS:
 - Cabeceira elevada 30–45° | Controle de diurese | Comunicar alterações de SSVV`,
   },
+  {
+    id: "starter-ped-anamnese-ef",
+    slug: "anamnese-exame-fisico-pediatria",
+    area: "pediatria",
+    category: "soap",
+    title: "Anamnese + Exame Físico Pediátrico (PS / UBS)",
+    force_uppercase: false,
+    is_custom: false,
+    body: `# IDENTIFICAÇÃO PEDIÁTRICA
+Idade: [PREENCHER] | Peso: [PREENCHER] kg | Acompanhante: [PREENCHER]
+Comorbidades / Internações prévias: [PREENCHER]
+Alergias medicamentosas: [PREENCHER]
+Carteira vacinal: [PREENCHER]
+
+# SUBJETIVO
+QP / HMA: [PREENCHER]
+Aceitação alimentar / ingesta hídrica: [PREENCHER]
+Diurese (fraldas/dia) e evacuações: [PREENCHER]
+Medicações já administradas em casa (dose e horário): [PREENCHER]
+
+# EXAME FÍSICO
+SSVV: FC [PREENCHER] bpm | FR [PREENCHER] irpm | Tax [PREENCHER] °C | SpO2 [PREENCHER]% em AA | PA [PREENCHER] mmHg
+Geral: BEG, ativo e reativo, corado, hidratado (mucosas úmidas, turgor preservado, lágrimas presentes), acianótico, anictérico, eupneico em AA.
+Oroscopia: Sem hiperemia ou exsudato tonsilar, sem lesões em mucosa oral.
+Otoscopia: Membranas timpânicas translúcidas bilateralmente, sem abaulamento ou hiperemia.
+ACV: RCR 2T, BNF, sem sopros, pulsos cheios e simétricos, TEC < 2s.
+AR: MV+ bilateralmente, sem ruídos adventícios, sem tiragens, batimento de asa nasal ou gemência.
+ABD: Globoso/plano, flácido, RHA+, indolor à palpação, sem visceromegalias.
+Pele / Sinais meníngeos: Sem exantema ou petéquias. Rigidez de nuca ausente.
+
+# AVALIAÇÃO E CONDUTA
+HD: [PREENCHER] (CID-10: [PREENCHER])
+CD:
+- Prescrição calculada por peso: [PREENCHER]
+- Sinais de alarme orientados aos responsáveis (retorno imediato se piora da febre, esforço respiratório, prostração, vômitos incoercíveis ou recusa hídrica).`,
+  },
+  {
+    id: "starter-upa-politrauma-caps",
+    slug: "exame-fisico-politrauma-abcde-caps",
+    area: "upa",
+    category: "exame_fisico",
+    title: "Exame Físico de Politrauma (ABCDE — CAPS LOCK) — UPA / PS",
+    force_uppercase: true,
+    is_custom: false,
+    body: `ATENDIMENTO INICIAL AO TRAUMA (ABCDE):
+- A (VIA AEREA E COLUNA CERVICAL): VIA AEREA PERVIA, SEM CORPOS ESTRANHOS OU SANGUE EM CAVIDADE ORAL. COLUNA CERVICAL SEM DOR A PALPACAO / IMOBILIZADA: [PREENCHER].
+- B (RESPIRACAO E VENTILACAO): TORAX SIMETRICO, EXPANSIBILIDADE PRESERVADA, MURMURIO VESICULAR PRESENTE BILATERALMENTE, SEM RUIDOS ADVENTICIOS, SEM CREPITACAO OSSEA OU ENFISEMA SUBCUTANEO. FR [PREENCHER] IRPM | SPO2 [PREENCHER]%.
+- C (CIRCULACAO): HEMODINAMICAMENTE ESTAVEL, SEM SANGRAMENTOS ATIVOS EXTERNOS. PA [PREENCHER] MMHG | FC [PREENCHER] BPM | PULSOS PERIFERICOS CHEIOS E SIMETRICOS | TEC < 3S. ABDOME PLANO, FLACIDO, INDOLOR. PELVE ESTAVEL E INDOLOR A COMPRESSAO.
+- D (NEUROLOGICO): GLASGOW [PREENCHER], PUPILAS ISOCORICAS E FOTORREAGENTES, SEM DEFICITS FOCAIS.
+- E (EXPOSICAO E EXTREMIDADES): [PREENCHER]. AUSENCIA DE DEFORMIDADES OU FRATURAS EXPOSTAS, SENSIBILIDADE E MOTRICIDADE PRESERVADAS, FORCA GRAU V.
+
+EXAMES COMPLEMENTARES: [PREENCHER]
+CONDUTA: [PREENCHER]`,
+  },
+  {
+    id: "starter-upa-reavaliacao-caps",
+    slug: "evolucao-pos-medicacao-upa-caps",
+    area: "upa",
+    category: "evolucao",
+    title: "Reavaliação Pós-Medicação e Alta na UPA (CAPS LOCK)",
+    force_uppercase: true,
+    is_custom: false,
+    body: `REAVALIACAO CLINICA:
+PACIENTE EVOLUIU ESTAVEL, REFERINDO MELHORA SINTOMATICA APOS MEDICACAO REALIZADA NA UNIDADE, SEM NOVAS QUEIXAS OU INTERCORRENCIAS.
+NO MOMENTO: BOM ESTADO GERAL, GLASGOW 15, EUPNEICO EM AR AMBIENTE, HEMODINAMICAMENTE ESTAVEL.
+SSVV REAVALIACAO: PA [PREENCHER] MMHG | FC [PREENCHER] BPM | SPO2 [PREENCHER]% | TAX [PREENCHER] C.
+EXAMES: [PREENCHER].
+
+CONDUTA:
+- ALTA COM RECEITA AMBULATORIAL: [PREENCHER]
+- ORIENTACOES MEDICAS E SEGUIMENTO AMBULATORIAL NA UBS
+- ORIENTADO PACIENTE E ACOMPANHANTE QUANTO AOS SINAIS DE ALARME E RETORNO IMEDIATO SE PIORA CLINICA.`,
+  },
+  {
+    id: "starter-resumo-alta",
+    slug: "resumo-alta-hospitalar",
+    area: "clinica",
+    category: "evolucao",
+    title: "Resumo / Nota de Alta Hospitalar",
+    force_uppercase: false,
+    is_custom: false,
+    body: `# RESUMO DE ALTA HOSPITALAR
+Data da internação: [PREENCHER] | Data da alta: [PREENCHER]
+Diagnóstico principal: [PREENCHER] (CID-10: [PREENCHER])
+Diagnósticos secundários / Comorbidades: [PREENCHER]
+
+# RESUMO DA INTERNAÇÃO
+Motivo da admissão: [PREENCHER]
+Evolução clínica relevante e procedimentos: [PREENCHER]
+Antibioticoterapia realizada (com datas): [PREENCHER]
+Exames principais na internação e na alta: [PREENCHER]
+
+# CONDIÇÕES NA ALTA
+Estado geral: Estável, afebril, eupneico em ar ambiente, aceitando dieta VO.
+
+# PLANO PÓS-ALTA
+1. Receita de alta (medicações de uso contínuo + novas): [PREENCHER]
+2. Retorno ambulatorial / UBS em: [PREENCHER]
+3. Exames pendentes / a acompanhar: [PREENCHER]
+4. Sinais de alarme para retorno ao PS: [PREENCHER]`,
+  },
+  {
+    id: "starter-atestado-medico",
+    slug: "atestado-medico-padrao",
+    area: "geral",
+    category: "prescricao",
+    title: "Atestado Médico Padrão (com CID opcional)",
+    force_uppercase: false,
+    is_custom: false,
+    body: `ATESTADO MÉDICO
+
+Atesto, para os devidos fins, que o(a) paciente [PREENCHER] esteve sob meus cuidados médicos na data de [PREENCHER], necessitando de afastamento de suas atividades laborais/escolares por [PREENCHER] dia(s), a contar desta data, por motivo de doença.
+
+Autorizo a inclusão do código CID-10 neste atestado: [PREENCHER] (CID-10: [PREENCHER])
+Assinatura do paciente (se CID informado): _______________________________
+
+Local e data: [PREENCHER]
+Carimbo e CRM do médico responsável.`,
+  },
+  {
+    id: "starter-declaracao-comparecimento",
+    slug: "declaracao-comparecimento",
+    area: "geral",
+    category: "prescricao",
+    title: "Declaração de Comparecimento",
+    force_uppercase: false,
+    is_custom: false,
+    body: `DECLARAÇÃO DE COMPARECIMENTO
+
+Declaro, para os devidos fins, que [PREENCHER] compareceu a esta unidade de saúde no dia [PREENCHER], no período das [PREENCHER] às [PREENCHER] horas, para atendimento médico / acompanhamento de paciente.
+
+Local e data: [PREENCHER]
+Carimbo e CRM do médico responsável.`,
+  },
 ];
 
 /**

@@ -1,17 +1,27 @@
 import { describe, expect, it } from "vitest";
 import {
+  DVA_SPECS,
+  anionGap,
+  calcioCorrigido,
   calcularDoseFormula,
   calcularDosesPediatricas,
   cha2ds2va,
   cha2ds2vasc,
+  ckdEpi2021,
   classificaCha2ds2va,
   classificaImc,
   cockcroftGault,
   curb65,
+  dvaDoseParaMlHora,
+  dvaMlHoraParaDose,
   glasgow,
   hollidaySegar,
+  idadeGestacionalDpp,
   imc,
   parkland,
+  pesoPreditoVm,
+  pressaoArterialMedia,
+  sodioCorrigido,
 } from "../lib/calculos";
 
 describe("calculos clínicos", () => {
@@ -137,12 +147,55 @@ describe("calculos clínicos", () => {
     expect(dipirona.clampedByMax).toBe(false);
   });
 
-  it("calcularDosesPediatricas retorna Dipirona, Paracetamol, Ibuprofeno, Amoxicilina, Cefalexina e SRO", () => {
+  it("calcularDosesPediatricas retorna analgésicos, antibióticos, corticoides, antiemético e SRO", () => {
     const doses = calcularDosesPediatricas(15);
-    expect(doses.length).toBeGreaterThanOrEqual(10);
+    expect(doses.length).toBeGreaterThanOrEqual(15);
     const dipironaGotas = doses.find((d) => d.id === "dipirona-gotas");
     expect(dipironaGotas?.doseSummary).toContain("12 gotas");
+    const azitro = doses.find((d) => d.id === "azitromicina");
+    expect(azitro?.doseSummary).toContain("3.8 mL");
     const sroB = doses.find((d) => d.id === "sro-plano-b");
     expect(sroB?.doseSummary).toContain("750 a 1500 mL");
+  });
+
+  it("Drogas Vasoativas BIC (Noradrenalina e Vasopressina) bidirecional", () => {
+    const nora = DVA_SPECS.find((d) => d.id === "noradrenalina")!;
+    // 0,1 mcg/kg/min em 70 kg com conc 64 mcg/mL -> (0.1 * 70 * 60) / 64 = 6.5625 mL/h
+    const mlH = dvaDoseParaMlHora(nora, 0.1, 70);
+    expect(mlH).toBeCloseTo(6.56, 2);
+    expect(dvaMlHoraParaDose(nora, mlH, 70)).toBeCloseTo(0.1, 4);
+
+    const vaso = DVA_SPECS.find((d) => d.id === "vasopressina")!;
+    // 0,03 UI/min em 0,2 UI/mL -> 9 mL/h
+    expect(dvaDoseParaMlHora(vaso, 0.03, 70)).toBeCloseTo(9, 2);
+  });
+
+  it("Sódio corrigido, Ânion Gap, Cálcio corrigido e PAM", () => {
+    const na = sodioCorrigido(130, 500);
+    expect(na.katz16).toBeCloseTo(136.4, 2);
+    expect(na.hillier24).toBeCloseTo(139.6, 2);
+    expect(na.usarFatorAlto).toBe(true);
+
+    const ag = anionGap(140, 100, 18, 2.0);
+    expect(ag.ag).toBe(22);
+    expect(ag.agCorrigido).toBeCloseTo(27, 2);
+
+    expect(calcioCorrigido(7.5, 2.5)).toBeCloseTo(8.7, 2);
+    expect(pressaoArterialMedia(120, 60)).toBeCloseTo(80, 2);
+  });
+
+  it("Peso predito em VM (ARDSNet), CKD-EPI 2021 e Idade Gestacional/DPP", () => {
+    const vm = pesoPreditoVm(175, false);
+    expect(vm.pesoPreditoKg).toBeCloseTo(70.57, 1);
+    expect(vm.vt6Ml).toBeGreaterThanOrEqual(420);
+
+    const renal = ckdEpi2021(1.0, 50, false);
+    expect(renal.tfg).toBeGreaterThan(80);
+
+    const gest = idadeGestacionalDpp("2026-01-01", new Date(2026, 3, 11)); // 100 dias = 14s 2d
+    expect(gest?.semanas).toBe(14);
+    expect(gest?.dias).toBe(2);
+    expect(gest?.trimestre).toBe("2º trimestre");
+    expect(gest?.dppStr).toBe("08/10/2026");
   });
 });

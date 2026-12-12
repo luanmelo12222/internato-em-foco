@@ -1111,7 +1111,30 @@
     "red_flags": "• Dose: Utilize o “macete em gotas” abaixo. A dose é indicada por\n• contraindicada (superdosagem)",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 125–127). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Amoxicilina 250 mg/5 mL (50 mg/mL)",
+        "concentration_mg_per_ml": 50,
+        "mg_per_kg_per_day": 50,
+        "doses_per_day": 2,
+        "max_daily_dose_mg": 1000,
+        "unit": "mL",
+        "route": "VO",
+        "schedule_label": "12/12h por 10 dias",
+        "notes": "50 mg/kg/dia (máx 1 g/dia) para erradicação do Streptococcus pyogenes."
+      },
+      {
+        "drug": "Dipirona gotas 500 mg/mL",
+        "concentration_mg_per_ml": 500,
+        "drops_per_ml": 20,
+        "mg_per_kg_per_dose": 20,
+        "doses_per_day": 4,
+        "max_single_dose_mg": 1000,
+        "unit": "gotas",
+        "route": "VO",
+        "schedule_label": "6/6h se febre ou dor"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 125
   },
@@ -1454,7 +1477,18 @@
     "red_flags": "Avaliar Triângulo de Avaliação Pediátrica (aparência, trabalho respiratório e circulação). Acionar Sala Vermelha diante de instabilidade.",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 149–150). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Cefalexina 250 mg/5 mL (50 mg/mL)",
+        "concentration_mg_per_ml": 50,
+        "mg_per_kg_per_day": 50,
+        "doses_per_day": 4,
+        "max_daily_dose_mg": 2000,
+        "unit": "mL",
+        "route": "VO",
+        "schedule_label": "6/6h por 7 dias (se celulite associada ou febre)"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 149
   },
@@ -1741,7 +1775,29 @@
     "red_flags": "• Alocar o paciente em sala de emergência\n• Considerar sinais de complicação de SNC como alteração em pupilas e\n• Dose: Utilize o “macete em mL”. A dose é indicada por faixa de\n• Crianças entre 3 meses a 11 meses (ou <9kg), deve-se utilizar\n• ATENÇÃO: Midazolam ou Diazepam só devem ser administrados 2 vezes\n• escalonar terapêutica para os medicamentos de segunda linha\n• utilizado para uma realização de história clínica mais detalhada, permitindo",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 170–173). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Diazepam EV (crise > 5 min) — 5 mg/mL",
+        "concentration_mg_per_ml": 5,
+        "mg_per_kg_per_dose": 0.2,
+        "doses_per_day": 1,
+        "max_single_dose_mg": 10,
+        "unit": "mL",
+        "route": "EV lento",
+        "schedule_label": "0,2 mg/kg EV lento (máx 10 mg; ou Midazolam 0,2 mg/kg IM/IN)"
+      },
+      {
+        "drug": "Dipirona gotas 500 mg/mL (conforto pós-crise)",
+        "concentration_mg_per_ml": 500,
+        "drops_per_ml": 20,
+        "mg_per_kg_per_dose": 20,
+        "doses_per_day": 4,
+        "max_single_dose_mg": 1000,
+        "unit": "gotas",
+        "route": "VO",
+        "schedule_label": "6/6h se febre"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 170
   },
@@ -2213,7 +2269,19 @@
     "red_flags": "• Dose: Utilize o “macete em gotas”. A dose é indicada por faixa de\n• contraindicada (superdosagem)\n• Evitar nadar\n• Evitar inserir dispositivos no ouvido afetado, com ofones de ouvido",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 198–200). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Dipirona gotas 500 mg/mL (analgesia)",
+        "concentration_mg_per_ml": 500,
+        "drops_per_ml": 20,
+        "mg_per_kg_per_dose": 20,
+        "doses_per_day": 4,
+        "max_single_dose_mg": 1000,
+        "unit": "gotas",
+        "route": "VO",
+        "schedule_label": "6/6h se otalgia (associar gotas otológicas)"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 198
   },
@@ -2331,7 +2399,30 @@
     "red_flags": "• Utilizar poucas gotas ou até 1 mL em cada narina\n• Utilizar 5-10 mL em cada narina\n• Descongestionantes tópicos podem ser utilizados, porém optamos por não\n• Pode ser utilizado como sintomático para tose\n• Dose: Utilize o “macete em gotas”. A dose é indicada por faixa de\n• contraindicada (superdosagem)\n• Aplicar 5 a 10 mL de SF0,9% em cada narina. Utilizar seringa, frasco",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 205–207). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Dipirona gotas 500 mg/mL",
+        "concentration_mg_per_ml": 500,
+        "drops_per_ml": 20,
+        "mg_per_kg_per_dose": 20,
+        "doses_per_day": 4,
+        "max_single_dose_mg": 1000,
+        "unit": "gotas",
+        "route": "VO",
+        "schedule_label": "6/6h se febre ou dor (associar lavagem nasal com SF 0,9%)"
+      },
+      {
+        "drug": "Paracetamol gotas 200 mg/mL",
+        "concentration_mg_per_ml": 200,
+        "drops_per_ml": 20,
+        "mg_per_kg_per_dose": 15,
+        "doses_per_day": 4,
+        "max_single_dose_mg": 750,
+        "unit": "gotas",
+        "route": "VO",
+        "schedule_label": "6/6h se febre ou dor"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 205
   },
@@ -2371,7 +2462,30 @@
     "red_flags": "• complicações e deve ser criteriosamente indicado. A complicação mais\n• TAX≥39ºC com secreção nasal purulenta por >3 dias consecutivos);\n• Sempre indicado no quadro de rinossinusite com complicações:\n• Complicações orbitais pós-septais\n• Complicações intracranianas - exige internação hospitalar\n• Dose em quadros graves, falha terapêutica na dose de 45\n• linha - UpToDate - ou falha terapêutica)\n• Utilizar poucas gotas ou até 1 mL em cada narina\n• Utilizar 5-10 mL em cada narina\n• ATENÇÃO: Descongestionantes tópicos podem ser utilizados, porém\n• Dose: Utilize o “macete em gotas”. A dose é indicada por faixa de\n• contraindicada (superdosagem)\n• Aplicar 5 a 10 mL de SF0,9% em cada narina. Utilizar seringa, frasco",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 208–211). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Amoxicilina + Clavulanato 400+57 mg/5 mL (80 mg/mL) — 50 mg/kg/dia",
+        "concentration_mg_per_ml": 80,
+        "mg_per_kg_per_day": 50,
+        "doses_per_day": 2,
+        "max_daily_dose_mg": 1750,
+        "unit": "mL",
+        "route": "VO",
+        "schedule_label": "12/12h por 10 dias",
+        "notes": "Ou dose dobrada 90 mg/kg/dia se fatores de risco para resistência."
+      },
+      {
+        "drug": "Dipirona gotas 500 mg/mL",
+        "concentration_mg_per_ml": 500,
+        "drops_per_ml": 20,
+        "mg_per_kg_per_dose": 20,
+        "doses_per_day": 4,
+        "max_single_dose_mg": 1000,
+        "unit": "gotas",
+        "route": "VO",
+        "schedule_label": "6/6h se dor ou febre"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 208
   },
@@ -2646,7 +2760,19 @@
     "red_flags": "• <2 meses: contraindicado\n• ATENÇÃO: Terapias sintomáticas para tosse não são indicadas\n• Indicação de internação:\n• apresentam risco elevado de adoecer e de complicações decorrentes da\n• # Na ausência de melhora em 24-48h, procurar serviço de urgência e",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 227–230). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Azitromicina 200 mg/5 mL (40 mg/mL)",
+        "concentration_mg_per_ml": 40,
+        "mg_per_kg_per_day": 10,
+        "doses_per_day": 1,
+        "max_daily_dose_mg": 500,
+        "unit": "mL",
+        "route": "VO",
+        "schedule_label": "1x/dia por 5 dias",
+        "notes": "Em < 6 meses: 10 mg/kg/dia por 5 dias. ≥ 6 meses: 10 mg/kg no D1 e 5 mg/kg D2–D5."
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 227
   },
@@ -2851,7 +2977,28 @@
     "red_flags": "• Utilizar o PLANO A\n• Utilizar o PLANO B\n• Utilizar o PLANO C\n• Atenção: Na prática faz o ajuste para volume final",
     "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO) (p. 241–254). Sempre conferir dose por peso (mg/kg) e teto máximo.",
     "is_pediatric": true,
-    "dose_formulas": [],
+    "dose_formulas": [
+      {
+        "drug": "Ondansetrona VO/EV (se vômitos dificultando TRO)",
+        "concentration_mg_per_ml": 2,
+        "mg_per_kg_per_dose": 0.15,
+        "doses_per_day": 3,
+        "max_single_dose_mg": 4,
+        "unit": "mg",
+        "route": "VO / EV",
+        "schedule_label": "dose única ou até 8/8h (0,15 mg/kg; máx 4 mg)"
+      },
+      {
+        "drug": "Azitromicina 200 mg/5 mL (se disenteria com febre/sangue)",
+        "concentration_mg_per_ml": 40,
+        "mg_per_kg_per_day": 10,
+        "doses_per_day": 1,
+        "max_daily_dose_mg": 500,
+        "unit": "mL",
+        "route": "VO",
+        "schedule_label": "1x/dia por 3 dias (somente se indicação de ATB)"
+      }
+    ],
     "source_file": "Prescrição no Pronto Socorro — Pediatria Ficha Verde à Vermelha (1ª Ed., _PRESCREVENDO)",
     "source_page": 241
   },

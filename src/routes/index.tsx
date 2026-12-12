@@ -71,6 +71,20 @@ function mergeProtocols(base: Protocol[], remote: Protocol[]): Protocol[] {
   return Array.from(map.values());
 }
 
+function mergeTemplates(
+  base: ClinicalTemplate[],
+  extra: ClinicalTemplate[],
+): ClinicalTemplate[] {
+  if (extra.length === 0) return base;
+  const map = new Map<string, ClinicalTemplate>();
+  for (const t of base) map.set(t.slug ?? t.id, t);
+  for (const t of extra) map.set(t.slug ?? t.id, t);
+  // Customizados do usuário primeiro, depois os modelos padrão
+  return Array.from(map.values()).sort(
+    (a, b) => Number(b.is_custom) - Number(a.is_custom),
+  );
+}
+
 function InternatoApp() {
   const [activeTab, setActiveTab] = useState<NavTab>("inicio");
   const [selectedArea, setSelectedArea] = useState<AreaId | null>(null);
@@ -101,7 +115,7 @@ function InternatoApp() {
 
     const cachedT = getCachedTemplates();
     if (cachedT.length > 0) {
-      setTemplates(cachedT);
+      setTemplates(mergeTemplates(STARTER_TEMPLATES, cachedT));
     }
 
     if (!isSupabaseConfigured()) return;
@@ -127,8 +141,9 @@ function InternatoApp() {
         if (tplRes.status === "fulfilled") {
           anyOk = true;
           if (tplRes.value.length > 0) {
-            setTemplates(tplRes.value);
-            setCachedTemplates(tplRes.value);
+            const merged = mergeTemplates(STARTER_TEMPLATES, tplRes.value);
+            setTemplates(merged);
+            setCachedTemplates(merged);
           }
         }
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -9,8 +9,10 @@ import {
   Copy,
   FileCheck2,
   HeartPulse,
+  NotebookPen,
   Pill,
   Scale,
+  Share2,
   Star,
   Stethoscope,
 } from "lucide-react";
@@ -19,7 +21,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 import { calcularDoseFormula } from "@/lib/calculos";
+import { getProtocolNote, setProtocolNote } from "@/lib/storage";
 import {
   AREA_MAP,
   SETTING_LABELS,
@@ -125,6 +129,35 @@ export function ProtocolDetail({
 }: ProtocolDetailProps) {
   const [weightInput, setWeightInput] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [personalNote, setPersonalNote] = useState("");
+  const [noteOpen, setNoteOpen] = useState(false);
+
+  useEffect(() => {
+    const saved = getProtocolNote(protocol.id);
+    setPersonalNote(saved);
+    setNoteOpen(saved.length > 0);
+  }, [protocol.id]);
+
+  const handleNoteChange = (val: string) => {
+    setPersonalNote(val);
+    setProtocolNote(protocol.id, val);
+  };
+
+  const handleShare = async () => {
+    const text = buildRecipeText();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: protocol.title,
+          text,
+        });
+        return;
+      } catch {
+        // Usuário cancelou ou ambiente bloqueou share nativo
+      }
+    }
+    await handleCopy(text, "share-recipe", "Receita copiada para compartilhar!");
+  };
 
   const areaMeta = AREA_MAP[protocol.area];
   const isPediatric =
@@ -322,28 +355,41 @@ export function ProtocolDetail({
             ) : (
               <span />
             )}
-            <Button
-              type="button"
-              size="sm"
-              onClick={() =>
-                void handleCopy(
-                  buildRecipeText(),
-                  "top-recipe",
-                  "Receita copiada para a área de transferência!",
-                )
-              }
-              className="gap-1.5 rounded-xl shadow-xs active:scale-95"
-            >
-              {copiedKey === "top-recipe" ? (
-                <>
-                  <Check className="h-3.5 w-3.5" /> Copiado!
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" /> Copiar Receita
-                </>
-              )}
-            </Button>
+            <div className="flex items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void handleShare()}
+                aria-label="Compartilhar receita"
+                className="h-8 gap-1.5 rounded-xl px-2.5 active:scale-95"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Enviar</span>
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() =>
+                  void handleCopy(
+                    buildRecipeText(),
+                    "top-recipe",
+                    "Receita copiada para a área de transferência!",
+                  )
+                }
+                className="h-8 gap-1.5 rounded-xl shadow-xs active:scale-95"
+              >
+                {copiedKey === "top-recipe" ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" /> Copiado!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" /> Copiar Receita
+                  </>
+                )}
+              </Button>
+            </div>
           </div>
           {protocol.summary && (
             <p className="mt-3 text-sm leading-relaxed text-foreground/90 break-words">
@@ -641,6 +687,43 @@ export function ProtocolDetail({
             </div>
           </TabsContent>
         </Tabs>
+
+        {/* Anotações pessoais do rodízio (100% local offline — sem dados de pacientes) */}
+        <div className="mt-5 rounded-2xl border bg-card p-4 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setNoteOpen((v) => !v)}
+            className="flex w-full items-center justify-between gap-2 text-left"
+          >
+            <span className="flex items-center gap-2 text-xs font-bold text-foreground">
+              <NotebookPen className="h-4 w-4 text-primary" />
+              Minhas anotações do rodízio
+              {personalNote.trim().length > 0 && (
+                <Badge variant="secondary" className="text-[10px]">
+                  Salva offline
+                </Badge>
+              )}
+            </span>
+            <span className="text-[11px] font-medium text-muted-foreground">
+              {noteOpen ? "Ocultar" : "Adicionar nota"}
+            </span>
+          </button>
+
+          {noteOpen && (
+            <div className="mt-3 space-y-2">
+              <Textarea
+                rows={3}
+                value={personalNote}
+                onChange={(e) => handleNoteChange(e.target.value)}
+                placeholder="Ex: Conduta preferida do preceptor, código de exame na unidade ou dica de estudo (LGPD: nunca escreva nomes ou dados de pacientes)."
+                className="rounded-xl text-sm"
+              />
+              <p className="text-[11px] text-muted-foreground">
+                Salvo automaticamente apenas neste aparelho.
+              </p>
+            </div>
+          )}
+        </div>
 
         {protocol.source_file && (
           <div className="mt-6 flex items-center gap-2 rounded-xl border bg-muted/40 px-3.5 py-2.5 text-[11px] text-muted-foreground">

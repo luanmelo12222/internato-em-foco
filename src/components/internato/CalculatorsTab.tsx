@@ -2,13 +2,17 @@ import { useMemo, useState } from "react";
 import {
   Activity,
   Baby,
+  CalendarHeart,
   Check,
   Copy,
   Droplets,
   Flame,
+  FlaskConical,
   HeartPulse,
   Scale,
+  Siren,
   WifiOff,
+  Wind,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -17,23 +21,36 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  DVA_SPECS,
   SINAIS_VITAIS_PEDIATRICOS,
+  anionGap,
+  calcioCorrigido,
   calcularDosesPediatricas,
   cha2ds2va,
+  ckdEpi2021,
   classificaCha2ds2va,
   classificaCurb65,
   classificaImc,
   cockcroftGault,
   curb65,
+  dvaDoseParaMlHora,
+  dvaMlHoraParaDose,
   glasgow,
   hollidaySegar,
+  idadeGestacionalDpp,
   imc,
   parkland,
+  pesoPreditoVm,
+  pressaoArterialMedia,
+  sodioCorrigido,
+  type DvaDrugId,
 } from "@/lib/calculos";
 import { cn } from "@/lib/utils";
 
 type CalcSection =
   | "pediatria"
+  | "dva"
+  | "emergencia_go"
   | "sinais_vitais"
   | "escores"
   | "hidratacao"
@@ -187,12 +204,102 @@ export function CalculatorsTab() {
     }
   };
 
+  // 8. DVA BIC (Sala Vermelha)
+  const [dvaDrugId, setDvaDrugId] = useState<DvaDrugId>("noradrenalina");
+  const [dvaMode, setDvaMode] = useState<"dose_to_ml" | "ml_to_dose">("dose_to_ml");
+  const [dvaWeight, setDvaWeight] = useState("70");
+  const [dvaDoseInput, setDvaDoseInput] = useState("0.1");
+  const [dvaMlInput, setDvaMlInput] = useState("10");
+
+  // 9. Emergência / Lab / VM / G.O.
+  const [naMedido, setNaMedido] = useState("130");
+  const [naGlicemia, setNaGlicemia] = useState("480");
+  const [agNa, setAgNa] = useState("138");
+  const [agCl, setAgCl] = useState("100");
+  const [agHco3, setAgHco3] = useState("16");
+  const [agAlb, setAgAlb] = useState("3.5");
+  const [caTotal, setCaTotal] = useState("7.8");
+  const [caAlb, setCaAlb] = useState("2.5");
+  const [pamPas, setPamPas] = useState("110");
+  const [pamPad, setPamPad] = useState("70");
+  const [vmAlt, setVmAlt] = useState("170");
+  const [vmFem, setVmFem] = useState(false);
+  const [dumDate, setDumDate] = useState("");
+
+  const activeDva =
+    DVA_SPECS.find((d) => d.id === dvaDrugId) ?? DVA_SPECS[0]!;
+  const dvaResult = useMemo(() => {
+    const w = parseNum(dvaWeight);
+    if (dvaMode === "dose_to_ml") {
+      const dose = parseNum(dvaDoseInput);
+      const mlH = dvaDoseParaMlHora(activeDva, dose, w);
+      return { valid: mlH > 0, dose, mlH };
+    }
+    const mlH = parseNum(dvaMlInput);
+    const dose = dvaMlHoraParaDose(activeDva, mlH, w);
+    return { valid: dose > 0, dose, mlH };
+  }, [activeDva, dvaMode, dvaWeight, dvaDoseInput, dvaMlInput]);
+
+  const naRes = useMemo(() => {
+    const n = parseNum(naMedido);
+    const g = parseNum(naGlicemia);
+    return Number.isFinite(n) && Number.isFinite(g) && n > 0 && g > 0
+      ? sodioCorrigido(n, g)
+      : null;
+  }, [naMedido, naGlicemia]);
+
+  const agRes = useMemo(() => {
+    const n = parseNum(agNa);
+    const c = parseNum(agCl);
+    const h = parseNum(agHco3);
+    const a = parseNum(agAlb);
+    return Number.isFinite(n) && Number.isFinite(c) && Number.isFinite(h)
+      ? anionGap(n, c, h, Number.isFinite(a) ? a : null)
+      : null;
+  }, [agNa, agCl, agHco3, agAlb]);
+
+  const caCorVal = useMemo(() => {
+    const ca = parseNum(caTotal);
+    const alb = parseNum(caAlb);
+    return Number.isFinite(ca) && Number.isFinite(alb) && ca > 0
+      ? calcioCorrigido(ca, alb)
+      : null;
+  }, [caTotal, caAlb]);
+
+  const pamVal = useMemo(() => {
+    const s = parseNum(pamPas);
+    const d = parseNum(pamPad);
+    return Number.isFinite(s) && Number.isFinite(d) && s > 0 && d > 0
+      ? pressaoArterialMedia(s, d)
+      : null;
+  }, [pamPas, pamPad]);
+
+  const vmRes = useMemo(() => {
+    const h = parseNum(vmAlt);
+    return Number.isFinite(h) && h > 100 ? pesoPreditoVm(h, vmFem) : null;
+  }, [vmAlt, vmFem]);
+
+  const gestRes = useMemo(
+    () => (dumDate ? idadeGestacionalDpp(dumDate) : null),
+    [dumDate],
+  );
+
+  const ckdRes = useMemo(() => {
+    const c = parseNum(cgCreat);
+    const i = parseNum(cgIdade);
+    return Number.isFinite(c) && Number.isFinite(i) && c > 0 && i > 0
+      ? ckdEpi2021(c, i, cgFem)
+      : null;
+  }, [cgCreat, cgIdade, cgFem]);
+
   const PILLS: { id: CalcSection; label: string }[] = [
     { id: "pediatria", label: "Doses Pediatria" },
+    { id: "dva", label: "DVA (BIC)" },
+    { id: "emergencia_go", label: "Lab / VM / G.O." },
     { id: "sinais_vitais", label: "SSVV Pediátricos" },
     { id: "escores", label: "CURB-65 & CHA₂DS₂-VA" },
     { id: "hidratacao", label: "Parkland & Holliday" },
-    { id: "gerais", label: "Glasgow / ClCr / IMC" },
+    { id: "gerais", label: "Glasgow / Renal / IMC" },
   ];
 
   return (
@@ -326,6 +433,325 @@ export function CalculatorsTab() {
               </div>
             )}
           </CalcCard>
+        )}
+
+        {/* 1B. CALCULADORA DE DROGAS VASOATIVAS EM BIC (SALA VERMELHA) */}
+        {section === "dva" && (
+          <CalcCard
+            title="Drogas Vasoativas em BIC (mL/h ⇄ Dose)"
+            subtitle="Diluições padronizadas da Sala Vermelha — conversão instantânea em dois sentidos"
+            icon={<Siren className="h-5 w-5 text-red-600 dark:text-red-400" />}
+          >
+            <div className="flex flex-wrap gap-1.5">
+              {DVA_SPECS.map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => {
+                    setDvaDrugId(d.id);
+                    setDvaDoseInput(String(d.defaultDose));
+                  }}
+                  className={cn(
+                    "rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all",
+                    dvaDrugId === d.id
+                      ? "border-red-600 bg-red-600 text-white shadow-xs"
+                      : "bg-background text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {d.name}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3 rounded-xl border border-red-500/20 bg-red-500/5 p-3 text-xs">
+              <p className="font-semibold text-foreground">
+                Diluição padrão: {activeDva.dilution}
+              </p>
+              <p className="mt-0.5 text-muted-foreground">
+                {activeDva.titrationNote}
+              </p>
+            </div>
+
+            <div className="mt-3 flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => setDvaMode("dose_to_ml")}
+                className={cn(
+                  "flex-1 rounded-xl border py-2 text-xs font-semibold transition-colors",
+                  dvaMode === "dose_to_ml"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "bg-background text-muted-foreground",
+                )}
+              >
+                Dose ({activeDva.unit}) → mL/h
+              </button>
+              <button
+                type="button"
+                onClick={() => setDvaMode("ml_to_dose")}
+                className={cn(
+                  "flex-1 rounded-xl border py-2 text-xs font-semibold transition-colors",
+                  dvaMode === "ml_to_dose"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "bg-background text-muted-foreground",
+                )}
+              >
+                BIC (mL/h) → Dose
+              </button>
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              {activeDva.unit === "mcg/kg/min" && (
+                <div className="space-y-1">
+                  <Label htmlFor="dva-weight">Peso (kg)</Label>
+                  <Input
+                    id="dva-weight"
+                    inputMode="decimal"
+                    value={dvaWeight}
+                    onChange={(e) => setDvaWeight(e.target.value)}
+                  />
+                </div>
+              )}
+              {dvaMode === "dose_to_ml" ? (
+                <div className="space-y-1">
+                  <Label htmlFor="dva-dose">Dose ({activeDva.unit})</Label>
+                  <Input
+                    id="dva-dose"
+                    inputMode="decimal"
+                    value={dvaDoseInput}
+                    onChange={(e) => setDvaDoseInput(e.target.value)}
+                  />
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  <Label htmlFor="dva-ml">Vazão na BIC (mL/h)</Label>
+                  <Input
+                    id="dva-ml"
+                    inputMode="decimal"
+                    value={dvaMlInput}
+                    onChange={(e) => setDvaMlInput(e.target.value)}
+                  />
+                </div>
+              )}
+            </div>
+
+            {dvaResult.valid && (
+              <ResultBox>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-base font-bold text-primary">
+                      {dvaMode === "dose_to_ml"
+                        ? `${dvaResult.mlH.toFixed(1)} mL/h na BIC`
+                        : `${dvaResult.dose.toFixed(activeDva.unit === "mcg/min" ? 1 : 2)} ${activeDva.unit}`}
+                    </p>
+                    <p className="mt-0.5 text-xs opacity-90">
+                      {activeDva.name}: {dvaResult.dose.toFixed(activeDva.unit === "mcg/min" ? 1 : 2)}{" "}
+                      {activeDva.unit} = {dvaResult.mlH.toFixed(1)} mL/h
+                      {activeDva.unit === "mcg/kg/min" ? ` (${dvaWeight} kg)` : ""}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-8 gap-1.5 rounded-xl bg-background text-xs"
+                    onClick={() =>
+                      void copyDose(
+                        `dva-${activeDva.id}`,
+                        `${activeDva.name} — ${activeDva.dilution} | Iniciar em BIC a ${dvaResult.mlH.toFixed(1)} mL/h (${dvaResult.dose.toFixed(2)} ${activeDva.unit}).`,
+                      )
+                    }
+                  >
+                    {copiedId === `dva-${activeDva.id}` ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    Copiar BIC
+                  </Button>
+                </div>
+              </ResultBox>
+            )}
+          </CalcCard>
+        )}
+
+        {/* 1C. EMERGÊNCIA, GASOMETRIA, VM E OBSTETRÍCIA (100% OFFLINE) */}
+        {section === "emergencia_go" && (
+          <div className="grid gap-4 md:grid-cols-2">
+            <CalcCard
+              title="Sódio Corrigido pela Glicemia"
+              subtitle="Essencial em CAD e EHH (Katz 1,6 e Hillier 2,4)"
+              icon={<FlaskConical className="h-5 w-5" />}
+            >
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label>Na⁺ medido (mEq/L)</Label>
+                  <Input
+                    inputMode="decimal"
+                    value={naMedido}
+                    onChange={(e) => setNaMedido(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label>Glicemia (mg/dL)</Label>
+                  <Input
+                    inputMode="decimal"
+                    value={naGlicemia}
+                    onChange={(e) => setNaGlicemia(e.target.value)}
+                  />
+                </div>
+              </div>
+              {naRes && (
+                <ResultBox>
+                  <p>
+                    Katz (×1,6): <strong className="font-mono">{naRes.katz16.toFixed(1)} mEq/L</strong>
+                  </p>
+                  {naRes.usarFatorAlto && (
+                    <p className="mt-1 text-xs">
+                      Glicemia &gt; 400 (fator ×2,4):{" "}
+                      <strong className="font-mono">{naRes.hillier24.toFixed(1)} mEq/L</strong>
+                    </p>
+                  )}
+                </ResultBox>
+              )}
+            </CalcCard>
+
+            <CalcCard
+              title="Ânion Gap (com correção por Albumina)"
+              subtitle="AG = Na − (Cl + HCO₃) · Normal: 8 a 12 mEq/L"
+              icon={<FlaskConical className="h-5 w-5" />}
+            >
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="space-y-1">
+                  <Label>Na⁺</Label>
+                  <Input inputMode="decimal" value={agNa} onChange={(e) => setAgNa(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label>Cl⁻</Label>
+                  <Input inputMode="decimal" value={agCl} onChange={(e) => setAgCl(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label>HCO₃⁻</Label>
+                  <Input inputMode="decimal" value={agHco3} onChange={(e) => setAgHco3(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label>Alb (g/dL)</Label>
+                  <Input inputMode="decimal" value={agAlb} onChange={(e) => setAgAlb(e.target.value)} />
+                </div>
+              </div>
+              {agRes && (
+                <ResultBox>
+                  <p>
+                    AG: <strong className="font-mono">{agRes.ag.toFixed(1)}</strong>
+                    {agRes.agCorrigido !== null && (
+                      <>
+                        {" "}· AG corrigido:{" "}
+                        <strong className="font-mono">{agRes.agCorrigido.toFixed(1)} mEq/L</strong>
+                      </>
+                    )}
+                  </p>
+                  <p className="mt-1 text-xs">{agRes.status}</p>
+                </ResultBox>
+              )}
+            </CalcCard>
+
+            <CalcCard
+              title="Ventilação Mecânica — Volume Corrente Protetor"
+              subtitle="Peso predito (ARDSNet) por altura e sexo (6–8 mL/kg)"
+              icon={<Wind className="h-5 w-5" />}
+            >
+              <div className="space-y-2">
+                <div className="space-y-1">
+                  <Label>Altura do paciente (cm)</Label>
+                  <Input
+                    inputMode="decimal"
+                    value={vmAlt}
+                    onChange={(e) => setVmAlt(e.target.value)}
+                    placeholder="Ex: 170"
+                  />
+                </div>
+                <CheckRow label="Sexo feminino" checked={vmFem} onChange={setVmFem} />
+              </div>
+              {vmRes && (
+                <ResultBox>
+                  <p>
+                    Peso predito: <strong className="font-mono">{vmRes.pesoPreditoKg.toFixed(1)} kg</strong>
+                  </p>
+                  <p className="mt-1 font-mono text-xs">
+                    6 mL/kg (SDRA): <strong>{vmRes.vt6Ml} mL</strong> · 7 mL/kg:{" "}
+                    <strong>{vmRes.vt7Ml} mL</strong> · 8 mL/kg: <strong>{vmRes.vt8Ml} mL</strong>
+                  </p>
+                </ResultBox>
+              )}
+            </CalcCard>
+
+            <CalcCard
+              title="Idade Gestacional (IG) & DPP pela DUM"
+              subtitle="Regra de Naegele (DUM + 280 dias) — Pré-natal / G.O."
+              icon={<CalendarHeart className="h-5 w-5" />}
+            >
+              <div className="space-y-1">
+                <Label htmlFor="dum-date">Data da Última Menstruação (DUM)</Label>
+                <Input
+                  id="dum-date"
+                  type="date"
+                  value={dumDate}
+                  onChange={(e) => setDumDate(e.target.value)}
+                />
+              </div>
+              {gestRes ? (
+                <ResultBox>
+                  <p className="font-mono text-base font-bold text-primary">
+                    IG: {gestRes.semanas}s {gestRes.dias}d ({gestRes.trimestre})
+                  </p>
+                  <p className="mt-0.5 text-xs">
+                    Data Provável do Parto (DPP): <strong className="font-mono">{gestRes.dppStr}</strong>
+                  </p>
+                </ResultBox>
+              ) : (
+                <p className="mt-2.5 text-xs text-muted-foreground">
+                  Selecione a DUM para calcular IG atual em semanas/dias e DPP.
+                </p>
+              )}
+            </CalcCard>
+
+            <CalcCard
+              title="Cálcio Corrigido & PAM"
+              subtitle="Correção pela albumina + Pressão Arterial Média"
+              icon={<Activity className="h-5 w-5" />}
+            >
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label>Ca total (mg/dL)</Label>
+                  <Input inputMode="decimal" value={caTotal} onChange={(e) => setCaTotal(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label>Albumina (g/dL)</Label>
+                  <Input inputMode="decimal" value={caAlb} onChange={(e) => setCaAlb(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label>PAS (mmHg)</Label>
+                  <Input inputMode="decimal" value={pamPas} onChange={(e) => setPamPas(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label>PAD (mmHg)</Label>
+                  <Input inputMode="decimal" value={pamPad} onChange={(e) => setPamPad(e.target.value)} />
+                </div>
+              </div>
+              <ResultBox>
+                {caCorVal !== null && (
+                  <p>
+                    Ca²⁺ corrigido: <strong className="font-mono">{caCorVal.toFixed(2)} mg/dL</strong> (ref. 8,5–10,5)
+                  </p>
+                )}
+                {pamVal !== null && (
+                  <p className="mt-1">
+                    PAM: <strong className="font-mono">{pamVal.toFixed(0)} mmHg</strong>{" "}
+                    {pamVal < 65 ? "— ⚠️ Alvo de perfusão habitual ≥ 65 mmHg" : "— Adequada (≥ 65 mmHg)"}
+                  </p>
+                )}
+              </ResultBox>
+            </CalcCard>
+          </div>
         )}
 
         {/* 2. SINAIS VITAIS PEDIÁTRICOS INTERATIVO */}
@@ -704,7 +1130,14 @@ export function CalculatorsTab() {
                 </div>
                 {Number.isFinite(cgVal) && cgVal > 0 && (
                   <ResultBox>
-                    <strong>{cgVal.toFixed(0)} mL/min</strong>
+                    <p>
+                      Cockcroft-Gault: <strong className="font-mono">{cgVal.toFixed(0)} mL/min</strong>
+                    </p>
+                    {ckdRes && ckdRes.tfg > 0 && (
+                      <p className="mt-1 text-xs">
+                        CKD-EPI 2021: <strong className="font-mono">{ckdRes.tfg.toFixed(0)} mL/min/1,73m²</strong> — {ckdRes.estagio}
+                      </p>
+                    )}
                   </ResultBox>
                 )}
               </CalcCard>

@@ -12,6 +12,7 @@ import {
   HeartPulse,
   Moon,
   Search,
+  Share,
   Siren,
   Sparkles,
   Star,
@@ -31,7 +32,11 @@ import {
   type AreaId,
   type Protocol,
 } from "@/types/clinical";
-import type { ThemeMode } from "@/lib/storage";
+import {
+  getIosInstallDismissed,
+  setIosInstallDismissed,
+  type ThemeMode,
+} from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
 interface HomeTabProps {
@@ -113,6 +118,19 @@ export function HomeTab({
   const [selectedSubarea, setSelectedSubarea] = useState<string>("todas");
   const [areaQuery, setAreaQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(40);
+  const [showIosTip, setShowIosTip] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const ua = window.navigator.userAgent;
+    const isIos = /iPhone|iPad|iPod/i.test(ua);
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone);
+    if (isIos && !isStandalone && !getIosInstallDismissed()) {
+      setShowIosTip(true);
+    }
+  }, []);
 
   useEffect(() => {
     setSelectedSubarea("todas");
@@ -527,6 +545,31 @@ export function HomeTab({
       </header>
 
       <div className="mt-7 space-y-8">
+        {/* Dica discreta de instalação como Web App no iPhone (aparece só no Safari iOS fora do modo app) */}
+        {showIosTip && (
+          <div className="flex items-start justify-between gap-3 rounded-2xl border border-primary/25 bg-accent/60 px-4 py-3 text-xs text-foreground shadow-2xs">
+            <div className="flex items-start gap-2.5">
+              <Share className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <p className="leading-relaxed">
+                <strong className="font-bold">Usar como app no iPhone:</strong>{" "}
+                toque em <strong>Compartilhar</strong> na barra do Safari e depois em{" "}
+                <strong>Adicionar à Tela de Início</strong> para abrir em tela cheia e 100% offline.
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Fechar dica"
+              onClick={() => {
+                setIosInstallDismissed();
+                setShowIosTip(false);
+              }}
+              className="rounded-lg p-1 text-muted-foreground hover:bg-background/60 hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
         {/* Recentes + Favoritos Row */}
         {recentProtocols.length > 0 && (
           <section className="space-y-3">

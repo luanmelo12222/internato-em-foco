@@ -1,5 +1,5 @@
 // Service Worker leve para PWA offline-first (Internato de Bolso)
-const CACHE_NAME = "internato-bolso-shell-v4";
+const CACHE_NAME = "internato-bolso-shell-v5";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
