@@ -51,7 +51,7 @@ export function QuickGuideModal({ open, onOpenChange }: QuickGuideModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[88vh] max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl p-0">
+      <DialogContent className="flex max-h-[86dvh] w-[calc(100vw-1.25rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-[26px] p-0">
         <DialogHeader className="border-b bg-gradient-to-r from-red-500/10 via-rose-500/5 to-transparent px-5 pt-5 pb-4">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-white shadow-sm shadow-red-600/30">
@@ -226,7 +226,7 @@ export function QuickGuideModal({ open, onOpenChange }: QuickGuideModalProps) {
                       {sec.pages}
                     </Badge>
                   </div>
-                  <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted-foreground">
+                  <pre className="break-words whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
                     {sec.content}
                   </pre>
                 </div>
@@ -259,7 +259,7 @@ export function GlossaryModal({ open, onOpenChange }: GlossaryModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[85vh] max-w-2xl flex-col gap-0 overflow-hidden rounded-2xl p-0">
+      <DialogContent className="flex max-h-[84dvh] w-[calc(100vw-1.25rem)] max-w-2xl flex-col gap-0 overflow-hidden rounded-[26px] p-0">
         <DialogHeader className="border-b px-5 pt-5 pb-4">
           <div className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary">

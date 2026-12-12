@@ -130,9 +130,9 @@ export function SearchTab({
   const shown = filtered.slice(0, visibleCount);
 
   return (
-    <div className="mx-auto max-w-5xl pb-28 md:pb-12">
+    <div className="mx-auto w-full max-w-5xl overflow-x-clip pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12">
       {/* Frosted Sticky Search Bar & Facets */}
-      <div className="sticky top-0 z-20 border-b bg-background/85 px-4 pt-5 pb-4 backdrop-blur-xl sm:px-6">
+      <div className="sticky top-0 z-20 border-b bg-background/88 px-3.5 pt-[calc(0.9rem+env(safe-area-inset-top))] pb-3.5 backdrop-blur-2xl sm:px-6 md:pt-5 md:pb-4">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="font-serif text-2xl font-semibold text-foreground">
@@ -181,7 +181,7 @@ export function SearchTab({
         </div>
 
         {/* Filtro por cenário + pediátrico */}
-        <div className="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <div className="no-scrollbar mt-3 flex max-w-full touch-pan-x items-center gap-1.5 overflow-x-auto pb-1">
           <Filter className="mr-1 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
           <button
             type="button"
@@ -225,7 +225,7 @@ export function SearchTab({
         </div>
 
         {/* Filtro por área */}
-        <div className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-0.5">
+        <div className="no-scrollbar mt-2 flex max-w-full touch-pan-x gap-1.5 overflow-x-auto pb-0.5">
           <button
             type="button"
             onClick={() => setAreaFilter("todas")}
@@ -283,7 +283,7 @@ export function SearchTab({
       </div>
 
       {/* Resultados */}
-      <div className="px-4 pt-5 sm:px-6">
+      <div className="px-3.5 pt-4 sm:px-6 sm:pt-5">
         <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
           <span>
             <strong className="font-semibold text-foreground">{filtered.length}</strong>{" "}
@@ -315,14 +315,14 @@ export function SearchTab({
             )}
           </div>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {shown.map((p) => {
               const area = AREA_MAP[p.area];
               const fav = favoriteIds.includes(p.id);
               return (
                 <div
                   key={p.id}
-                  className="group flex items-start gap-2 rounded-2xl border bg-card p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  className="group flex min-w-0 items-start gap-2 overflow-hidden rounded-2xl border bg-card p-4 shadow-2xs transition-all active:scale-[0.99] hover:border-primary/40 hover:shadow-md sm:hover:-translate-y-0.5"
                 >
                   <button
                     type="button"

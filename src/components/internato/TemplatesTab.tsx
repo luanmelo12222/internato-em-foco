@@ -210,8 +210,8 @@ export function TemplatesTab({
     const aiPending = countPendingPlaceholders(aiResult);
 
     return (
-      <div className="mx-auto max-w-4xl pb-28 md:pb-12">
-        <div className="sticky top-0 z-20 border-b bg-background/85 px-4 py-3.5 backdrop-blur-xl sm:px-6">
+      <div className="mx-auto w-full max-w-4xl overflow-x-clip pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12">
+        <div className="sticky top-0 z-20 border-b bg-background/88 px-3.5 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 backdrop-blur-2xl sm:px-6 md:py-3.5">
           <div className="flex items-start gap-2">
             <Button
               type="button"
@@ -469,8 +469,8 @@ export function TemplatesTab({
 
   // Lista principal de Modelos
   return (
-    <div className="mx-auto max-w-5xl pb-28 md:pb-12">
-      <div className="sticky top-0 z-20 border-b bg-background/85 px-4 pt-5 pb-4 backdrop-blur-xl sm:px-6">
+    <div className="mx-auto w-full max-w-5xl overflow-x-clip pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12">
+      <div className="sticky top-0 z-20 border-b bg-background/88 px-3.5 pt-[calc(0.9rem+env(safe-area-inset-top))] pb-3.5 backdrop-blur-2xl sm:px-6 md:pt-5 md:pb-4">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="font-serif text-2xl font-semibold text-foreground">
@@ -491,7 +491,7 @@ export function TemplatesTab({
         </div>
 
         {/* Filtro por categoria */}
-        <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
+        <div className="no-scrollbar mt-3 flex max-w-full touch-pan-x gap-1.5 overflow-x-auto pb-1">
           <button
             type="button"
             onClick={() => setCategoryFilter("todos")}
@@ -522,7 +522,7 @@ export function TemplatesTab({
         </div>
 
         {/* Filtro por área */}
-        <div className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto">
+        <div className="no-scrollbar mt-2 flex max-w-full touch-pan-x gap-1.5 overflow-x-auto">
           <button
             type="button"
             onClick={() => setAreaFilter("todas")}
@@ -553,7 +553,7 @@ export function TemplatesTab({
         </div>
       </div>
 
-      <div className="grid gap-3 px-4 pt-5 sm:grid-cols-2 sm:px-6">
+      <div className="grid grid-cols-1 gap-3 px-3.5 pt-4 sm:grid-cols-2 sm:px-6 sm:pt-5">
         {filteredTemplates.length === 0 ? (
           <div className="col-span-full rounded-2xl border border-dashed bg-card p-8 text-center text-sm text-muted-foreground">
             Nenhum modelo encontrado para este filtro. Toque em{" "}
@@ -596,7 +596,7 @@ export function TemplatesTab({
 
       {/* Modal "+ Novo Modelo do Rodízio" */}
       <Dialog open={newOpen} onOpenChange={setNewOpen}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
+        <DialogContent className="max-h-[86dvh] w-[calc(100vw-1.25rem)] overflow-x-hidden overflow-y-auto rounded-[26px] sm:max-w-xl">
           <DialogHeader>
             <DialogTitle className="font-serif text-xl">
               Novo Modelo do Rodízio

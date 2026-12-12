@@ -83,7 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       {
         name: "viewport",
-        content: "width=device-width, initial-scale=1, viewport-fit=cover",
+        content:
+          "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
       },
       { title: "Internato de Bolso" },
       {
@@ -91,9 +92,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Protocolos clínicos de consulta rápida, modelos de evolução com IA e calculadoras offline para o internato médico.",
       },
-      { name: "theme-color", content: "#236b5e" },
+      { name: "theme-color", content: "#f7f9fb", media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: "#121622", media: "(prefers-color-scheme: dark)" },
+      { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      {
+        name: "apple-mobile-web-app-status-bar-style",
+        content: "black-translucent",
+      },
+      { name: "apple-mobile-web-app-title", content: "Internato" },
+      { name: "format-detection", content: "telephone=no" },
       { property: "og:title", content: "Internato de Bolso" },
       {
         property: "og:description",
@@ -131,7 +139,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="antialiased">
+      <body className="overflow-x-clip antialiased overscroll-x-none">
         {children}
         <Scripts />
       </body>

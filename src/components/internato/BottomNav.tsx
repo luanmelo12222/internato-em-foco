@@ -205,12 +205,12 @@ export function BottomNav({
         </div>
       </aside>
 
-      {/* Mobile Floating Glass Dock (< md) */}
+      {/* Mobile iPhone WA Liquid-Glass Dock (< md) */}
       <nav
         aria-label="Navegação principal"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.65rem+env(safe-area-inset-bottom))] md:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 w-full max-w-full px-3.5 pb-[calc(0.6rem+env(safe-area-inset-bottom))] md:hidden"
       >
-        <div className="pointer-events-auto mx-auto grid max-w-md grid-cols-4 gap-1 rounded-2xl border border-border/80 bg-card/90 p-1.5 shadow-xl shadow-black/10 backdrop-blur-xl dark:bg-card/85 dark:shadow-black/40">
+        <div className="pointer-events-auto mx-auto grid w-full max-w-[420px] grid-cols-4 gap-1 rounded-[26px] border border-border/75 bg-card/88 p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.22)] ring-1 ring-white/40 backdrop-blur-2xl dark:bg-card/85 dark:ring-white/10 dark:shadow-[0_14px_36px_-8px_rgba(0,0,0,0.65)]">
           {ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -221,14 +221,14 @@ export function BottomNav({
                 onClick={() => onChange(item.id)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] font-semibold transition-all",
+                  "flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-[20px] px-1 py-1.5 text-[10.5px] font-semibold transition-all duration-150 active:scale-95",
                   active
-                    ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
+                    ? "bg-primary text-primary-foreground shadow-sm shadow-primary/30"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 )}
               >
-                <Icon className="h-4 w-4" />
-                <span className="leading-none">{item.label}</span>
+                <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={active ? 2.4 : 2} />
+                <span className="max-w-full truncate leading-none">{item.label}</span>
               </button>
             );
           })}

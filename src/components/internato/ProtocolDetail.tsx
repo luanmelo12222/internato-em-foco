@@ -51,7 +51,7 @@ function renderFormattedText(text: string) {
     .filter(Boolean);
 
   return (
-    <div className="space-y-3 text-sm leading-relaxed text-foreground">
+    <div className="space-y-3 text-sm leading-relaxed text-foreground break-words [overflow-wrap:anywhere]">
       {paragraphs.map((block, idx) => {
         const lines = block
           .split("\n")
@@ -197,10 +197,10 @@ export function ProtocolDetail({
   };
 
   return (
-    <div className="mx-auto max-w-4xl pb-28 md:pb-14">
-      {/* Frosted Sticky Header */}
-      <div className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-xl">
-        <div className="flex items-start gap-2.5 px-4 py-3.5 sm:px-6">
+    <div className="mx-auto w-full max-w-4xl overflow-x-clip pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-14">
+      {/* Frosted Sticky Header — respeita Notch / Dynamic Island do iPhone */}
+      <div className="sticky top-0 z-30 border-b bg-background/88 pt-[env(safe-area-inset-top)] backdrop-blur-2xl">
+        <div className="flex items-start gap-2.5 px-3.5 py-3 sm:px-6">
           <Button
             type="button"
             variant="outline"
@@ -310,14 +310,14 @@ export function ProtocolDetail({
       </div>
 
       {/* Conteúdo */}
-      <div className="px-4 pt-5 sm:px-6">
+      <div className="px-3.5 pt-4 sm:px-6 sm:pt-5">
         {/* Recipe type & Clinical Summary */}
         <div className="rounded-2xl border bg-card p-4 shadow-2xs sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {protocol.recipe_type ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-accent-foreground uppercase">
-                <FileCheck2 className="h-3.5 w-3.5" />
-                {protocol.recipe_type}
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-accent-foreground uppercase">
+                <FileCheck2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{protocol.recipe_type}</span>
               </span>
             ) : (
               <span />
@@ -332,7 +332,7 @@ export function ProtocolDetail({
                   "Receita copiada para a área de transferência!",
                 )
               }
-              className="gap-1.5 rounded-xl shadow-xs"
+              className="gap-1.5 rounded-xl shadow-xs active:scale-95"
             >
               {copiedKey === "top-recipe" ? (
                 <>
@@ -346,42 +346,42 @@ export function ProtocolDetail({
             </Button>
           </div>
           {protocol.summary && (
-            <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+            <p className="mt-3 text-sm leading-relaxed text-foreground/90 break-words">
               {protocol.summary}
             </p>
           )}
         </div>
 
-        {/* 5 Abas Clínicas */}
-        <Tabs defaultValue="prescricao" className="mt-5">
-          <TabsList className="grid h-auto w-full grid-cols-5 gap-1 rounded-2xl bg-muted/80 p-1.5">
+        {/* 5 Abas Clínicas — barra segmentada estilo iOS sem esmagar no iPhone */}
+        <Tabs defaultValue="prescricao" className="mt-4 sm:mt-5">
+          <TabsList className="no-scrollbar flex h-auto w-full max-w-full touch-pan-x justify-start gap-1 overflow-x-auto rounded-2xl bg-muted/80 p-1.5 sm:grid sm:grid-cols-5">
             <TabsTrigger
               value="prescricao"
-              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+              className="min-h-[36px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold sm:px-1.5"
             >
               Prescrição
             </TabsTrigger>
             <TabsTrigger
               value="exames"
-              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+              className="min-h-[36px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold sm:px-1.5"
             >
               Exames
             </TabsTrigger>
             <TabsTrigger
               value="orientacoes"
-              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+              className="min-h-[36px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold sm:px-1.5"
             >
               Orientações
             </TabsTrigger>
             <TabsTrigger
               value="alertas"
-              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+              className="min-h-[36px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold sm:px-1.5"
             >
               Alertas
             </TabsTrigger>
             <TabsTrigger
               value="sus"
-              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+              className="min-h-[36px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold sm:px-1.5"
             >
               SUS
             </TabsTrigger>
@@ -511,14 +511,14 @@ export function ProtocolDetail({
                     return (
                       <div
                         key={`${item.drug}-${index}`}
-                        className="rounded-2xl border bg-card p-4 shadow-2xs transition-colors hover:border-primary/35"
+                        className="overflow-hidden rounded-2xl border bg-card p-4 shadow-2xs transition-colors hover:border-primary/35"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="flex min-w-0 flex-1 items-start gap-2.5">
                             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-accent font-mono text-xs font-bold text-accent-foreground">
                               {index + 1}
                             </span>
-                            <div className="min-w-0 flex-1">
+                            <div className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
                               <h4 className="text-sm leading-snug font-bold text-foreground">
                                 {item.drug}
                               </h4>

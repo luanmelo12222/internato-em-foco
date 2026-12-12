@@ -210,7 +210,7 @@ function InternatoApp() {
   };
 
   return (
-    <div className="subtle-grid min-h-screen bg-background text-foreground">
+    <div className="subtle-grid min-h-[100dvh] w-full max-w-full overflow-x-clip bg-background text-foreground">
       <BottomNav
         activeTab={activeTab}
         onChange={handleTabChange}
@@ -223,7 +223,7 @@ function InternatoApp() {
         onOpenGlossary={() => setGlossaryOpen(true)}
       />
 
-      <main className="min-h-screen md:pl-64">
+      <main className="min-h-[100dvh] w-full max-w-full overflow-x-clip md:pl-64">
         {openProtocol ? (
           <ProtocolDetail
             protocol={openProtocol}

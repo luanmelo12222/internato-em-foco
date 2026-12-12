@@ -188,7 +188,7 @@ export function HomeTab({
     const shown = filteredAreaProtocols.slice(0, visibleCount);
 
     return (
-      <div className="mx-auto max-w-5xl px-4 pt-4 pb-28 sm:px-6 md:pt-8 md:pb-12">
+      <div className="mx-auto w-full max-w-5xl overflow-x-clip px-3.5 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 md:pt-8 md:pb-12">
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button
@@ -260,7 +260,7 @@ export function HomeTab({
 
           {/* Chapter / Subarea filter chips */}
           {subareaCounts.length > 1 && (
-            <div className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto pb-1">
+            <div className="no-scrollbar mt-4 flex max-w-full touch-pan-x gap-1.5 overflow-x-auto pb-1">
               <button
                 type="button"
                 onClick={() => {
@@ -304,13 +304,13 @@ export function HomeTab({
             Nenhum protocolo corresponde ao filtro atual em {areaMeta.label}.
           </div>
         ) : (
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {shown.map((p) => {
               const fav = favoriteIds.includes(p.id);
               return (
                 <div
                   key={p.id}
-                  className="group relative flex items-start gap-2 rounded-2xl border bg-card p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  className="group relative flex min-w-0 items-start gap-2 overflow-hidden rounded-2xl border bg-card p-4 shadow-2xs transition-all active:scale-[0.99] hover:border-primary/40 hover:shadow-md sm:hover:-translate-y-0.5"
                 >
                   <button
                     type="button"
@@ -403,11 +403,11 @@ export function HomeTab({
     );
   }
 
-  // Vista Principal (Bento Home)
+  // Vista Principal (Bento Home — modelo iPhone WA)
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-4 pb-28 sm:px-6 md:pt-8 md:pb-12">
+    <div className="mx-auto w-full max-w-5xl overflow-x-clip px-3.5 pt-[calc(0.85rem+env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 md:pt-8 md:pb-12">
       {/* Modern Atmospheric Hero Banner */}
-      <header className="hero-mesh relative overflow-hidden rounded-3xl p-5 text-white shadow-xl shadow-teal-950/15 sm:p-8">
+      <header className="hero-mesh relative overflow-hidden rounded-[28px] p-5 text-white shadow-xl shadow-teal-950/15 sm:rounded-3xl sm:p-8">
         {/* Decorative subtle glow orbs */}
         <div
           aria-hidden="true"
@@ -471,56 +471,56 @@ export function HomeTab({
           </div>
 
           {/* Search trigger bar */}
-          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+          <div className="mt-5 flex min-w-0 flex-col gap-2.5 sm:flex-row">
             <button
               type="button"
               onClick={onOpenCommand}
-              className="group flex flex-1 items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/95 px-4 py-3 text-left text-sm text-slate-600 shadow-lg shadow-black/15 transition-all hover:bg-white dark:bg-slate-950/85 dark:text-slate-300 dark:hover:bg-slate-950"
+              className="group flex min-h-[46px] min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/95 px-4 py-3 text-left text-sm text-slate-600 shadow-lg shadow-black/15 transition-all active:scale-[0.99] hover:bg-white dark:bg-slate-950/85 dark:text-slate-300 dark:hover:bg-slate-950"
             >
-              <span className="flex items-center gap-2.5 truncate">
+              <span className="flex min-w-0 items-center gap-2.5">
                 <Search className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
                 <span className="truncate">
-                  Buscar doença, CID-10, medicamento ou conduta...
+                  Buscar doença, CID-10 ou fármaco...
                 </span>
               </span>
-              <kbd className="hidden rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-500 sm:inline-block dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <kbd className="hidden shrink-0 rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-500 sm:inline-block dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                 ⌘K
               </kbd>
             </button>
             <Button
               type="button"
               onClick={onJumpToSearch}
-              className="h-auto rounded-2xl border border-white/20 bg-white/15 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/25"
+              className="h-11 rounded-2xl border border-white/20 bg-white/15 px-5 text-sm font-semibold text-white backdrop-blur-md active:scale-[0.98] hover:bg-white/25 sm:h-auto sm:py-3"
             >
               Filtros avançados
             </Button>
           </div>
 
           {/* Plantão Quick Action Pills */}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="no-scrollbar mt-4 flex max-w-full touch-pan-x gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
             <button
               type="button"
               onClick={onOpenQuickGuide}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-red-300/35 bg-red-500/25 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:bg-red-500/35"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-red-300/35 bg-red-500/25 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 hover:bg-red-500/35"
             >
-              <Siren className="h-3.5 w-3.5 text-red-200" />
+              <Siren className="h-3.5 w-3.5 shrink-0 text-red-200" />
               Drogas Vasoativas & IOT
             </button>
             <button
               type="button"
               onClick={onOpenGlossary}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
             >
-              <BookA className="h-3.5 w-3.5 text-teal-200" />
-              Siglas Médicas (139)
+              <BookA className="h-3.5 w-3.5 shrink-0 text-teal-200" />
+              Siglas (139)
             </button>
             <button
               type="button"
               onClick={onJumpToCalculators}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
             >
-              <Calculator className="h-3.5 w-3.5 text-sky-200" />
-              Doses Pediátricas & Escores
+              <Calculator className="h-3.5 w-3.5 shrink-0 text-sky-200" />
+              Calculadoras
             </button>
           </div>
         </div>

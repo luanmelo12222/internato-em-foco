@@ -85,7 +85,7 @@ export function CommandSearch({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl gap-0 overflow-hidden rounded-2xl border p-0 shadow-2xl">
+      <DialogContent className="w-[calc(100vw-1.25rem)] max-w-xl gap-0 overflow-hidden rounded-[26px] border p-0 shadow-2xl">
         <DialogTitle className="sr-only">Busca rápida de protocolos</DialogTitle>
         <div className="flex items-center gap-2.5 border-b px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-primary" />

@@ -196,8 +196,8 @@ export function CalculatorsTab() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl pb-28 md:pb-12">
-      <div className="sticky top-0 z-20 border-b bg-background/85 px-4 pt-5 pb-4 backdrop-blur-xl sm:px-6">
+    <div className="mx-auto w-full max-w-5xl overflow-x-clip pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12">
+      <div className="sticky top-0 z-20 border-b bg-background/88 px-3.5 pt-[calc(0.9rem+env(safe-area-inset-top))] pb-3.5 backdrop-blur-2xl sm:px-6 md:pt-5 md:pb-4">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="font-serif text-2xl font-semibold text-foreground">
@@ -212,7 +212,7 @@ export function CalculatorsTab() {
           </Badge>
         </div>
 
-        <div className="no-scrollbar mt-3.5 flex gap-1.5 overflow-x-auto pb-0.5">
+        <div className="no-scrollbar mt-3.5 flex max-w-full touch-pan-x gap-1.5 overflow-x-auto pb-0.5">
           {PILLS.map((p) => (
             <button
               key={p.id}
@@ -231,7 +231,7 @@ export function CalculatorsTab() {
         </div>
       </div>
 
-      <div className="space-y-5 px-4 pt-5 sm:px-6">
+      <div className="space-y-5 px-3.5 pt-4 sm:px-6 sm:pt-5">
         {/* 1. DOSES PEDIÁTRICAS POR PESO */}
         {section === "pediatria" && (
           <CalcCard
@@ -239,8 +239,8 @@ export function CalculatorsTab() {
             subtitle="Dipirona, Paracetamol, Ibuprofeno, Amoxicilina, Cefalexina e SRO (Planos A, B e C)"
             icon={<Baby className="h-5 w-5" />}
           >
-            <div className="flex items-end gap-3 rounded-lg border bg-amber-50/70 p-3 dark:bg-amber-950/30">
-              <div className="flex-1 space-y-1">
+            <div className="flex flex-col gap-3 rounded-xl border bg-amber-50/70 p-3.5 sm:flex-row sm:items-end dark:bg-amber-950/30">
+              <div className="min-w-0 flex-1 space-y-1">
                 <Label htmlFor="ped-weight" className="text-xs font-semibold">
                   Peso da criança (kg)
                 </Label>
@@ -253,7 +253,7 @@ export function CalculatorsTab() {
                   className="bg-background font-semibold"
                 />
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {[8, 12, 18, 25].map((w) => (
                   <Button
                     key={w}
