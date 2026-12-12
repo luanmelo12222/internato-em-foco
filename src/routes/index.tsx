@@ -15,6 +15,7 @@ import { TemplatesTab } from "@/components/internato/TemplatesTab";
 import { FULL_CATALOG_PROTOCOLS } from "@/data/catalog";
 import { STARTER_TEMPLATES } from "@/data/starter-data";
 import {
+  clearRecentProtocolIds,
   getCachedTemplates,
   getCurrentRotation,
   getFavoriteProtocolIds,
@@ -158,6 +159,29 @@ function InternatoApp() {
     };
   }, []);
 
+  // Atalho Escape no desktop fecha protocolo aberto quando nenhum modal está ativo
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "Escape" &&
+        openProtocol &&
+        !commandOpen &&
+        !quickGuideOpen &&
+        !glossaryOpen
+      ) {
+        setOpenProtocol(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openProtocol, commandOpen, quickGuideOpen, glossaryOpen]);
+
+  const handleClearRecents = () => {
+    clearRecentProtocolIds();
+    setRecentIds([]);
+    toast.info("Histórico recente limpo.");
+  };
+
   const handleToggleTheme = () => {
     setTheme((prev) => {
       const next: ThemeMode = prev === "dark" ? "light" : "dark";
@@ -268,6 +292,7 @@ function InternatoApp() {
                 onOpenCommand={() => setCommandOpen(true)}
                 onOpenQuickGuide={() => setQuickGuideOpen(true)}
                 onOpenGlossary={() => setGlossaryOpen(true)}
+                onClearRecents={handleClearRecents}
               />
             )}
 

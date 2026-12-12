@@ -58,6 +58,7 @@ interface HomeTabProps {
   onOpenCommand: () => void;
   onOpenQuickGuide: () => void;
   onOpenGlossary: () => void;
+  onClearRecents?: (() => void) | undefined;
 }
 
 const AREA_ICONS: Record<AreaId, typeof Stethoscope> = {
@@ -114,6 +115,7 @@ export function HomeTab({
   onOpenCommand,
   onOpenQuickGuide,
   onOpenGlossary,
+  onClearRecents,
 }: HomeTabProps) {
   const [selectedSubarea, setSelectedSubarea] = useState<string>("todas");
   const [areaQuery, setAreaQuery] = useState("");
@@ -573,11 +575,22 @@ export function HomeTab({
         {/* Recentes + Favoritos Row */}
         {recentProtocols.length > 0 && (
           <section className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary" />
-              <h2 className="text-sm font-bold tracking-tight text-foreground">
-                Acessados Recentemente
-              </h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-primary" />
+                <h2 className="text-sm font-bold tracking-tight text-foreground">
+                  Acessados Recentemente
+                </h2>
+              </div>
+              {onClearRecents && (
+                <button
+                  type="button"
+                  onClick={onClearRecents}
+                  className="text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Limpar
+                </button>
+              )}
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {recentProtocols.map((p) => {

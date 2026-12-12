@@ -100,6 +100,10 @@ export function pushRecentProtocolId(id: string): string[] {
   return next;
 }
 
+export function clearRecentProtocolIds(): void {
+  writeJson(KEYS.recentProtocols, []);
+}
+
 /** Anotações pessoais de estudo/preferência do preceptor por protocolo (100% local, sem dados de pacientes) */
 export function getProtocolNote(protocolId: string): string {
   const all = readJson<Record<string, string>>(KEYS.protocolNotes, {});
