@@ -30,3 +30,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# PDFs de referência locais (NUNCA versionar)
+pdfs/
+
+# Variáveis de ambiente e segredos
+.env
+.env.local
+.env.*.local
+
+# Pipeline Python de ingestão
+scripts/progress.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+
