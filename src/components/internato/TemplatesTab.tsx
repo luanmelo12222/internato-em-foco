@@ -210,8 +210,8 @@ export function TemplatesTab({
     const aiPending = countPendingPlaceholders(aiResult);
 
     return (
-      <div className="mx-auto max-w-3xl pb-24">
-        <div className="sticky top-0 z-20 border-b bg-background/95 px-4 py-3 backdrop-blur-md">
+      <div className="mx-auto max-w-4xl pb-28 md:pb-12">
+        <div className="sticky top-0 z-20 border-b bg-background/85 px-4 py-3.5 backdrop-blur-xl sm:px-6">
           <div className="flex items-start gap-2">
             <Button
               type="button"
@@ -469,36 +469,36 @@ export function TemplatesTab({
 
   // Lista principal de Modelos
   return (
-    <div className="mx-auto max-w-3xl pb-24">
-      <div className="sticky top-0 z-20 border-b bg-background/95 px-4 pt-4 pb-3 backdrop-blur-md">
+    <div className="mx-auto max-w-5xl pb-28 md:pb-12">
+      <div className="sticky top-0 z-20 border-b bg-background/85 px-4 pt-5 pb-4 backdrop-blur-xl sm:px-6">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h1 className="font-serif text-xl text-foreground">
+            <h1 className="font-serif text-2xl font-semibold text-foreground">
               Modelos de Prontuário
             </h1>
             <p className="text-xs text-muted-foreground">
-              Esqueletos offline + preenchimento assistido por IA
+              Esqueletos offline + preenchimento assistido por IA com trava anti-alucinação
             </p>
           </div>
           <Button
             type="button"
             size="sm"
             onClick={() => setNewOpen(true)}
-            className="gap-1"
+            className="gap-1.5 rounded-xl shadow-xs"
           >
             <Plus className="h-4 w-4" /> Novo Modelo
           </Button>
         </div>
 
         {/* Filtro por categoria */}
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+        <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
           <button
             type="button"
             onClick={() => setCategoryFilter("todos")}
             className={cn(
-              "shrink-0 rounded-full border px-3 py-1 text-xs font-medium",
+              "shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition-all",
               categoryFilter === "todos"
-                ? "border-primary bg-primary text-primary-foreground"
+                ? "border-primary bg-primary text-primary-foreground shadow-2xs"
                 : "bg-card text-muted-foreground hover:text-foreground",
             )}
           >
@@ -510,9 +510,9 @@ export function TemplatesTab({
               type="button"
               onClick={() => setCategoryFilter(cat.id)}
               className={cn(
-                "shrink-0 rounded-full border px-3 py-1 text-xs font-medium",
+                "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-all",
                 categoryFilter === cat.id
-                  ? "border-primary bg-primary text-primary-foreground"
+                  ? "border-primary bg-primary text-primary-foreground shadow-2xs"
                   : "bg-card text-muted-foreground hover:text-foreground",
               )}
             >
@@ -522,12 +522,12 @@ export function TemplatesTab({
         </div>
 
         {/* Filtro por área */}
-        <div className="mt-1.5 flex gap-1.5 overflow-x-auto">
+        <div className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto">
           <button
             type="button"
             onClick={() => setAreaFilter("todas")}
             className={cn(
-              "shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium",
+              "shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors",
               areaFilter === "todas"
                 ? "bg-accent text-accent-foreground"
                 : "text-muted-foreground hover:bg-muted",
@@ -541,9 +541,9 @@ export function TemplatesTab({
               type="button"
               onClick={() => setAreaFilter(a.id)}
               className={cn(
-                "shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium",
+                "shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors",
                 areaFilter === a.id
-                  ? "bg-accent text-accent-foreground"
+                  ? "bg-accent text-accent-foreground font-semibold"
                   : "text-muted-foreground hover:bg-muted",
               )}
             >
@@ -553,9 +553,9 @@ export function TemplatesTab({
         </div>
       </div>
 
-      <div className="space-y-2.5 px-4 pt-4">
+      <div className="grid gap-3 px-4 pt-5 sm:grid-cols-2 sm:px-6">
         {filteredTemplates.length === 0 ? (
-          <div className="rounded-xl border border-dashed bg-card p-6 text-center text-sm text-muted-foreground">
+          <div className="col-span-full rounded-2xl border border-dashed bg-card p-8 text-center text-sm text-muted-foreground">
             Nenhum modelo encontrado para este filtro. Toque em{" "}
             <strong>+ Novo Modelo</strong> para cadastrar o esqueleto do seu rodízio.
           </div>

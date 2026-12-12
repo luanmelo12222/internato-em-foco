@@ -1,0 +1,2551 @@
+[
+  {
+    "id": "fv-01-analgesia-no-pronto-socorro-e-ambulatori",
+    "code": "FV-01",
+    "slug": "fv-01-analgesia-no-pronto-socorro-e-ambulatorio",
+    "area": "upa",
+    "subarea": "Analgesia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Analgesia no Pronto Socorro e Ambulatório",
+    "cid10": "R52",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Analgésico e/ou AINE + Opioide Fraco Analgésico e/ou AINE + Opioide Forte Alguns exemplos de medicamentos de acordo Tomar 1 a 2 comprimido(s), via oral, de 6/6h, se dor. Se necessário, associar com AINE: Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias se",
+    "exams": "ANALGESIA\n\nANALGÉSICO\nAINE\nOPIOIDE\nFRACO\nOPIOIDE\nFORTE\nDipirona\nDiclofenaco\nTramadol\nMorfina\nParacetamol\nIbuprofeno\nCodeína\nDOR LEVE:\nAnalgésico e/ou AINE\nDOR MODERADA:\nAnalgésico e/ou AINE + Opioide Fraco\nDOR FORTE:\nAnalgésico e/ou AINE + Opioide Forte\nESCALA DA DOR\nPARA ANALGESIA ADEQUADA AVALIE A INTENSIDADE DA DOR E\nPRESCREVA O TRATAMENTO MAIS ADEQUADO:\nANALGESIA\nESCALA DA DOR:\nSEM DOR - 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 - DOR INSUPORTÁVEL\nDOR\nLEVE\nDOR\nMODERADA\nDOR\nFORTE\nAlguns exemplos de medicamentos de acordo\ncom sua classe:\n[\n[\n[\n\nVIA ORAL\nVIA PARENTERAL\nANALGÉSICOS SIMPLES\nAINE (ANTI-INFLAMATÓRIOS NÃO ESTEROIDES)\nVIA ORAL\nANALGESIA\n\nVIA PARENTERAL\nAINE (ANTI-INFLAMATÓRIOS NÃO ESTEROIDES)\nAINE SELETICO COX-2\nVIA ORAL\nCORTICOIDE (DOSE ANTI-INFLAMATÓRIA)*\n*ORIENTO PRESCREVER SOMENTE NO PRONTO SOCORRO\nVIA ORAL\nANALGESIA\n\nVIA ORAL\nVIA PARENTERAL\nCORTICOIDE (DOSE ANTI-INFLAMATÓRIA)*\n*ORIENTO PRESCREVER SOMENTE NO PRONTO SOCORRO\nVIA PARENTERAL\nOPIOIDE FRACO\nOPIOIDE FORTE\nVIA ORAL\nANALGESIA\n\nOPIOIDE FORTE\nVIA PARENTERAL\nRELAXANTE MUSCULAR\nVIA ORAL\nVIA PARENTERAL\nANALGESIA\n\nDOR AGUDA LEVE\n1) Dipirona 1000 mg/2mL – 2 mL + 18 mL AD via EV\nOU\n1) Dipirona 1000 mg/2mL – 2 mL + 18 mL AD via EV\n2) Dexametasona 4 mg/mL – 2,5 mL + 17,5 mL AD via EV\nPRESCRIÇÃO NO PRONTO SOCORRO\nDOR AGUDA MODERADA\n1) Dipirona 1000 mg/2mL – 2 mL + 18 mL AD via  EV\n2) Dexametasona 10mg/2,5mL – 2,5 mL + 17,5 mL AD via EV\n3) Diclofenaco 75 mg/3mL – 3 mL via IM\nANALGESIA\nDOR AGUDA INTENSA\n1) Dipirona 1000 mg/2mL – 2 mL + 18 mL AD via EV\n2) Tramadol 50 mg/mL – 1 a 2 mL + SF0,9% 100 mL via EV\nOU\n1) Dipirona 1000 mg/2mL – 2 mL + 18 mL AD via EV\n2) Morfina 10 mg/mL – 1 mL + SF0,9% 9 mL, administrar 3 mL via EV\n\nDOR AGUDA LEVE/MODERADA\n1) Dipirona 500 mg -------------------------------------------------------------- 1 cx\nTomar 1 a 2 comprimido(s), via oral, de 6/6h, se dor.\nSe necessário, associar com AINE:\n2) Diclofenaco 50 mg --------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor\nintensa.\nPRESCRIÇÃO AMBULATORIAL\nDOR AGUDA MODERADA/INTENSA\n1) Dipirona 500 mg ------------------------------------------------------------- 1 cx\nTomar 1 a 2 comprimido(s), via oral, de 6/6h, se dor.\n2) Diclofenaco 50 mg ---------------------------------------------------------- 1 cx\nTomar 1 comprimido via oral de 8/8h, por até 5 dias seguidos, se dor\nintensa.\n3) *Tramadol 50 mg ----------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 6/6h, se dor intensa refratária a\nanalgesia inicial\n*Tramadol 50 mg é prescrito em receita de controle especial em duas vias\nANALGESIA",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 1000 mg/2mL",
+        "route": "EV",
+        "posology": "2 mL + 18 mL AD via EV",
+        "group": "Dor Aguda Leve"
+      },
+      {
+        "drug": "Dexametasona 4 mg/mL",
+        "route": "EV",
+        "posology": "2,5 mL + 17,5 mL AD via EV",
+        "group": "Dor Aguda Leve"
+      },
+      {
+        "drug": "Dipirona 1000 mg/2mL",
+        "route": "Conduta / Uso",
+        "posology": "2 mL + 18 mL AD via  EV",
+        "group": "Dor Aguda Moderada"
+      },
+      {
+        "drug": "Dexametasona 10mg/2,5mL",
+        "route": "EV",
+        "posology": "2,5 mL + 17,5 mL AD via EV",
+        "group": "Dor Aguda Moderada"
+      },
+      {
+        "drug": "Diclofenaco 75 mg/3mL – 3 mL via IM",
+        "route": "IM",
+        "posology": "ANALGESIA",
+        "group": "Dor Aguda Moderada"
+      },
+      {
+        "drug": "Tramadol 50 mg/mL",
+        "route": "EV",
+        "posology": "1 a 2 mL + SF0,9% 100 mL via EV",
+        "group": "Dor Aguda Intensa"
+      },
+      {
+        "drug": "Morfina 10 mg/mL",
+        "route": "EV",
+        "posology": "1 mL + SF0,9% 9 mL, administrar 3 mL via EV",
+        "group": "Dor Aguda Intensa"
+      },
+      {
+        "drug": "Dipirona 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 a 2 comprimido(s), via oral, de 6/6h, se dor. Se necessário, associar com AINE:",
+        "group": "Dor Aguda Leve/Moderada",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Diclofenaco 50 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor intensa.",
+        "group": "Dor Aguda Leve/Moderada",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Dipirona 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 a 2 comprimido(s), via oral, de 6/6h, se dor.",
+        "group": "Dor Aguda Moderada/Intensa",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Diclofenaco 50 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido via oral de 8/8h, por até 5 dias seguidos, se dor intensa.",
+        "group": "Dor Aguda Moderada/Intensa",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "*Tramadol 50 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, se dor intensa refratária a analgesia inicial *Tramadol 50 mg é prescrito em receita de controle especial em duas vias ANALGESIA",
+        "group": "Dor Aguda Moderada/Intensa",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 6–13). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 6
+  },
+  {
+    "id": "fv-02-edema-agudo-de-pulmao-hipertensivo-perfi",
+    "code": "FV-02",
+    "slug": "fv-02-edema-agudo-de-pulmao-hipertensivo-perfil-b",
+    "area": "upa",
+    "subarea": "Cardiologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "Edema Agudo de Pulmão Hipertensivo (Perfil B)",
+    "cid10": "J81",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Nitroprussiato 50 mg/2mL EV em BIC - Titular BIC de 2 em 2mL/h a cada 3-5 min - Dose inicial: 0,5 – 1 mg/kg - Dose para usuário crônico: 1-2x dose usual 1cp VO (40 mg) = 1 amp EV (20 mg) Ex: 2 cp/dia = 2 a 4 amp EV",
+    "exams": "ESQUEMA DE TRATAMENTO\nEDEMA AGUDO DE PULMÃO HIPERTENSIVO\nPERFIL B\n1) Vasodilatador endovenoso\nNitroprussiato 50 mg/2mL EV em BIC\n- Titular BIC de 2 em 2mL/h a cada 3-5 min\n(MÁX: 45 mL/h)\n#PAS Alvo: 110-130 mmHg#\n2) Diurético de alça\nFurosemida 20 mg/2mL EV\n- Dose inicial: 0,5 – 1 mg/kg\nEx: 70 KG = 3,5 - 7,0 mL)\n- Dose para usuário crônico: 1-2x dose usual\n1cp VO (40 mg) = 1 amp EV (20 mg)\nEx: 2 cp/dia = 2 a 4 amp EV\n# Reavaliar após 20 min e repetir, se necessário #\n3) VNI\nCPAP, se satO2 < 90 %\nPressão: 5-10 cmH2O\nVolume corrente: 6-8 mL/h\n# SatO2 alvo: 90-94% #\n\nPRESCRIÇÃO NO PRONTO SOCORRO\nEDEMA AGUDO DE PULMÃO HIPERTENSIVO\nPERFIL B\nPACIENTE SEM USO CRÔNICO DE FUROSEMIDA\n1) Nitroprussiato 50 mg/2mL – Diluir 2 mL em SG5% 248 mL e infundir via\nEV em BIC a 2 mL/h\n2) Furosemida 20 mg/2mL – administrar 4 mL via EV em bolus\n3) Oxigênio suplementar com VNI CPAP – 5 cmH2O, se SATO2<90%\nPACIENTE EM USO CRÔNICO DE FUROSEMIDA\n(2 CP/DIA: 80 MG/DIA)\n1) Nitroprussiato 50 mg/2mL – Diluir 2 mL em SG5% 248 mL e infundir via\nEV em BIC a 2 mL/h\n2) Furosemida 20 mg/2mL – administrar 8 mL via EV em bolus\n3) Oxigênio suplementar com VNI CPAP – 5 cmH2O, se SATO2<90%",
+    "prescriptions": [
+      {
+        "drug": "Nitroprussiato 50 mg/2mL – Diluir 2 mL em SG5% 248 mL e infundir via",
+        "route": "EV",
+        "posology": "EV em BIC a 2 mL/h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Furosemida 20 mg/2mL",
+        "route": "EV",
+        "posology": "administrar 4 mL via EV em bolus",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Oxigênio suplementar com VNI CPAP – 5 cmH2O, se SATO2<90%",
+        "route": "Conduta / Uso",
+        "posology": "PACIENTE EM USO CRÔNICO DE FUROSEMIDA (2 CP/DIA: 80 MG/DIA)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Furosemida 20 mg/2mL",
+        "route": "EV",
+        "posology": "administrar 8 mL via EV em bolus",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Oxigênio suplementar com VNI CPAP",
+        "route": "Conduta / Uso",
+        "posology": "5 cmH2O, se SATO2<90%",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 15–16). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 15
+  },
+  {
+    "id": "fv-03-iam-com-supra-de-st-angioplastia-e-tromb",
+    "code": "FV-03",
+    "slug": "fv-03-iam-com-supra-de-st-angioplastia-e-trombolise",
+    "area": "upa",
+    "subarea": "Cardiologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "IAM com Supra de ST (Angioplastia e Trombólise)",
+    "cid10": "I21",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "ATT: Seguir sempre o protocolo adotado pela instituição. As sugestões cada 5 min, se dor torácica (Máx.: 3 cp - 15 mg) via EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA elevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou",
+    "exams": "PRESCRIÇÃO NO PRONTO SOCORRO\nINFARTO AGUDO DO MIOCÁRDIO\nCOM SUPRA DE ST\nATT: Seguir sempre o protocolo adotado pela instituição. As sugestões\nde prescrição a seguir devem ser utilizadas como norteadoras.\nPACIENTE CANDIDATO À ANGIOPLASTIA PRIMÁRIA\n1)  Dieta oral zero\n2) AAS 100 mg/cp – administrar 3 cp (300 mg), via oral (mastigar e engolir),\nimediatamente\n3) Clopidogrel 75 mg/cp – administrar 8 cp (600 mg), via oral,\nimediatamente\n4)  *Dinitrato de Isossorbida 5 mg/cp – administrar 1 cp, via sublingual, a\ncada 5 min, se dor torácica (Máx.: 3 cp - 15 mg)\n5) *Nitroglicerina 25mg/5mL – diluir 10 mL em SG5% 240 mL e administrar\nvia EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA\nelevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou\nredução da PA (Máx: 45 mL/h – 120mL/h) PA alvo: 130x90 mmHg\n6)  *Morfina 10 mg/mL – diluir 1 mL em 9 mL de SF0,9%, administrar 2 mL a\ncada 5 min, se dor torácica refratária ao Nitrato SL e EV (Máx.: 25 mg)\n7)  Rosuvastatina 40 mg/cp – administrar 1 cp VO 1 vez por dia\n8)  *Enalapril 10 mg/cp – administrar 1 cp VO 12/12h\n9)  Monitorização contínua\n10) *Glicemia capilar de 6/6h – manter glicemia entre 70-180 mmHg\n11)  CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg\n\nINFARTO AGUDO DO MIOCÁRDIO\nCOM SUPRA DE ST\nPACIENTE CANDIDATO À ANGIOPLASTIA PRIMÁRIA\n*Nitrato\nContraindicações:\nUso de Tadalafil/Sildenafil nas últimas 24h;\nIAMCST com Infarto de VD associado;\nHipotensão (PAS < 110 mmHg)\n*Morfina:\nO nitrato (via SL e/ou EV) deve ser utilizado como analgesia de primeira\nescolha para alívio da dor torácica. Somente se dor  refratária ao\nnitrato, orienta-se a administração de morfina.\nNão utilizar morfina rotineiramente;\nContraindicada se IAMCST com Infarto de VD associado;\n*IECA:\nAdministrar em todos os pacientes com DM e/ou HAS e/ou ICFER\nSe intolerância, trocar por BRA\n*Glicemia capilar:\nSe necessário, o controle da hiperglicemia pode ser feito com a\nadministração de Insulina Regular via SC de acordo com a escala\nexemplificada abaixo:\n181-200: 2 UI // 201-250: 4 UI // 251-300: 6UI // 301-350: 8UI //\n351-400: 10 UI //  ≥ 400: 12 UI\n\nINFARTO AGUDO DO MIOCÁRDIO\nCOM SUPRA DE ST\nPACIENTE CANDIDATO À TROMBÓLISE\n1) Dieta oral zero\n2) AAS 100 mg/cp – administrar 3 cp (300 mg), via oral (mastigar e engolir),\nimediatamente\n3) Clopidogrel 75 mg/cp – administrar 4 cp (300 mg), via oral,\nimediatamente\n4) Enoxaparina 60 mg/0,6mL – administrar 0,3 mL (30 mg), via\nENDOVENOSA, imediatamente\n5) *Enoxaparina – administrar 1mg/kg, via SC, de 12/12h – iniciar 15\nminutos após administração do item 4\n6) *TROMBOLÍTICO via EV (ver a seguir)\n7) *Dinitrato de Isossorbida 5 mg/cp – administrar 1 cp, via sublingual, a\ncada 5 min, se dor torácica (Máx.: 3 cp - 15 mg)\n8) *Nitroglicerina 25mg/5mL – diluir 10 mL em SG5% 240 mL e administrar\nvia EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA\nelevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou\nredução da PA (Máx: 45 mL/h – 120mL/h) PA alvo: 130x90 mmHg\n9) *Morfina 10 mg/mL – diluir 1 mL em 9 mL de SF0,9%, administrar 2 mL a\ncada 5 min, se dor torácica refratária ao Nitrato SL e EV (Máx.: 25 mg)\n10) Rosuvastatina 40 mg/cp – administrar 1 cp VO 1 vez por dia\n11) *Enalapril 10 mg/cp – administrar 1 cp VO 12/12h\n12) Monitorização contínua\n13) Glicemia capilar de 6/6h – manter glicemia entre 70-180 mmHg\n14) CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg\n\nINFARTO AGUDO DO MIOCÁRDIO\nCOM SUPRA DE ST\nPACIENTE CANDIDATO À TROMBÓLISE\n*Clopidogrel:\nSe idade ≥ 75 anos, administrar 1 cp (75 mg)\n*Enoxaparina:\nAs duas primeiras doses (dose EV + primeira dose SC) não devem\nultrapassar 100 mg no total. Ex:\nPct 70 kg (30 mg EV + 70 mg SC 12/12h);\nPct 80 kg (30 mg EV + 70 mg SC após 15 min da dose EV – após 12h,\nfazer ajuste para 80 mg SC 12/12h)\nSe idade ≥ 75 anos: não fazer bolus EV. Administrar dose de 0,75 mg/kg\nSC de 12/12h\nSe TFG≤30: não fazer boléusEV. Administrar dose de 1 mg/kg SC 1x/dia\n*Nitrato:\nContraindicações:\nUso de Tadalafil/Sildenafil nas últimas 24h;\nIAMCSST com Infarto de VD associado;\nHipotensão (PAS < 110 mmHg)\n*Morfina:\nO nitrato (via SL e/ou EV) deve ser utilizado como analgesia de primeira\nescolha para alívio da dor torácica. Somente se dor  refratária ao\nnitrato, orienta-se a administração de morfina.\nNão utilizar morfina rotineiramente;\nContraindicada se IAMCST com Infarto de VD associado;\n*IECA:\nAdministrar em todos os pacientes com DM e/ou HAS e/ou ICFER\nSe intolerância, trocar por BRA\n*Glicemia capilar:\nSe necessário, o controle da hiperglicemia pode ser feito com a\nadministração de Insulina Regular via SC de acordo com a escala\nexemplificada abaixo:\n181-200: 2 UI // 201-250: 4 UI // 251-300: 6UI // 301-350: 8UI //\n351-400: 10 UI // ≥ 400: 12 UI\n\nINFARTO AGUDO DO MIOCÁRDIO\nCOM SUPRA DE ST\nPACIENTE CANDIDATO À TROMBÓLISE\n*Trombolítico:\nAvaliar atentamente as contraindicações absolutas e relativas antes de\nadministrar o medicamento\nTENECTEPLASE 5 mg/ml:\nAdministrar via EV em bolus, por 5-10 segundos, de acordo com o\npeso do paciente:\n<60kg: 30 mg (6 mL)\n60-69 kg: 35 mg (7 mL)\n70-79 kg: 40 mg (8 mL)\n80-89 kg: 45 mg (9 mL)\n≥90 kg: 50 mg (10 mL)\nSe idade maior que 75 anos,\nconsiderar 50% da dose recomendada\nALTEPLASE 1 mg/ml:\nPaciente > 65 kg\nAdministrar 15 mL (15 mg) via EV em bolus, por 1-2 minutos,\nseguido de 50 mL (50 mg) via EV em 30 minutos e, após, 35 mL\n(35 mg) via EV em mais 60 minutos.\nPaciente < 65 kg\nAdministrar 15 mL (15 mg) via EV em bolus (1-2 minutos),\nseguido de 0,75mg/kg (máx.: 50 mg) via EV em 30 minutos e,\napós, 0,5 mg/kg (máx.: 35 mg) via EV em 60 minutos.\nATT.: A dose total não deve exceder 100 mg",
+    "prescriptions": [
+      {
+        "drug": "Dieta oral zero",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "AAS 100 mg/cp – administrar 3 cp (300 mg), via oral (mastigar e engolir),",
+        "route": "VO",
+        "posology": "imediatamente",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "Clopidogrel 75 mg/cp – administrar 8 cp (600 mg), via oral,",
+        "route": "VO",
+        "posology": "imediatamente",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "*Dinitrato de Isossorbida 5 mg/cp – administrar 1 cp, via sublingual, a",
+        "route": "SL",
+        "posology": "cada 5 min, se dor torácica (Máx.: 3 cp - 15 mg)",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "*Nitroglicerina 25mg/5mL – diluir 10 mL em SG5% 240 mL e administrar",
+        "route": "EV",
+        "posology": "via EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA elevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou redução da PA (Máx: 45 mL/h – 120mL/h) PA alvo: 130x90 mmHg",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "*Morfina 10 mg/mL – diluir 1 mL em 9 mL de SF0,9%, administrar 2 mL a",
+        "route": "EV",
+        "posology": "cada 5 min, se dor torácica refratária ao Nitrato SL e EV (Máx.: 25 mg)",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "Rosuvastatina 40 mg/cp",
+        "route": "VO",
+        "posology": "administrar 1 cp VO 1 vez por dia",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "*Enalapril 10 mg/cp",
+        "route": "VO",
+        "posology": "administrar 1 cp VO 12/12h",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "Monitorização contínua",
+        "route": "Conduta / Uso",
+        "posology": "Monitorização contínua",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "*Glicemia capilar de 6/6h",
+        "route": "Conduta / Uso",
+        "posology": "manter glicemia entre 70-180 mmHg",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      },
+      {
+        "drug": "CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg",
+        "route": "Conduta / Uso",
+        "posology": "CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg",
+        "group": "Paciente Candidato à Angioplastia Primária"
+      }
+    ],
+    "patient_guidance": "• 1)  Dieta oral zero\n• 1) Dieta oral zero",
+    "red_flags": "• de prescrição a seguir devem ser utilizadas como norteadoras.\n• Contraindicações:\n• O nitrato (via SL e/ou EV) deve ser utilizado como analgesia de primeira\n• Não utilizar morfina rotineiramente;\n• Contraindicada se IAMCST com Infarto de VD associado;\n• Se idade ≥ 75 anos: não fazer bolus EV. Administrar dose de 0,75 mg/kg\n• Se TFG≤30: não fazer boléusEV. Administrar dose de 1 mg/kg SC 1x/dia\n• Avaliar atentamente as contraindicações absolutas e relativas antes de",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 17–21). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 17
+  },
+  {
+    "id": "fv-04-iam-sem-supra-de-st-iamssst",
+    "code": "FV-04",
+    "slug": "fv-04-iam-sem-supra-de-st-iamssst",
+    "area": "upa",
+    "subarea": "Cardiologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "IAM sem Supra de ST (IAMSSST)",
+    "cid10": "I21.4",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "ATT: Seguir sempre o protocolo adotado pela instituição. As sugestões cada 5 min, se dor torácica (Máx.: 3 cp - 15 mg) via EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA elevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou",
+    "exams": "PRESCRIÇÃO NO PRONTO SOCORRO\nINFARTO AGUDO DO MIOCÁRDIO\nSEM SUPRA DE ST\nATT: Seguir sempre o protocolo adotado pela instituição. As sugestões\nde prescrição a seguir devem ser utilizadas como norteadoras.\n1) Dieta oral branda (Dieta zero, se CATE em menos de 12h)\n2) AAS 100 mg/cp – administrar 3 cp (300 mg) via oral (mastigar e engolir),\nimediatamente\n3) *Clopidogrel 75 mg/cp – administrar 4 cp (300 mg) via oral,\nimediatamente\n4) *Enoxaparina - administrar 1 mg/kg, via SC, de 12/12H\n5) *Dinitrato de Isossorbida 5 mg/cp – Administrar 1 cp, via sublingual, a\ncada 5 min, se dor torácica (Máx.: 3 cp - 15 mg)\n6) *Nitroglicerina 25mg/5mL – diluir 10 mL em SG5% 240 mL e administrar\nvia EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA\nelevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou\nredução da PA (Máx: 45 mL/h – 120mL/h) PA alvo: 130x90 mmHg\n7) *Atenolol 25 mg/cp – administrar 1 cp, VO, de 12/12h\n8) *Enalapril 10 mg/cp – administrar 1 cp, VO, de 12/12h\n9) Rosuvastatina 40 mg/cp – administrar 1 cp, VO, uma vez por dia\n10) Monitorização contínua\n11) *Glicemia capilar de 6/6h – manter glicemia entre 70-180 mmHg\n12) CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg\n\nINFARTO AGUDO DO MIOCÁRDIO\nSEM SUPRA DE ST\n*Clopidogrel:\nNão administrar se realização de CATE for em menos de 24h\n*Enoxaparina:\nSe idade ≥ 75 anos: não fazer bolus EV. Administrar dose de 0,75 mg/kg\nSC de 12/12h\nSe TFG≤30: não fazer bolus EV. Administrar dose de 1 mg/kg SC 1x/dia\n*Nitrato:\nContraindicações:\nUso de Tadalafil/Sildenafil nas últimas 24h;\nIAMCST com Infarto de VD associado;\nHipotensão (PAS < 110 mmHg)\n*Betabloqueador:\nNão administrar betabloqueador se bradicardia, hipotensão ou risco\npara choque cardiogênico\n*IECA:\nAdministrar em todos os pacientes com DM ou HAS ou ICFER\nSe intolerância, trocar por BRA\n*Glicemia capilar:\nSe necessário, o controle da hiperglicemia pode ser feito com a\nadministração de Insulina Regular via SC de acordo com a escala\nexemplificada abaixo:\n181-200: 2 UI // 201-250: 4 UI // 251-300: 6UI // 301-350: 8UI //\n351-400: 10 UI // ≥ 400: 12 UI",
+    "prescriptions": [
+      {
+        "drug": "Dieta oral branda (Dieta zero, se CATE em menos de 12h)",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral branda (Dieta zero, se CATE em menos de 12h)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "AAS 100 mg/cp – administrar 3 cp (300 mg) via oral (mastigar e engolir),",
+        "route": "VO",
+        "posology": "imediatamente",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Clopidogrel 75 mg/cp – administrar 4 cp (300 mg) via oral,",
+        "route": "VO",
+        "posology": "imediatamente",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Enoxaparina",
+        "route": "SC",
+        "posology": "administrar 1 mg/kg, via SC, de 12/12H",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Dinitrato de Isossorbida 5 mg/cp – Administrar 1 cp, via sublingual, a",
+        "route": "SL",
+        "posology": "cada 5 min, se dor torácica (Máx.: 3 cp - 15 mg)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Nitroglicerina 25mg/5mL – diluir 10 mL em SG5% 240 mL e administrar",
+        "route": "EV",
+        "posology": "via EV em BIC 3 mL/h, se dor torácica refratária ao Nitrato SL e/ou PA elevada - incrementar 3 mL/h a cada 5 min até melhora sintomática ou redução da PA (Máx: 45 mL/h – 120mL/h) PA alvo: 130x90 mmHg",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Atenolol 25 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "administrar 1 cp, VO, de 12/12h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Enalapril 10 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "administrar 1 cp, VO, de 12/12h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Rosuvastatina 40 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "administrar 1 cp, VO, uma vez por dia",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Monitorização contínua",
+        "route": "Conduta / Uso",
+        "posology": "Monitorização contínua",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "*Glicemia capilar de 6/6h",
+        "route": "Conduta / Uso",
+        "posology": "manter glicemia entre 70-180 mmHg",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg",
+        "route": "Conduta / Uso",
+        "posology": "CN O2 2-3 l/min, se SATO2 < 90% ou SpO2 < 60 mmHg",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• 1) Dieta oral branda (Dieta zero, se CATE em menos de 12h)",
+    "red_flags": "• de prescrição a seguir devem ser utilizadas como norteadoras.\n• Se idade ≥ 75 anos: não fazer bolus EV. Administrar dose de 0,75 mg/kg\n• Se TFG≤30: não fazer bolus EV. Administrar dose de 1 mg/kg SC 1x/dia\n• Contraindicações:\n• para choque cardiogênico",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 22–23). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 22
+  },
+  {
+    "id": "fv-05-alergia-leve-e-moderada",
+    "code": "FV-05",
+    "slug": "fv-05-alergia-leve-e-moderada",
+    "area": "upa",
+    "subarea": "Dermatologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Alergia Leve e Moderada",
+    "cid10": "L50",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "(não sedantes é a primeira escolha) Loratadina 10 mg/cp -  01 comprimido, via oral, 1 vez por dia Desloratadina 5 mg/cp -  01 comprimido, via oral, 1 vez por dia Fexofenadina 120 mg/cp - 01 comprimido, via oral, 1 vez por dia",
+    "exams": "OPÇÕES DE TRATAMENTO\nALERGIA LEVE/MODERADA\nPROCESSO ALÉRGICO LEVE\nEscolha uma das opções\n(não sedantes é a primeira escolha)\nNão sedantes:\nLoratadina 10 mg/cp -  01 comprimido, via oral, 1 vez por dia\nDesloratadina 5 mg/cp -  01 comprimido, via oral, 1 vez por dia\nFexofenadina 120 mg/cp - 01 comprimido, via oral, 1 vez por dia\nBilastina 20 mg/cp - 01 comprimido, via oral, 1 vez por dia\nSedantes:\nVia oral\nPrometazina 25 mg/cp - 01 comprimido, via oral, de 8/8h\nDexclorfeniramina 2 mg/cp - 01 comprimido, via oral, de 8/8h\nHidroxizina 25 mg/cp - 01 comprimido, via oral, de 8/8h\nVia parenteral\nPrometazina 50mg/2mL - 2 mL via IM (MÁX: 100mg/dia)\n\nPRESCRIÇÃO NO PRONTO SOCORRO\nALERGIA LEVE/MODERADA\nPROCESSO ALÉRGICO MODERADO\n1) Prometazina injetável 50 mg/2ml – administrar 2 mL, via IM profundo\n2) Hidrocortisona injetável 100 mg/fr – diluir 2 fr em 50 mL de SF0,9% e\nadministrar via EV em 15 minutos\nOU\n2) Metilprednisolona injetável 125 mg/fr – reconstituir 1 fr em 2 mL do\ndiluente próprio e diluir em SF0,9% 50 mL – administrar via EV em 30\nminutos\nPRESCRIÇÃO AMBULATORIAL\nPROCESSO ALÉRGICO LEVE\n1) Loratadina 10 mg  ------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia, se alergia.\nPROCESSO ALÉRGICO MODERADO\n1) Loratadina 10 mg------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia, por 5 dias.\n2) Prednisona 20 mg ------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia, pela manhã, por 5 dias.",
+    "prescriptions": [
+      {
+        "drug": "Prometazina injetável 50 mg/2ml",
+        "route": "IM",
+        "posology": "administrar 2 mL, via IM profundo",
+        "group": "Processo Alérgico Moderado"
+      },
+      {
+        "drug": "Hidrocortisona injetável 100 mg/fr – diluir 2 fr em 50 mL de SF0,9% e",
+        "route": "EV",
+        "posology": "administrar via EV em 15 minutos",
+        "group": "Processo Alérgico Moderado"
+      },
+      {
+        "drug": "Metilprednisolona injetável 125 mg/fr – reconstituir 1 fr em 2 mL do",
+        "route": "EV",
+        "posology": "diluente próprio e diluir em SF0,9% 50 mL – administrar via EV em 30 minutos",
+        "group": "Processo Alérgico Moderado"
+      },
+      {
+        "drug": "Loratadina 10 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, uma vez por dia, se alergia.",
+        "group": "Processo Alérgico Leve",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Loratadina 10 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, uma vez por dia, por 5 dias.",
+        "group": "Processo Alérgico Moderado",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Prednisona 20 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, uma vez por dia, pela manhã, por 5 dias.",
+        "group": "Processo Alérgico Moderado",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 25–26). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 25
+  },
+  {
+    "id": "fv-06-anafilaxia",
+    "code": "FV-06",
+    "slug": "fv-06-anafilaxia",
+    "area": "upa",
+    "subarea": "Dermatologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "Anafilaxia",
+    "cid10": "T78.2",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Adrenalina 1 mg/mL – administrar 0,5 mL via IM (pode repetir a cada 5-15 Amoxicilina + Clavulanato 875+125mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefadroxila 500 mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefalexina 500 mg/cp – 1 cp, VO, 6/6h, por 7 dias",
+    "exams": "TRATAMENTO\nANAFILAXIA\nAdrenalina 1 mg/mL – administrar 0,5 mL via IM (pode repetir a cada 5-15\nmin por até 3 vezes)\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Dieta oral zero\n2) Adrenalina 1 mg/mL – aplicar 0,5 mL via IM em face anterolateral da coxa\n3) SF 0,9% 1000 mL – correr via EV em 1 hora\nCELULITE/ERISIPELA\nOPÇÕES DE TRATAMENTO (MONOTERAPIA)\nVia oral:\nAmoxicilina + Clavulanato 875+125mg/cp – 1 cp, VO, 12/12h, por 7 dias\nCefadroxila 500 mg/cp – 1 cp, VO, 12/12h, por 7 dias\nCefalexina 500 mg/cp – 1 cp, VO, 6/6h, por 7 dias\nVia parenteral:\nOxacilina 500 mg/fr – 2 g, via EV, 4/4h, por 7 dias\nCeftriaxona 1 g/fr – 1 g, via EV, 12/12h, por 7 dias\nCeftriaxona 1g/fr – 2 g, via EV, 24/24h, por 7 dias\nClindamicina 600 mg/4mL – 600 mg, via EV, 8/8h, por 7 dias",
+    "prescriptions": [
+      {
+        "drug": "Dieta oral zero",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Adrenalina 1 mg/mL",
+        "route": "IM",
+        "posology": "aplicar 0,5 mL via IM em face anterolateral da coxa",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SF 0,9% 1000 mL – correr via EV em 1 hora",
+        "route": "EV",
+        "posology": "CELULITE/ERISIPELA OPÇÕES DE TRATAMENTO (MONOTERAPIA) Via oral: Amoxicilina + Clavulanato 875+125mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefadroxila 500 mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefalexina 500 mg/cp – 1 cp, VO, 6/6h, por 7 dias Via parenteral: Oxacilina 500 mg/fr – 2 g, via EV, 4/4h, por 7 dias Ceftriaxona 1 g/fr – 1 g, via EV, 12/12h, por 7 dias Ceftriaxona 1g/fr – 2 g, via EV, 24/24h, por 7 dias Clindamicina 600 mg/4mL – 600 mg, via EV, 8/8h, por 7 dias",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• 1) Dieta oral zero",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 27–27). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 27
+  },
+  {
+    "id": "fv-07-celulite-e-erisipela",
+    "code": "FV-07",
+    "slug": "fv-07-celulite-e-erisipela",
+    "area": "upa",
+    "subarea": "Dermatologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "enfermaria",
+      "ambulatorio"
+    ],
+    "title": "Celulite e Erisipela",
+    "cid10": "L03",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Adrenalina 1 mg/mL – administrar 0,5 mL via IM (pode repetir a cada 5-15 Amoxicilina + Clavulanato 875+125mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefadroxila 500 mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefalexina 500 mg/cp – 1 cp, VO, 6/6h, por 7 dias",
+    "exams": "TRATAMENTO\nANAFILAXIA\nAdrenalina 1 mg/mL – administrar 0,5 mL via IM (pode repetir a cada 5-15\nmin por até 3 vezes)\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Dieta oral zero\n2) Adrenalina 1 mg/mL – aplicar 0,5 mL via IM em face anterolateral da coxa\n3) SF 0,9% 1000 mL – correr via EV em 1 hora\nCELULITE/ERISIPELA\nOPÇÕES DE TRATAMENTO (MONOTERAPIA)\nVia oral:\nAmoxicilina + Clavulanato 875+125mg/cp – 1 cp, VO, 12/12h, por 7 dias\nCefadroxila 500 mg/cp – 1 cp, VO, 12/12h, por 7 dias\nCefalexina 500 mg/cp – 1 cp, VO, 6/6h, por 7 dias\nVia parenteral:\nOxacilina 500 mg/fr – 2 g, via EV, 4/4h, por 7 dias\nCeftriaxona 1 g/fr – 1 g, via EV, 12/12h, por 7 dias\nCeftriaxona 1g/fr – 2 g, via EV, 24/24h, por 7 dias\nClindamicina 600 mg/4mL – 600 mg, via EV, 8/8h, por 7 dias\n\nPRESCRIÇÃO HOSPITALAR\nCELULITE/ERISIPELA\n1) Ceftriaxona 1 g/fr – reconstituir 2 fr em 10 mL AD cada e diluir em SF0,9%\n100 mL – administrar via endovenosa, em 30 minutos, 1 vez por dia, por 7\ndias\nPRESCRIÇÃO HOSPITAL DIA\n1) Oxacilina 500 mg/fr – reconstituir 4 fr em 5 mL AD cada frasco e diluir em\nSF0,9% 100 mL – administrar via endovenosa, em 30 minutos, de 4/4h, por 7\ndias\n1) Cefalexina 500 mg ---------------------------------------------------- 28 cp\nTomar 1 comprimido, via oral, de 6/6h, por 7 dias\nPRESCRIÇÃO AMBULATORIAL",
+    "prescriptions": [
+      {
+        "drug": "Dieta oral zero",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Adrenalina 1 mg/mL",
+        "route": "IM",
+        "posology": "aplicar 0,5 mL via IM em face anterolateral da coxa",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SF 0,9% 1000 mL – correr via EV em 1 hora",
+        "route": "EV",
+        "posology": "CELULITE/ERISIPELA OPÇÕES DE TRATAMENTO (MONOTERAPIA) Via oral: Amoxicilina + Clavulanato 875+125mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefadroxila 500 mg/cp – 1 cp, VO, 12/12h, por 7 dias Cefalexina 500 mg/cp – 1 cp, VO, 6/6h, por 7 dias Via parenteral: Oxacilina 500 mg/fr – 2 g, via EV, 4/4h, por 7 dias Ceftriaxona 1 g/fr – 1 g, via EV, 12/12h, por 7 dias Ceftriaxona 1g/fr – 2 g, via EV, 24/24h, por 7 dias Clindamicina 600 mg/4mL – 600 mg, via EV, 8/8h, por 7 dias",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Ceftriaxona 1 g/fr – reconstituir 2 fr em 10 mL AD cada e diluir em SF0,9%",
+        "route": "EV",
+        "posology": "100 mL – administrar via endovenosa, em 30 minutos, 1 vez por dia, por 7 dias",
+        "group": "Hospitalar"
+      },
+      {
+        "drug": "Oxacilina 500 mg/fr – reconstituir 4 fr em 5 mL AD cada frasco e diluir em",
+        "route": "EV",
+        "posology": "SF0,9% 100 mL – administrar via endovenosa, em 30 minutos, de 4/4h, por 7 dias",
+        "group": "Hospital Dia"
+      },
+      {
+        "drug": "Cefalexina 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, por 7 dias",
+        "group": "Hospital Dia",
+        "quantity": "28 cp"
+      }
+    ],
+    "patient_guidance": "• 1) Dieta oral zero\n• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 27–28). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 27
+  },
+  {
+    "id": "fv-08-cetoacidose-diabetica-cad-e-ehh",
+    "code": "FV-08",
+    "slug": "fv-08-cetoacidose-diabetica-cad-e-ehh",
+    "area": "upa",
+    "subarea": "Endocrinologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "Cetoacidose Diabética (CAD) e EHH",
+    "cid10": "E10.1",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Fase 1: Primeira hora (assim que o paciente chegar) SF 0,9% 1000 a 1500 mL (15-20 mL/kg) Se for necessário seguir com ressuscitação volêmica para estabilidade hemodinâmica, considerar Ringer Lactato e Fase 2: Após a primeira hora",
+    "exams": "ESQUEMA DE TRATAMENTO\nCETOACIDOSE DIABÉTICA (CAD) /\nESTADO HIPERGLICÊMICO HIPEROSMOLAR (EHH)\nHIDRATAÇÃO VENOSA (hv)\nFase 1: Primeira hora (assim que o paciente chegar)\nSF 0,9% 1000 a 1500 mL (15-20 mL/kg)\nSe for necessário seguir com ressuscitação volêmica para\nestabilidade hemodinâmica, considerar Ringer Lactato e\naminas vasoativas.\nFase 2: Após a primeira hora\nManter HV 250-500 mL/h (4 mL/kg/h) até exames\nCHECAR POTÁSSIO SÉRICO (k)\nApós exames, manter HV 250-1000 mL/h de acordo com Na corrigido* e K\nséricos. Se:\nK < 3,3 e Na < 135:\nSF 0,9% 1000 mL + KCl 19,1% 10 mL (ou KCl 10% 20 mL) EV em\n1 hora\nK < 3,3 e Na ≥ 135:\nNaCl 0,45%** 1000 mL + KCl 19,1% 10 mL (ou KCl 10% 20 mL)\nEV em 1 hora\nK entre 3,3 a 5,0 e Na < 135:\nInsulinoterapia + SF 0,9% 1000 mL + KCl 19,1% 10 mL (ou KCl\n10% 20 mL) EV em 2 horas\n\nCETOACIDOSE DIABÉTICA (CAD) /\nESTADO HIPERGLICÊMICO HIPEROSMOLAR (EHH)\nK entre 3,3 a 5,0 e Na ≥ 135:\nInsulinoterapia + NaCl 0,45%** 1000 mL + KCl 19,1% 10 mL (ou\nKCl 10% 20 mL) EV em 2 horas\nK > 5,0 e Na < 135:\nInsulinoterapia + SF 0,9% 1000 mL EV em 2 horas\nK > 5,0 e Na ≥ 135:\nInsulinoterapia + NaCl 0,45%** 1000 mL EV em 2 horas\nINSULINOTERAPIA\nFase 3: Insulinoterapia\nInsulina Regular 100 UI (1 ml) + SF 0,9% 99 mL – administrar via EV\na 0,1 Ui/kg/h em BIC (Pct 70 kg = 7 mL/h)\nGlicemia capilar 1/1h\nAjustar velocidade de infusão de acordo com glicemia capilar\n(HGT)\nALVO: reduzir HGT 50-75 mg/dL/h\nSe redução de HGT > 75 mg/dL/h = Reduzir velocidade da\nBIC à metade\nSe redução de HGT < 50 mg/dL/h = Dobrar velocidade da\nBIC\n*Na corrigido = Sódio medido + 0,016 * (Glicose sérica - 100)\n**NaCl 0,45% 500 mL (SF 0,9% 250 mL + água destilada 250 mL)\n\nCETOACIDOSE DIABÉTICA (CAD) /\nESTADO HIPERGLICÊMICO HIPEROSMOLAR (EHH)\nATT: EVITAR HIPOGLICEMIA\nSE HGT < 200-250 MG/DL NA FASE 2:\nMANTER SF 0,9% OU NACL 0,45% +/- KCL\n+\nINICIAR SG 5% 250 ML/H\n+\nGLICEMIA CAPILAR 1/1H\nSE HGT < 200-250 MG/DL NA FASE 3:\nMANTER SF 0,9% OU NACL 0,45% +/- KCL\n+\nMANTER INSULINA REGULAR EM BIC\nE REDUZIR VAZÃO À METADE\n+\nINICIAR SG 5% 250 ML/H\n+\nGLICEMIA CAPILAR 1/1H\nGLICEMIA ALVO = 150-200 MG/DL ATÉ REVERSÃO DA CAD/EHH\n\nPRESCRIÇÃO NO PRONTO SOCORRO\nCETOACIDOSE DIABÉTICA/\nESTADO HIPERGLICÊMICO HIPEROSMOLAR\nPrescrição enquanto aguarda resultados dos exames laboratoriais.\nIdentificar e tratar o fator desencadeante.\nSolicitar: Gasometria arterial; Hemograma; PCR; Dosagem de eletrólitos\n(Na, K, Cl); Função renal (Ur, Cr); EAS; Rx de Tórax.\n1) Dieta oral zero\n2) SF 0,9% 1500 mL, via EV, em 1 hora\n3) SF 0,9% 500 mL/h, via EV - iniciar após administração do item 2\n4) Monitorização contínua\n5) Glicemia capilar 1/1h\nApós recebimento dos exames laboratoriais, realizar ajustes na prescrição\nde acordo com o \"esquema de tratamento˜.\nHIPERGLICEMIA ASSINTOMÁTICA\n(DESCOMPENSAÇÃO CRÔNICA)\nConsiderar ajuste do tratamento ambulatorial e orientar sobre a\nimportância da adesão ao tratamento\nEncaminhar para a APS (Atenção Primária à Saúde)\nOrientar sobre sinais de alarme para emergências hiperglicêmicas\n(CAD/EHH)\nA administração de insulina no pronto socorro não é recomendada para\ncasos de descompensação crônica",
+    "prescriptions": [
+      {
+        "drug": "Dieta oral zero",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SF 0,9% 1500 mL, via EV, em 1 hora",
+        "route": "EV",
+        "posology": "SF 0,9% 1500 mL, via EV, em 1 hora",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SF 0,9% 500 mL/h, via EV",
+        "route": "EV",
+        "posology": "iniciar após administração do item 2",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Monitorização contínua",
+        "route": "Conduta / Uso",
+        "posology": "Monitorização contínua",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicemia capilar 1/1h",
+        "route": "Conduta / Uso",
+        "posology": "Após recebimento dos exames laboratoriais, realizar ajustes na prescrição de acordo com o \"esquema de tratamento˜. HIPERGLICEMIA ASSINTOMÁTICA (DESCOMPENSAÇÃO CRÔNICA) Considerar ajuste do tratamento ambulatorial e orientar sobre a importância da adesão ao tratamento Encaminhar para a APS (Atenção Primária à Saúde) Orientar sobre sinais de alarme para emergências hiperglicêmicas (CAD/EHH) A administração de insulina no pronto socorro não é recomendada para casos de descompensação crônica",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• HIDRATAÇÃO VENOSA (hv)\n• 1) Dieta oral zero\n• Considerar ajuste do tratamento ambulatorial e orientar sobre a",
+    "red_flags": "• ATT: EVITAR HIPOGLICEMIA\n• Encaminhar para a APS (Atenção Primária à Saúde)\n• Orientar sobre sinais de alarme para emergências hiperglicêmicas",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 30–33). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 30
+  },
+  {
+    "id": "fv-09-hiperglicemia-assintomatica",
+    "code": "FV-09",
+    "slug": "fv-09-hiperglicemia-assintomatica",
+    "area": "upa",
+    "subarea": "Endocrinologia",
+    "setting": "ps",
+    "settings": [
+      "ps"
+    ],
+    "title": "Hiperglicemia Assintomática",
+    "cid10": "R73.9",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Identificar e tratar o fator desencadeante. Solicitar: Gasometria arterial; Hemograma; PCR; Dosagem de eletrólitos (Na, K, Cl); Função renal (Ur, Cr); EAS; Rx de Tórax. de acordo com o \"esquema de tratamento˜. Considerar ajuste do tratamento ambulatorial e ori",
+    "exams": "PRESCRIÇÃO NO PRONTO SOCORRO\nCETOACIDOSE DIABÉTICA/\nESTADO HIPERGLICÊMICO HIPEROSMOLAR\nPrescrição enquanto aguarda resultados dos exames laboratoriais.\nIdentificar e tratar o fator desencadeante.\nSolicitar: Gasometria arterial; Hemograma; PCR; Dosagem de eletrólitos\n(Na, K, Cl); Função renal (Ur, Cr); EAS; Rx de Tórax.\n1) Dieta oral zero\n2) SF 0,9% 1500 mL, via EV, em 1 hora\n3) SF 0,9% 500 mL/h, via EV - iniciar após administração do item 2\n4) Monitorização contínua\n5) Glicemia capilar 1/1h\nApós recebimento dos exames laboratoriais, realizar ajustes na prescrição\nde acordo com o \"esquema de tratamento˜.\nHIPERGLICEMIA ASSINTOMÁTICA\n(DESCOMPENSAÇÃO CRÔNICA)\nConsiderar ajuste do tratamento ambulatorial e orientar sobre a\nimportância da adesão ao tratamento\nEncaminhar para a APS (Atenção Primária à Saúde)\nOrientar sobre sinais de alarme para emergências hiperglicêmicas\n(CAD/EHH)\nA administração de insulina no pronto socorro não é recomendada para\ncasos de descompensação crônica",
+    "prescriptions": [
+      {
+        "drug": "Dieta oral zero",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SF 0,9% 1500 mL, via EV, em 1 hora",
+        "route": "EV",
+        "posology": "SF 0,9% 1500 mL, via EV, em 1 hora",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SF 0,9% 500 mL/h, via EV",
+        "route": "EV",
+        "posology": "iniciar após administração do item 2",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Monitorização contínua",
+        "route": "Conduta / Uso",
+        "posology": "Monitorização contínua",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicemia capilar 1/1h",
+        "route": "Conduta / Uso",
+        "posology": "Após recebimento dos exames laboratoriais, realizar ajustes na prescrição de acordo com o \"esquema de tratamento˜. HIPERGLICEMIA ASSINTOMÁTICA (DESCOMPENSAÇÃO CRÔNICA) Considerar ajuste do tratamento ambulatorial e orientar sobre a importância da adesão ao tratamento Encaminhar para a APS (Atenção Primária à Saúde) Orientar sobre sinais de alarme para emergências hiperglicêmicas (CAD/EHH) A administração de insulina no pronto socorro não é recomendada para casos de descompensação crônica",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• 1) Dieta oral zero\n• Considerar ajuste do tratamento ambulatorial e orientar sobre a",
+    "red_flags": "• Encaminhar para a APS (Atenção Primária à Saúde)\n• Orientar sobre sinais de alarme para emergências hiperglicêmicas",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 33–33). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 33
+  },
+  {
+    "id": "fv-10-hipoglicemia",
+    "code": "FV-10",
+    "slug": "fv-10-hipoglicemia",
+    "area": "upa",
+    "subarea": "Endocrinologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "Hipoglicemia",
+    "cid10": "E16.2",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tratamento via oral (Se condições de deglutir): Oferecer 15 g de carboidrato Escolha uma das opções abaixo: 1 colher de sopa rasa de açúcar ou de mel 150 mL de refrigerante comum SG 5% 100 mL/h EV, até estabilidade clínica",
+    "exams": "HIPOGLICEMIA\nTRATAMENTO\nHIPOGLICEMIA LEVE (DX < 70 MG/DL)\nTratamento via oral (Se condições de deglutir):\nOferecer 15 g de carboidrato\nEscolha uma das opções abaixo:\n1 colher de sopa rasa de açúcar ou de mel\n150 mL de refrigerante comum\n150 mL de suco de laranja\n3 balas de caramelo\nHIPOGLICEMIA GRAVE (DX < 54 MG/DL)\nOU SEM CONDIÇÕES DE DEGLUTIR\nTratamento endovenoso:\nGlicose 50% - 40 mL EV\n+\nSG 5% 100 mL/h EV, até estabilidade clínica\nTratamento intramuscular:\nGlucagon 1 mg/fr - 1 ml via IM\nAPÓS REVERSÃO (DX > 70 MG/DL), OFERECER UM LANCHE.\n\nHIPOGLICEMIA\nPRESCRIÇÃO NO PRONTO SOCORRO\nHIPOGLICEMIA GRAVE\n1) Glicose 50% - administrar 40 mL, via EV, agora\n2) SG 5% 500 mL – administrar via EV a 33 gts/min\n3) Monitorar glicemia capilar a cada 15 min.",
+    "prescriptions": [
+      {
+        "drug": "Glicose 50%",
+        "route": "EV",
+        "posology": "administrar 40 mL, via EV, agora",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "SG 5% 500 mL",
+        "route": "EV",
+        "posology": "administrar via EV a 33 gts/min",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Monitorar glicemia capilar a cada 15 min.",
+        "route": "Conduta / Uso",
+        "posology": "Monitorar glicemia capilar a cada 15 min.",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "• Tratamento via oral (Se condições de deglutir):\n• OU SEM CONDIÇÕES DE DEGLUTIR",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 34–35). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 34
+  },
+  {
+    "id": "fv-11-colica-abdominal",
+    "code": "FV-11",
+    "slug": "fv-11-colica-abdominal",
+    "area": "upa",
+    "subarea": "Gastroenterologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Cólica Abdominal",
+    "cid10": "R10.4",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Dipirona 500 mg – 1 a 2 cp VO 6/6h Paracetamol 500 a 750 mg – 1 cp VO 6/6h Dipirona 1000 mg/2mL – 2 mL + 18 mL AD EV 6/6h Escopolamina 10 mg – 1 a 2 VO 3-5x/dia Escopolamina 10 mg/mL - 20 a 40 gotas VO 3-5x/dia Escopolamina 20 mg/mL – 1 a 2 mL + 9 A 18mL AD EV",
+    "exams": "CÓLICA ABDOMINAL\nOPÇÕES DE TRATAMENTO\nAnalgésico:\nVia oral:\nDipirona 500 mg – 1 a 2 cp VO 6/6h\nOU\nParacetamol 500 a 750 mg – 1 cp VO 6/6h\nVia parenteral:\nDipirona 1000 mg/2mL – 2 mL + 18 mL AD EV 6/6h\nOU\nDIPIRONA 1000MG/2ML – 2 ML VIA IM\nAntiespasmódico\nVia oral:\nEscopolamina 10 mg – 1 a 2 VO 3-5x/dia\nOU\nEscopolamina 10 mg/mL - 20 a 40 gotas VO 3-5x/dia\nVia parenteral:\nEscopolamina 20 mg/mL – 1 a 2 mL + 9 A 18mL AD EV 3-5x/dia\n(Máx.: 100mg/dia)\nMedicamentos compostos:\nVia oral:\nTropinal (dipirona 300 mg + escopolamina 6,5 mcg + hiosciamina\n104 mcg + homatropina 1 mg) – 1 a 2 cp VO 8/8h\nOU\nBuscopan composto (escopolamina 10 mg + dipirona 250 mg) – 1 a 2\ncp VO 3-4x/dia\nOU\nBuscoduo (escopolamina 10 mg + paracetamol 500 mg) – 1 a 2 cp VO\n3x/dia por até 3 dias\nVia parenteral:\nEscopolamina 20mg/5mL + Dipirona 2,5g/5mL – 5 mL + 15 mL AD EV\n8/8h\n\nCÓLICA ABDOMINAL\nPRESCRIÇÃO NO PRONTO SOCORRO\nCÓLICA LEVE\n1) Dipirona 1000 mg/2mL – Diluir 2 mL em 18 mL de AD e administrar via EV\n2) Escopolamina 20mg/mL – Diluir 1 mL em 9 mL de AD e administrar via EV\nCÓLICA MODERADA/INTENSA\n1) Dipirona 500 mg/mL – Diluir 2 mL em 18 mL de AD e administrar via EV\n2) Escopolamina 20mg/mL – Diluir 2 mL em 8 mL de AD e administrar via EV\nOU\n1) Escopolamina + Dipirona 20mg+2,5g/5mL – Diluir 5 mL em 15 mL de AD e\nadministrar via EV\nPRESCRIÇÃO AMBULATORIAL\n1) Buscopan composto ---------------------------------------------------------- 1 cx\nTomar 1 a 2 comprimido(s), via oral, de 8/8h, se cólica abdominal.",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 1000 mg/2mL",
+        "route": "EV",
+        "posology": "Diluir 2 mL em 18 mL de AD e administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Escopolamina 20mg/mL – Diluir 1 mL em 9 mL de AD e administrar via EV",
+        "route": "EV",
+        "posology": "CÓLICA MODERADA/INTENSA",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dipirona 500 mg/mL",
+        "route": "EV",
+        "posology": "Diluir 2 mL em 18 mL de AD e administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Escopolamina 20mg/mL",
+        "route": "EV",
+        "posology": "Diluir 2 mL em 8 mL de AD e administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Escopolamina + Dipirona 20mg+2,5g/5mL – Diluir 5 mL em 15 mL de AD e",
+        "route": "EV",
+        "posology": "administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Buscopan composto",
+        "route": "VO",
+        "posology": "Tomar 1 a 2 comprimido(s), via oral, de 8/8h, se cólica abdominal.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 37–38). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 37
+  },
+  {
+    "id": "fv-12-constipacao-intestinal-aguda",
+    "code": "FV-12",
+    "slug": "fv-12-constipacao-intestinal-aguda",
+    "area": "upa",
+    "subarea": "Gastroenterologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Constipação Intestinal Aguda",
+    "cid10": "K59.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Psyllium em pó – Diluir 1 a 2 colheres de sopa em um copo de água ou suco e tomar, via oral, 2 vezes por dia Lactulose 667 mg/mL – Tomar 10 a 20 mL, via oral, 3 vezes por dia Bisacodil 5 mg – Tomar 01 comprimido, via oral, à noite",
+    "exams": "CONSTIPAÇÃO\nOPÇÕES DE TRATAMENTO\nVia oral:\nPsyllium em pó – Diluir 1 a 2 colheres de sopa em um copo de água ou\nsuco e tomar, via oral, 2 vezes por dia\nOU\nLactulose 667 mg/mL – Tomar 10 a 20 mL, via oral, 3 vezes por dia\nOU\nBisacodil 5 mg – Tomar 01 comprimido, via oral, à noite\nVia retal:\nMinilax (Sorbitol 714mg/g + Lurilsulfato de sódio 7,7 mg/g) – Aplicar todo\no conteúdo da bisnaga via retal\nOU\nEnema de glicerina 12% (Clister Glicerinado) 500 mL – Aplicar o\nconteúdo de 1 frasco via retal\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Enema de glicerina 12% - aplicar o conteúdo de 1 frasco via retal\nPRESCRIÇÃO AMBULATORIAL\n1) Lactulose 667 mg/mL ---------------------------------------------------- 1fr\nTomar 15 mL, via oral, de 8/8h, se constipação.\n\nDIARREIA AGUDA\n(GECA)\nESQUEMA DE TRATAMENTO\nPARA TODO PACIENTE\nHidratação:\nTomar líquidos caseiros (água, chá, suco, água de coco, sopas) ou sais\nde reidratação oral (SRO) - pelo menos 200 mL, via oral - a cada evacuação\ndiarreica.\nOpções de SRO:\nHidralyte 500 mL - tomar pelo menos 200 mL, via oral, a cada evacuação\ndiarreica\nOU\nHidraplex pó para solução oral – diluir o conteúdo de 1 sachê em 1 litro\nde água filtrada ou fervida e tomar pelo menos 200 mL, via oral, a cada\nevacuação diarreica\nDurante o período de diarreia, Evitar alimentos contendo lactose (leite e\nderivados) ou cafeína\nSINTOMÁTICOS\nAntidiarreicos:\n(evitar se fezes com sangue/muco, febre, distensão do cólon, número de\nevacuações > 6-10/24h, comprometimento do estado geral)\nLoperamida 2 mg – 2 cp, VO, após a primeira evacuação, seguido de 1 cp\nVO após cada evacuação. Utilizar por até 2 dias. Máx.: 8 cp/dia\nOU\nRacecadotrila 100 mg – 1 cp, VO, de 8/8h, por 2 a 3 dias\nAtt.: Loperamida é contraindicado na pediatria",
+    "prescriptions": [
+      {
+        "drug": "Enema de glicerina 12%",
+        "route": "Retal",
+        "posology": "aplicar o conteúdo de 1 frasco via retal",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Lactulose 667 mg/mL",
+        "route": "VO",
+        "posology": "Tomar 15 mL, via oral, de 8/8h, se constipação.",
+        "group": "Ambulatorial",
+        "quantity": "1fr"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "• Durante o período de diarreia, Evitar alimentos contendo lactose (leite e\n• (evitar se fezes com sangue/muco, febre, distensão do cólon, número de\n• VO após cada evacuação. Utilizar por até 2 dias. Máx.: 8 cp/dia\n• Att.: Loperamida é contraindicado na pediatria",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 39–40). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 39
+  },
+  {
+    "id": "fv-13-diarreia-aguda-geca",
+    "code": "FV-13",
+    "slug": "fv-13-diarreia-aguda-geca",
+    "area": "upa",
+    "subarea": "Gastroenterologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Diarreia Aguda (GECA)",
+    "cid10": "A09",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "(eficácia não comprovada em adultos) Floratil AT 250 mg – 1 cp, VO, de 12/12h Repoflor 250 mg – 1 cp, VO, de 12/12h (fezes com sangue/muco, febre, distensão do cólon) Ciprofloxacino 500 mg 1 cp, VO, 12/12h, por 3 dias",
+    "exams": "DIARREIA AGUDA\n(GECA)\nESQUEMA DE TRATAMENTO\nProbióticos:\n(eficácia não comprovada em adultos)\nFloratil AT 250 mg – 1 cp, VO, de 12/12h\nOU\nRepoflor 250 mg – 1 cp, VO, de 12/12h\nANTIMICROBIANOS\nSe sinais de disenteria:\n(fezes com sangue/muco, febre, distensão do cólon)\nCiprofloxacino 500 mg 1 cp, VO, 12/12h, por 3 dias\nSe suspeita/confirmação de giardíase ou amebíase:\nMetronidazol 250 mg/cp - 2 cp, VO, de 8/8h, por 5 dias (giardíase) a 10\ndias (amebíase)\n\nDIARREIA AGUDA\n(GECA)\nPRESCRIÇÃO AMBULATORIAL\n1) Hidraplex pó para solução oral ----------------- 1 cx\nDiluir o conteúdo de 1 sachê em 1 litro de água filtrada ou fervida e tomar,\npelo menos 200 mL, via oral, a cada evacuação diarreica.\n2) Ondansetrona 4 mg ---------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito.\n3) Buscopan composto --------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, se cólica abdominal.\n# Aumentar a ingesta de líquidos caseiros (água, chá, suco, água de coco,\nsopas)\n# Evitar alimentos contendo lactose ou cafeína\nSe sinais de disenteria:\n4) Ciprofloxacino 500 mg ----------------------------- 6 cp\nTomar 1 comprimido, via oral, de 12/12h, por 3 dias.\nSe sinas de giardíase:\n5) Metronidazol 250 mg ------------------------------ 10 cp\nTomar 2 comprimidos, via oral, de 8/8h, por 5 dias.",
+    "prescriptions": [
+      {
+        "drug": "Hidraplex pó para solução oral",
+        "route": "VO",
+        "posology": "Diluir o conteúdo de 1 sachê em 1 litro de água filtrada ou fervida e tomar, pelo menos 200 mL, via oral, a cada evacuação diarreica.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Ondansetrona 4 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Buscopan composto",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, se cólica abdominal. # Aumentar a ingesta de líquidos caseiros (água, chá, suco, água de coco, sopas) # Evitar alimentos contendo lactose ou cafeína Se sinais de disenteria:",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Ciprofloxacino 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 12/12h, por 3 dias. Se sinas de giardíase:",
+        "group": "Ambulatorial",
+        "quantity": "6 cp"
+      },
+      {
+        "drug": "Metronidazol 250 mg",
+        "route": "VO",
+        "posology": "Tomar 2 comprimidos, via oral, de 8/8h, por 5 dias.",
+        "group": "Ambulatorial",
+        "quantity": "10 cp"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "• # Evitar alimentos contendo lactose ou cafeína",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 41–42). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 41
+  },
+  {
+    "id": "fv-14-dispepsia",
+    "code": "FV-14",
+    "slug": "fv-14-dispepsia",
+    "area": "upa",
+    "subarea": "Gastroenterologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Dispepsia",
+    "cid10": "K30",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "administrar via EV em 15 min Tomar 1 cp, via oral, 30 minutos antes do café, por 1 mês. -------------------------------------------------------------------------------- 1 cx Tomar 1 a 2 comprimido(s), via oral, antes das principais refeições, se",
+    "exams": "DISPEPSIA/EPIGASTRALGIA\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Buscopan composto (20 mg + 2,5 mg/5mL) – diluir 5 mL em 15 mL de AD\ne administrar via EV\n2) Bromoprida 10 mg/2mL – diluir 2 mL em 18 mL de AD e administrar via\nEV\nOU\n2) Metoclopramida 10 mg/2 mL – diluir 2 mL em SF0,9% 50 mL e\nadministrar via EV em 15 min\nPRESCRIÇÃO AMBULATORIAL\n1) Omeprazol 20 mg ----------------------------------------------------- 1 cx\nTomar 1 cp, via oral, 30 minutos antes do café, por 1 mês.\n2) Digeplus (Metoclopramida 7 mg + Dimeticona 40 mg + Pepsina 50 mg)  ------\n-------------------------------------------------------------------------------- 1 cx\nTomar 1 a 2 comprimido(s), via oral, antes das principais refeições, se\nepigastralgia (dor no estômago) ou sensação de plenitude gástrica.\n1) Omeprazol 20 mg ----------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, 30 minutos antes do café, por 1 mês.\n2) Domperidona 10 mg  ------------------------------------------------ 01 cx\nTomar 1 comprimido, via oral, 30 minutos antes das refeições, se\nepigastralgia (dor no estômago) ou sensação de plenitude gástrica\nOU",
+    "prescriptions": [
+      {
+        "drug": "Buscopan composto (20 mg + 2,5 mg/5mL) – diluir 5 mL em 15 mL de AD",
+        "route": "EV",
+        "posology": "e administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Bromoprida 10 mg/2mL – diluir 2 mL em 18 mL de AD e administrar via",
+        "route": "EV",
+        "posology": "EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Metoclopramida 10 mg/2 mL – diluir 2 mL em SF0,9% 50 mL e",
+        "route": "EV",
+        "posology": "administrar via EV em 15 min",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Omeprazol 20 mg",
+        "route": "VO",
+        "posology": "Tomar 1 cp, via oral, 30 minutos antes do café, por 1 mês.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Digeplus (Metoclopramida 7 mg + Dimeticona 40 mg + Pepsina 50 mg)",
+        "route": "VO",
+        "posology": "-------------------------------------------------------------------------------- 1 cx Tomar 1 a 2 comprimido(s), via oral, antes das principais refeições, se epigastralgia (dor no estômago) ou sensação de plenitude gástrica.",
+        "group": "Ambulatorial",
+        "quantity": "-"
+      },
+      {
+        "drug": "Omeprazol 20 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 30 minutos antes do café, por 1 mês.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Domperidona 10 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 30 minutos antes das refeições, se epigastralgia (dor no estômago) ou sensação de plenitude gástrica",
+        "group": "Ambulatorial",
+        "quantity": "01 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 43–43). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 43
+  },
+  {
+    "id": "fv-15-nausea-e-vomito",
+    "code": "FV-15",
+    "slug": "fv-15-nausea-e-vomito",
+    "area": "upa",
+    "subarea": "Gastroenterologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Náusea e Vômito",
+    "cid10": "R11",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Metoclopramida 10 mg – 1 cp, VO, de 8/8h Bromoprida 10 mg – 1 cp, VO, de 8/8h Ondansetrona 4-8mg – 1 cp, VO, de 8/8h Dramin B6 (Dimenidrinato 50 mg + Piridoxina 10 mg) – 1 a 2 cp, VO, de Metoclopramida 10 mg/2 mL – 2 mL + SF0,9% 50 mL EV em 15 min",
+    "exams": "NÁUSEA/VÔMITO\nOPÇÕES DE TRATAMENTO\nVia oral:\nMetoclopramida 10 mg – 1 cp, VO, de 8/8h\nOU\nBromoprida 10 mg – 1 cp, VO, de 8/8h\nOU\nOndansetrona 4-8mg – 1 cp, VO, de 8/8h\nOU\nDramin B6 (Dimenidrinato 50 mg + Piridoxina 10 mg) – 1 a 2 cp, VO, de\n6/6h\nVia parenteral:\nMetoclopramida 10 mg/2 mL – 2 mL + SF0,9% 50 mL EV em 15 min\nOU\nBromoprida 10 mg/2mL – 2 mL + 18 mL AD EV em 3-5 min\nOU\nOndansetrona 4 mg/2mL – 2 mL EV em 2-5 min\nOU\nOndansetrona 8 mg/4mL – 4 mL + SF0,9% 50 mL EV em 15 min\nOU\nDramin B6 DL 10 mL – 10 mL + SF0,9% 10 mL EV em 2 min\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Bromoprida 10mg/2mL – diluir 2 mL em 18 mL de AD e administrar via EV\nlento\n\nNÁUSEA/VÔMITO\nPRESCRIÇÃO AMBULATORIAL\n1) Metoclopramida 10 mg ------------------------------------------------------ 1 cx\nTomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito.\nPIROSE\nOPÇÕES DE TRATAMENTO\nHidróxido de alumínio 61,5 mg/mL – agitar bem o frasco e diluir 10-15\nmL (1 colher de sopa) em meio copo de água e tomar via oral 1 hora\napós as refeições\nOU\nHidróxido de magnésio 80 mg/mL – agitar bem o frasco e tomar 10-15\nmL (1 colher de sopa) até 3 vezes por dia\nASSOCIAÇÕES:\nGastrogel suspensão oral – agitar bem o frasco e tomar 10-20 mL VO 2\nvezes por dia\nOU\nGastrogel comprimido – mastigar 2 comprimidos até 4 vezes por dia\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Hidróxido de alumínio 61,5 mg/mL ----------------------------------------- 1 cx\nAgitar bem o frasco e tomar 10 a 15 mL, diluído em meio copo de água,\n1 hora após as refeições, se sensação de azia, má digestão.",
+    "prescriptions": [
+      {
+        "drug": "Bromoprida 10mg/2mL – diluir 2 mL em 18 mL de AD e administrar via EV",
+        "route": "EV",
+        "posology": "lento",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Metoclopramida 10 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito. PIROSE OPÇÕES DE TRATAMENTO Hidróxido de alumínio 61,5 mg/mL – agitar bem o frasco e diluir 10-15 mL (1 colher de sopa) em meio copo de água e tomar via oral 1 hora após as refeições",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Hidróxido de alumínio 61,5 mg/mL",
+        "route": "VO",
+        "posology": "Agitar bem o frasco e tomar 10 a 15 mL, diluído em meio copo de água, 1 hora após as refeições, se sensação de azia, má digestão.",
+        "group": "Pronto Socorro",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 44–45). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 44
+  },
+  {
+    "id": "fv-16-pirose-refluxo-agudo",
+    "code": "FV-16",
+    "slug": "fv-16-pirose-refluxo-agudo",
+    "area": "upa",
+    "subarea": "Gastroenterologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Pirose / Refluxo Agudo",
+    "cid10": "R12",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito. Hidróxido de alumínio 61,5 mg/mL – agitar bem o frasco e diluir 10-15 mL (1 colher de sopa) em meio copo de água e tomar via oral 1 hora Hidróxido de magnésio 80 mg/mL – agitar bem o frasco e tomar 10",
+    "exams": "NÁUSEA/VÔMITO\nPRESCRIÇÃO AMBULATORIAL\n1) Metoclopramida 10 mg ------------------------------------------------------ 1 cx\nTomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito.\nPIROSE\nOPÇÕES DE TRATAMENTO\nHidróxido de alumínio 61,5 mg/mL – agitar bem o frasco e diluir 10-15\nmL (1 colher de sopa) em meio copo de água e tomar via oral 1 hora\napós as refeições\nOU\nHidróxido de magnésio 80 mg/mL – agitar bem o frasco e tomar 10-15\nmL (1 colher de sopa) até 3 vezes por dia\nASSOCIAÇÕES:\nGastrogel suspensão oral – agitar bem o frasco e tomar 10-20 mL VO 2\nvezes por dia\nOU\nGastrogel comprimido – mastigar 2 comprimidos até 4 vezes por dia\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Hidróxido de alumínio 61,5 mg/mL ----------------------------------------- 1 cx\nAgitar bem o frasco e tomar 10 a 15 mL, diluído em meio copo de água,\n1 hora após as refeições, se sensação de azia, má digestão.",
+    "prescriptions": [
+      {
+        "drug": "Metoclopramida 10 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, se náusea ou vômito. PIROSE OPÇÕES DE TRATAMENTO Hidróxido de alumínio 61,5 mg/mL – agitar bem o frasco e diluir 10-15 mL (1 colher de sopa) em meio copo de água e tomar via oral 1 hora após as refeições",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Hidróxido de alumínio 61,5 mg/mL",
+        "route": "VO",
+        "posology": "Agitar bem o frasco e tomar 10 a 15 mL, diluído em meio copo de água, 1 hora após as refeições, se sensação de azia, má digestão.",
+        "group": "Pronto Socorro",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 45–45). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 45
+  },
+  {
+    "id": "fv-17-profilaxia-pos-exposicao-pep",
+    "code": "FV-17",
+    "slug": "fv-17-profilaxia-pos-exposicao-pep",
+    "area": "upa",
+    "subarea": "Infectologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Profilaxia Pós-Exposição (PEP)",
+    "cid10": "Z20.6",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias. Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias. OBS: Os comprimidos devem ser tomados juntos. Att: A PEP deve ser iniciada o mais precoce possível, tendo como limite as",
+    "exams": "PROFILAXIA PÓS EXPOSIÇÃO\n(PEP)\nPRESCRIÇÃO NO PRONTO SOCORRO E NO AMBULATÓRIO\n1) Tenofovir/Lamivudina (TDF/3TC) 300 mg/300 mg ---------- 1 cx\nTomar 1 comprimido, via oral, 1 vez por dia, por 28 dias.\n2) Dolutegravir (DTG) 50 mg ------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, 1 vez por dia, por 28 dias.\nOBS: Os comprimidos devem ser tomados juntos.\nAtt: A PEP deve ser iniciada o mais precoce possível, tendo como limite as\n72 horas subsequentes à exposição de risco.\nTUBERCULOSE\nFASE INTENSIVA (2 MESES)\nRHZE 150/75/400/275 mg\nFASE DE MANUTENÇÃO (4 MESES)\nRH 150/75 mg\nR: Rifampicina\nH: Isoniazida\nZ: Pirazinamida\nE: Etambutol\nESQUEMA DE TRATAMENTO",
+    "prescriptions": [
+      {
+        "drug": "Tenofovir/Lamivudina (TDF/3TC) 300 mg/300 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias.",
+        "group": "Pronto Socorro · E NO AMBULATÓRIO",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Dolutegravir (DTG) 50 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias. OBS: Os comprimidos devem ser tomados juntos. Att: A PEP deve ser iniciada o mais precoce possível, tendo como limite as 72 horas subsequentes à exposição de risco. TUBERCULOSE FASE INTENSIVA (2 MESES) RHZE 150/75/400/275 mg FASE DE MANUTENÇÃO (4 MESES) RH 150/75 mg R: Rifampicina H: Isoniazida Z: Pirazinamida E: Etambutol ESQUEMA DE TRATAMENTO",
+        "group": "Pronto Socorro · E NO AMBULATÓRIO",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 47–47). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 47
+  },
+  {
+    "id": "fv-18-tuberculose-esquema-rhze-rh",
+    "code": "FV-18",
+    "slug": "fv-18-tuberculose-esquema-rhze-rh",
+    "area": "upa",
+    "subarea": "Infectologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Tuberculose (Esquema RHZE / RH)",
+    "cid10": "A15",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias. Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias. OBS: Os comprimidos devem ser tomados juntos. Att: A PEP deve ser iniciada o mais precoce possível, tendo como limite as",
+    "exams": "PROFILAXIA PÓS EXPOSIÇÃO\n(PEP)\nPRESCRIÇÃO NO PRONTO SOCORRO E NO AMBULATÓRIO\n1) Tenofovir/Lamivudina (TDF/3TC) 300 mg/300 mg ---------- 1 cx\nTomar 1 comprimido, via oral, 1 vez por dia, por 28 dias.\n2) Dolutegravir (DTG) 50 mg ------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, 1 vez por dia, por 28 dias.\nOBS: Os comprimidos devem ser tomados juntos.\nAtt: A PEP deve ser iniciada o mais precoce possível, tendo como limite as\n72 horas subsequentes à exposição de risco.\nTUBERCULOSE\nFASE INTENSIVA (2 MESES)\nRHZE 150/75/400/275 mg\nFASE DE MANUTENÇÃO (4 MESES)\nRH 150/75 mg\nR: Rifampicina\nH: Isoniazida\nZ: Pirazinamida\nE: Etambutol\nESQUEMA DE TRATAMENTO\n\nTUBERCULOSE\nPRESCRIÇÃO NO PRONTO SOCORRO E NO AMBULATÓRIO\nEx: Paciente 55 kg\n1) RHZE 150/75/400/275 mg ----------------------------------------- FASE INTENSIVA\nTomar 4 comprimidos, via oral, 1 vez por dia em jejum (30 minutos antes do\ncafé), por 2 meses. Após os 2º mês, seguir com fase de manutenção por\nmais 4 meses.\n2) RH 150/75 mg ------------------------------------------------ FASE DE MANUTENÇÃO\nTomar 4 comprimidos, via oral, 1 vez por dia em jejum (30 minutos antes do\ncafé), por 4 meses.\nTempo total do tratamento: 6 meses",
+    "prescriptions": [
+      {
+        "drug": "Tenofovir/Lamivudina (TDF/3TC) 300 mg/300 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias.",
+        "group": "Pronto Socorro · E NO AMBULATÓRIO",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Dolutegravir (DTG) 50 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 1 vez por dia, por 28 dias. OBS: Os comprimidos devem ser tomados juntos. Att: A PEP deve ser iniciada o mais precoce possível, tendo como limite as 72 horas subsequentes à exposição de risco. TUBERCULOSE FASE INTENSIVA (2 MESES) RHZE 150/75/400/275 mg FASE DE MANUTENÇÃO (4 MESES) RH 150/75 mg R: Rifampicina H: Isoniazida Z: Pirazinamida E: Etambutol ESQUEMA DE TRATAMENTO",
+        "group": "Pronto Socorro · E NO AMBULATÓRIO",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "RHZE 150/75/400/275 mg",
+        "route": "VO",
+        "posology": "Tomar 4 comprimidos, via oral, 1 vez por dia em jejum (30 minutos antes do café), por 2 meses. Após os 2º mês, seguir com fase de manutenção por mais 4 meses.",
+        "group": "Pronto Socorro · E NO AMBULATÓRIO",
+        "quantity": "FASE INTENSIVA"
+      },
+      {
+        "drug": "RH 150/75 mg",
+        "route": "VO",
+        "posology": "Tomar 4 comprimidos, via oral, 1 vez por dia em jejum (30 minutos antes do café), por 4 meses. Tempo total do tratamento: 6 meses",
+        "group": "Pronto Socorro · E NO AMBULATÓRIO",
+        "quantity": "FASE DE MANUTENÇÃO"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 47–48). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 47
+  },
+  {
+    "id": "fv-19-avc-isquemico-com-indicacao-de-trombolis",
+    "code": "FV-19",
+    "slug": "fv-19-avc-isquemico-com-indicacao-de-trombolise-alteplase",
+    "area": "upa",
+    "subarea": "Neurologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "AVC Isquêmico — Com Indicação de Trombólise (Alteplase)",
+    "cid10": "I63",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "3,5 mL via EV bolus em 1 minuto. Manter a solução restante em BIC a 20 mL/h (aferir PA a cada 4 minutos e, se necessário, administrar bolus de 3,5 mL e aumentar a vazão em 21 mL/h – MÁX: 84 mL/h) via EV em BIC a 5-10 mL/h, se PA > 185x110 (aferir PA a cada 5 m",
+    "exams": "AVC ISQUÊMICO\nCOM INDICAÇÃO DE TROMBÓLISE\nPRESCRIÇÃO NO PRONTO SOCORRO\nSE INDICAÇÃO PARA TROMBÓLISE: SEGUIR O PROTOCOLO DA INSTITUIÇÃO\nE OFERECER O SUPORTE CLÍNICO INICIAL ABAIXO NA PRIMEIRA HORA:\n*OUTRAS OPÇÕES PARA ANTI-HIPERTENSIVO (ITEM 3)\n3) Esmolol 2500 mg/10mL – Diluir 10 mL em SF0,9% 240 mL e administrar\n3,5 mL via EV bolus em 1 minuto. Manter a solução restante em BIC a 20\nmL/h (aferir PA a cada 4 minutos e, se necessário, administrar bolus de 3,5\nmL e aumentar a vazão em 21 mL/h – MÁX: 84 mL/h)\n1) Dieta oral zero\n2) Dipirona 500 mg/mL – administrar 2 mL + 18 mL AD via EV, se TAX ≥ 37,5 °C\n3)* Nitroprussiato 50mg/2mL – Diluir 2 mL em SG 5% 248 mL e administrar\nvia EV em BIC a 5-10 mL/h, se PA > 185x110 (aferir PA a cada 5 min e ajustar\nvazão em 2 mL/h, se necessário – MÁX: 45 mL/h)\n4) Glicemia capilar (DX alvo: 140-180)\n5) Insulina Regular, se DX ≥ 180 mg/dL – Administrar via SC conforme\nGlicemia Capilar: 181-200: 2 UI; 201-250: 4 UI; 251-300: 6UI; 301-350: 8UI;\n351-400: 10 UI; ≥ 400: 12 UI\n6) Glicose 50% – Administrar 20 mL via EV, se glicemia capilar ≤ 70 mg/dL,\nrepetir DX após 15 minutos\n7) Aferir PA a cada 15 min na primeira hora (PA Alvo < 160-185x110 mmHg)\n8) Monitoramento cardíaco não invasivo\n9) Suplementação de O2, se SATO2 < 95%\n\nPRESCRIÇÃO DO TROMBOLÍTICO (ALTEPLASE – rtPA)\nAdministrar rtPA EV (0,9mg/kg, no máximo 90mg), com 10% da dose\ntotal em bolus inicial, seguido da infusão do restante em 60 minutos.\nA diluição do rtPA é de 1mg/mL (o diluente vem junto da\napresentação).\nDeve-se utilizar AVP exclusivo para trombólise puncionado em\nmembro superior.\nAlteplase – tabela com o volume de administração de acordo com o peso\ndo paciente:\nAVC ISQUÊMICO\nCOM INDICAÇÃO DE TROMBÓLISE\n3) Metoprolol 5mg/5mL – Administrar 5 mL EV em 5 min (aferir PA a cada 10\nmin e, se necessário, administrar 5 mL – MÁX: 20 mg (20 mL)\n3) Hidralazina injetável 20 mg/mL – diluir 1 mL em 9 mL SF0,9% e administrar\n2,5 mL via EV, se PA ≥ 185x110 mmHg (se necessário, repetir a cada 15\nminutos por até 3 vezes)\nSE PIORA NEUROLÓGICA DURANTE ADMINISTRAÇÃO DO TROMBOLÍTICO,\nINTERROMPER SUA ADMINISTRAÇÃO E REALIZAR NOVA TC DE CRÂNIO\n\nAVC ISQUÊMICO\nCOM INDICAÇÃO DE TROMBÓLISE\nPRESCRIÇÃO DO TROMBOLÍTICO (ALTEPLASE – rtPA)\nExemplo em paciente de 70 kg:\n1) Alteplase 1mg/mL – administrar 6,3 mL via EV em bolus, seguido de 56,7\nmL via EV em BIC em 1 hora\nAVC ISQUÊMICO\nSEM INDICAÇÃO DE TROMBÓLISE\nPRESCRIÇÃO NO PRONTO SOCORRO\nPrescrição para paciente com quadro de AVC Isquêmico (fase aguda), fora\nda janela para trombólise ou sem trombólise disponível no serviço:\n1) Dieta oral zero até avaliação da capacidade de deglutição\n2) Enoxaparina 40 mg/0,4mL – administrar 0,4 mL via SC a cada 24h\n3) AAS 100 mg/cp –  3 cp, VO/SNE na admissão, seguido de 1 cp a cada 24h\n4) Sinvastatina 40 mg/cp – administrar 1 cp, VO/SNE, a cada 24h\n5) Glicemia capilar (DX alvo: 140-180)\n6) Insulina Regular, se DX ≥ 180 mg/dL – Administrar via SC conforme\nGlicemia Capilar: 181-200: 2 UI; 201-250: 4 UI; 251-300: 6UI; 301-350: 8UI; 351-\n400: 10 UI; ≥ 400: 12 UI\n7) Glicose 50% – Administrar 20 mL EV, se glicemia capilar ≤ 70 mg/dL, repetir\nDX após 15 minutos\n8) Dipirona 500 mg/mL – 2 mL + 18 mL AD EV, se TAX ≥ 37,5 °C\n9) Nitroprussiato 50mg/2mL – Diluir 2 mL em SG5% 248 mL e administrar EV\nem BIC a 5-10 mL/h, se PA > 220x120 (aferir PA a cada 5 min e ajustar vazão\nem 2 mL/h, se necessário – MÁX: 45 mL/h) – PA permissiva nas primeiras 48h",
+    "prescriptions": [
+      {
+        "drug": "Esmolol 2500 mg/10mL – Diluir 10 mL em SF0,9% 240 mL e administrar",
+        "route": "EV",
+        "posology": "3,5 mL via EV bolus em 1 minuto. Manter a solução restante em BIC a 20 mL/h (aferir PA a cada 4 minutos e, se necessário, administrar bolus de 3,5 mL e aumentar a vazão em 21 mL/h – MÁX: 84 mL/h)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dieta oral zero",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dipirona 500 mg/mL – administrar 2 mL + 18 mL AD via EV, se TAX ≥ 37,5 °C",
+        "route": "EV",
+        "posology": "3)* Nitroprussiato 50mg/2mL – Diluir 2 mL em SG 5% 248 mL e administrar via EV em BIC a 5-10 mL/h, se PA > 185x110 (aferir PA a cada 5 min e ajustar vazão em 2 mL/h, se necessário – MÁX: 45 mL/h)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicemia capilar (DX alvo: 140-180)",
+        "route": "Conduta / Uso",
+        "posology": "Glicemia capilar (DX alvo: 140-180)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Insulina Regular, se DX ≥ 180 mg/dL – Administrar via SC conforme",
+        "route": "SC",
+        "posology": "Glicemia Capilar: 181-200: 2 UI; 201-250: 4 UI; 251-300: 6UI; 301-350: 8UI; 351-400: 10 UI; ≥ 400: 12 UI",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicose 50% – Administrar 20 mL via EV, se glicemia capilar ≤ 70 mg/dL,",
+        "route": "EV",
+        "posology": "repetir DX após 15 minutos",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Aferir PA a cada 15 min na primeira hora (PA Alvo < 160-185x110 mmHg)",
+        "route": "Conduta / Uso",
+        "posology": "Aferir PA a cada 15 min na primeira hora (PA Alvo < 160-185x110 mmHg)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Monitoramento cardíaco não invasivo",
+        "route": "Conduta / Uso",
+        "posology": "Monitoramento cardíaco não invasivo",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Suplementação de O2, se SATO2 < 95%",
+        "route": "Conduta / Uso",
+        "posology": "Suplementação de O2, se SATO2 < 95%",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Metoprolol 5mg/5mL – Administrar 5 mL EV em 5 min (aferir PA a cada 10",
+        "route": "EV",
+        "posology": "min e, se necessário, administrar 5 mL – MÁX: 20 mg (20 mL)",
+        "group": "Trombolítico (Alteplase)"
+      },
+      {
+        "drug": "Hidralazina injetável 20 mg/mL – diluir 1 mL em 9 mL SF0,9% e administrar",
+        "route": "EV",
+        "posology": "2,5 mL via EV, se PA ≥ 185x110 mmHg (se necessário, repetir a cada 15 minutos por até 3 vezes) SE PIORA NEUROLÓGICA DURANTE ADMINISTRAÇÃO DO TROMBOLÍTICO, INTERROMPER SUA ADMINISTRAÇÃO E REALIZAR NOVA TC DE CRÂNIO",
+        "group": "Trombolítico (Alteplase)"
+      },
+      {
+        "drug": "Alteplase 1mg/mL – administrar 6,3 mL via EV em bolus, seguido de 56,7",
+        "route": "EV",
+        "posology": "mL via EV em BIC em 1 hora AVC ISQUÊMICO SEM INDICAÇÃO DE TROMBÓLISE",
+        "group": "Trombolítico (Alteplase)"
+      },
+      {
+        "drug": "Dieta oral zero até avaliação da capacidade de deglutição",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero até avaliação da capacidade de deglutição",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Enoxaparina 40 mg/0,4mL",
+        "route": "SC",
+        "posology": "administrar 0,4 mL via SC a cada 24h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "AAS 100 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "3 cp, VO/SNE na admissão, seguido de 1 cp a cada 24h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Sinvastatina 40 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "administrar 1 cp, VO/SNE, a cada 24h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicose 50% – Administrar 20 mL EV, se glicemia capilar ≤ 70 mg/dL, repetir",
+        "route": "Conduta / Uso",
+        "posology": "DX após 15 minutos",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dipirona 500 mg/mL",
+        "route": "Conduta / Uso",
+        "posology": "2 mL + 18 mL AD EV, se TAX ≥ 37,5 °C",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Nitroprussiato 50mg/2mL – Diluir 2 mL em SG5% 248 mL e administrar EV",
+        "route": "EV",
+        "posology": "em BIC a 5-10 mL/h, se PA > 220x120 (aferir PA a cada 5 min e ajustar vazão em 2 mL/h, se necessário – MÁX: 45 mL/h) – PA permissiva nas primeiras 48h",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• 1) Dieta oral zero\n• 1) Dieta oral zero até avaliação da capacidade de deglutição",
+    "red_flags": "• Deve-se utilizar AVP exclusivo para trombólise puncionado em\n• 1) Dieta oral zero até avaliação da capacidade de deglutição",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 50–52). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 50
+  },
+  {
+    "id": "fv-20-avc-isquemico-sem-indicacao-de-trombolis",
+    "code": "FV-20",
+    "slug": "fv-20-avc-isquemico-sem-indicacao-de-trombolise",
+    "area": "upa",
+    "subarea": "Neurologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "enfermaria"
+    ],
+    "title": "AVC Isquêmico — Sem Indicação de Trombólise",
+    "cid10": "I63",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Exemplo em paciente de 70 kg: mL via EV em BIC em 1 hora da janela para trombólise ou sem trombólise disponível no serviço: Glicemia Capilar: 181-200: 2 UI; 201-250: 4 UI; 251-300: 6UI; 301-350: 8UI; 351- em BIC a 5-10 mL/h, se PA > 220x120 (aferir PA a cada 5",
+    "exams": "AVC ISQUÊMICO\nCOM INDICAÇÃO DE TROMBÓLISE\nPRESCRIÇÃO DO TROMBOLÍTICO (ALTEPLASE – rtPA)\nExemplo em paciente de 70 kg:\n1) Alteplase 1mg/mL – administrar 6,3 mL via EV em bolus, seguido de 56,7\nmL via EV em BIC em 1 hora\nAVC ISQUÊMICO\nSEM INDICAÇÃO DE TROMBÓLISE\nPRESCRIÇÃO NO PRONTO SOCORRO\nPrescrição para paciente com quadro de AVC Isquêmico (fase aguda), fora\nda janela para trombólise ou sem trombólise disponível no serviço:\n1) Dieta oral zero até avaliação da capacidade de deglutição\n2) Enoxaparina 40 mg/0,4mL – administrar 0,4 mL via SC a cada 24h\n3) AAS 100 mg/cp –  3 cp, VO/SNE na admissão, seguido de 1 cp a cada 24h\n4) Sinvastatina 40 mg/cp – administrar 1 cp, VO/SNE, a cada 24h\n5) Glicemia capilar (DX alvo: 140-180)\n6) Insulina Regular, se DX ≥ 180 mg/dL – Administrar via SC conforme\nGlicemia Capilar: 181-200: 2 UI; 201-250: 4 UI; 251-300: 6UI; 301-350: 8UI; 351-\n400: 10 UI; ≥ 400: 12 UI\n7) Glicose 50% – Administrar 20 mL EV, se glicemia capilar ≤ 70 mg/dL, repetir\nDX após 15 minutos\n8) Dipirona 500 mg/mL – 2 mL + 18 mL AD EV, se TAX ≥ 37,5 °C\n9) Nitroprussiato 50mg/2mL – Diluir 2 mL em SG5% 248 mL e administrar EV\nem BIC a 5-10 mL/h, se PA > 220x120 (aferir PA a cada 5 min e ajustar vazão\nem 2 mL/h, se necessário – MÁX: 45 mL/h) – PA permissiva nas primeiras 48h",
+    "prescriptions": [
+      {
+        "drug": "Alteplase 1mg/mL – administrar 6,3 mL via EV em bolus, seguido de 56,7",
+        "route": "EV",
+        "posology": "mL via EV em BIC em 1 hora AVC ISQUÊMICO SEM INDICAÇÃO DE TROMBÓLISE",
+        "group": "Trombolítico (Alteplase)"
+      },
+      {
+        "drug": "Dieta oral zero até avaliação da capacidade de deglutição",
+        "route": "Conduta / Uso",
+        "posology": "Dieta oral zero até avaliação da capacidade de deglutição",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Enoxaparina 40 mg/0,4mL",
+        "route": "SC",
+        "posology": "administrar 0,4 mL via SC a cada 24h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "AAS 100 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "3 cp, VO/SNE na admissão, seguido de 1 cp a cada 24h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Sinvastatina 40 mg/cp",
+        "route": "Conduta / Uso",
+        "posology": "administrar 1 cp, VO/SNE, a cada 24h",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicemia capilar (DX alvo: 140-180)",
+        "route": "Conduta / Uso",
+        "posology": "Glicemia capilar (DX alvo: 140-180)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Insulina Regular, se DX ≥ 180 mg/dL – Administrar via SC conforme",
+        "route": "SC",
+        "posology": "Glicemia Capilar: 181-200: 2 UI; 201-250: 4 UI; 251-300: 6UI; 301-350: 8UI; 351- 400: 10 UI; ≥ 400: 12 UI",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Glicose 50% – Administrar 20 mL EV, se glicemia capilar ≤ 70 mg/dL, repetir",
+        "route": "Conduta / Uso",
+        "posology": "DX após 15 minutos",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dipirona 500 mg/mL",
+        "route": "Conduta / Uso",
+        "posology": "2 mL + 18 mL AD EV, se TAX ≥ 37,5 °C",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Nitroprussiato 50mg/2mL – Diluir 2 mL em SG5% 248 mL e administrar EV",
+        "route": "EV",
+        "posology": "em BIC a 5-10 mL/h, se PA > 220x120 (aferir PA a cada 5 min e ajustar vazão em 2 mL/h, se necessário – MÁX: 45 mL/h) – PA permissiva nas primeiras 48h",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• 1) Dieta oral zero até avaliação da capacidade de deglutição",
+    "red_flags": "• 1) Dieta oral zero até avaliação da capacidade de deglutição",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 52–52). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 52
+  },
+  {
+    "id": "fv-21-cefaleia-primaria-migranea-enxaqueca",
+    "code": "FV-21",
+    "slug": "fv-21-cefaleia-primaria-migranea-enxaqueca",
+    "area": "upa",
+    "subarea": "Neurologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Cefaleia Primária — Migrânea (Enxaqueca)",
+    "cid10": "G43",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Analgésico simples, podendo  ser associado a AINE Dexametasona, se duração do quadro >48h Triptano, se refratariedade Tomar 1 a 2 comprimidos, via oral, de 6/6h, se dor Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor",
+    "exams": "CEFALEIA PRIMÁRIA\nMIGRÂNEA (ENXAQUECA)\nESQUEMA DE TRATAMENTO\nPRESCRIÇÃO NO PRONTO SOCORRO\nAnalgésico simples, podendo  ser associado a AINE\nDexametasona, se duração do quadro >48h\nAntiemético, se náusea\nTriptano, se refratariedade\nDOR MODERADA/INTENSA\n1) Dipirona 1g/2mL – 2 mL + 18 mL AD EV\n2) Cetoprofeno 100 mg/fr – 1 fr + SF0,9% 100 mL EV em 30 min\n3) Dexametasona 4 mg/mL – 2,5 mL + 17,5 mL AD EV\nSe náusea:\n4) Bromoprida 10 mg/2mL – 2 mL + 18 mL AD EV\nDOR REFRATÁRIA A ANALGESIA INICIAL\n1) Sumatriptano 6 mg/0,5mL – Administrar 0,5 mL via SC\nOU\n1) Clorpromazina 25 mg/5mL – Administrar 2 mL via IM\n\nCEFALEIA PRIMÁRIA\nMIGRÂNEA (ENXAQUECA)\nPRESCRIÇÃO AMBULATORIAL\n1) Dipirona 500 mg ------------------------------------------------------------------ 1 cx\nTomar 1 a 2 comprimidos, via oral, de 6/6h, se dor\n2) Ibuprofeno 400 mg -------------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor\nintensa.\n3) Ondansetrona 4 mg ------------------------------------------------------------- 1 cx\nTomar 01 comprimido, via oral, de 8/8h, se náusea ou vômito.\n4) Sumatriptano 50 mg ------------------------------------------------------------ 1 cx\nTomar 1 comprimido, via oral, a cada 2h (máx: 4 cp/dia), se dor de cabeça\nrefratária a analgesia inicial (itens 1 e 2) ou se dor muito intensa.\n# Manter repouso em ambiente escuro e calmo associado a compressa\ngelada em região lateral da testa (região temporal) por 20 minutos.\nOutras opções de triptanos:\nSumatriptano 50 mg – 1 cp, VO, a cada 2h (Máx: 4 cp)\nOU\nZolmitriptano 2,5 mg – 1 cp, VO, a cada 2h (Máx: 4 cp)\nOU\nRizatriptana 10 mg – 1 cp, VO, a cada 2h (Máx: 3 cp)",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 1g/2mL",
+        "route": "Conduta / Uso",
+        "posology": "2 mL + 18 mL AD EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Cetoprofeno 100 mg/fr",
+        "route": "EV",
+        "posology": "1 fr + SF0,9% 100 mL EV em 30 min",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dexametasona 4 mg/mL – 2,5 mL + 17,5 mL AD EV",
+        "route": "EV",
+        "posology": "Se náusea:",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Bromoprida 10 mg/2mL – 2 mL + 18 mL AD EV",
+        "route": "EV",
+        "posology": "DOR REFRATÁRIA A ANALGESIA INICIAL",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Sumatriptano 6 mg/0,5mL",
+        "route": "SC",
+        "posology": "Administrar 0,5 mL via SC",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Clorpromazina 25 mg/5mL",
+        "route": "IM",
+        "posology": "Administrar 2 mL via IM",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Dipirona 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 a 2 comprimidos, via oral, de 6/6h, se dor",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Ibuprofeno 400 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor intensa.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Ondansetrona 4 mg",
+        "route": "VO",
+        "posology": "Tomar 01 comprimido, via oral, de 8/8h, se náusea ou vômito.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Sumatriptano 50 mg",
+        "route": "Tópica",
+        "posology": "Tomar 1 comprimido, via oral, a cada 2h (máx: 4 cp/dia), se dor de cabeça refratária a analgesia inicial (itens 1 e 2) ou se dor muito intensa. # Manter repouso em ambiente escuro e calmo associado a compressa gelada em região lateral da testa (região temporal) por 20 minutos.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL\n• # Manter repouso em ambiente escuro e calmo associado a compressa",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 53–54). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 53
+  },
+  {
+    "id": "fv-22-cefaleia-primaria-tensional",
+    "code": "FV-22",
+    "slug": "fv-22-cefaleia-primaria-tensional",
+    "area": "upa",
+    "subarea": "Neurologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Cefaleia Primária — Tensional",
+    "cid10": "G44.2",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, de 6/6h, se dor. Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor",
+    "exams": "CEFALEIA PRIMÁRIA\nTENSIONAL\nESQUEMA DE TRATAMENTO\nPRESCRIÇÃO NO PRONTO SOCORRO\nAnalgésico simples\n+\nAINE\n1) Dipirona 1g/2mL – 2 mL + 18 mL AD EV\n2) Cetoprofeno 100 mg/fr – 1 fr + SF0,9% 100 mL EV em 30 min\nPRESCRIÇÃO AMBULATORIAL\n1) Paracetamol 750 mg ------------------------------------------------------------ 1 cx\nTomar 1 comprimido, via oral, de 6/6h, se dor.\n2) Diclofenaco 50 mg --------------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor\nintensa.",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 1g/2mL",
+        "route": "Conduta / Uso",
+        "posology": "2 mL + 18 mL AD EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Cetoprofeno 100 mg/fr",
+        "route": "EV",
+        "posology": "1 fr + SF0,9% 100 mL EV em 30 min",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Paracetamol 750 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, se dor.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Diclofenaco 50 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor intensa.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 55–55). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 55
+  },
+  {
+    "id": "fv-23-crise-convulsiva-e-status-de-mal-epilept",
+    "code": "FV-23",
+    "slug": "fv-23-crise-convulsiva-e-status-de-mal-epileptico",
+    "area": "upa",
+    "subarea": "Neurologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "Crise Convulsiva e Status de Mal Epiléptico",
+    "cid10": "G41",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Diazepam 10mg/2mL – 2 mL via EV – repetir a cada 3-5 min, se nova crise Se acesso venoso indisponível: Midazolam 5 mg/mL – 2 mL via IM ou via nasal - dose única (Dose: 0,2 mg/kg – Máx.: 10mg) Diazepam 10mg/2mL – 4 mL via retal",
+    "exams": "CRISE CONVULSIVA\nOPÇÕES DE TRATAMENTO\nPRESCRIÇÃO NO PRONTO SOCORRO\nDiazepam 10mg/2mL – 2 mL via EV – repetir a cada 3-5 min, se nova crise\n(MÁX: 30 mg)\nSe acesso venoso indisponível:\nMidazolam 5 mg/mL – 2 mL via IM ou via nasal - dose única\n(Dose: 0,2 mg/kg – Máx.: 10mg)\nOU\nDiazepam 10mg/2mL – 4 mL via retal\n1) Diazepam 10 mg/2mL – administrar 2 mL via EV\nSTATUS DE MAL EPILÉPTICO\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Fenitoína 250 mg/5mL – diluir 20 mL em SF0,9% 250 mL e administrar via\nEV em 20-30 min.\nFenitoína 250 mg/5mL – diluir 20 mL em SF0,9% 250 mL e administrar via\nEV em 20-30 min, se persistência das crises refratárias a diazepam ou\nestado de mal epiléptico (crise ≥ 5 min)\n(Dose: 15-20 mg/kg)",
+    "prescriptions": [
+      {
+        "drug": "Diazepam 10 mg/2mL – administrar 2 mL via EV",
+        "route": "EV",
+        "posology": "STATUS DE MAL EPILÉPTICO",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Fenitoína 250 mg/5mL – diluir 20 mL em SF0,9% 250 mL e administrar via",
+        "route": "EV",
+        "posology": "EV em 20-30 min. Fenitoína 250 mg/5mL – diluir 20 mL em SF0,9% 250 mL e administrar via EV em 20-30 min, se persistência das crises refratárias a diazepam ou estado de mal epiléptico (crise ≥ 5 min) (Dose: 15-20 mg/kg)",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 56–56). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 56
+  },
+  {
+    "id": "fv-24-hordeolo-tercol",
+    "code": "FV-24",
+    "slug": "fv-24-hordeolo-tercol",
+    "area": "upa",
+    "subarea": "Oftalmologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Hordéolo (Terçol)",
+    "cid10": "H00.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "·Tobradex (Tobramicina + Dexametasona 3 mg + 1mg/g) pomada oftálmica – aplicar fina camada em saco conjuntival 3x/dia por 5 dias ·Maxiflox D (Ciprofloxacino + Dexametasona 3,5 mg + 1mg/g) pomada oftálmica – aplicar fina camada em saco conjuntival 3x/dia por 5",
+    "exams": "HORDÉOLO\nESQUEMA DE TRATAMENTO\nPRESCRIÇÃO AMBULATORIAL\n·Tobradex (Tobramicina + Dexametasona 3 mg + 1mg/g) pomada\noftálmica – aplicar fina camada em saco conjuntival 3x/dia por 5 dias\nOU\n·Maxiflox D (Ciprofloxacino + Dexametasona 3,5 mg + 1mg/g) pomada\noftálmica – aplicar fina camada em saco conjuntival 3x/dia por 5 dias\n+\n·Compressa morna – aplicar calor úmido em local afetado por 5 a 10\nminutos, 3 a 5 vezes por dia\n+\n·Massagem - realizar leve massagem/compressão local, após aplicação\nda compressa morna, para drenar lesão\n1) Tobradex pomada oftálmica ------------------------------------------------- 1 bisnaga\nAplicar fina cama em saco conjuntival, 3 vezes por dia, por 5 dias.\n# Compressa morna + massagem\nAplicar calor úmido em local afetado, por 5 a 10 minutos, 3 a 5 vezes por dia.\nApós compressa, realizar massagem suave no local.",
+    "prescriptions": [
+      {
+        "drug": "Tobradex pomada oftálmica",
+        "route": "Oftálmica",
+        "posology": "Aplicar fina cama em saco conjuntival, 3 vezes por dia, por 5 dias. # Compressa morna + massagem Aplicar calor úmido em local afetado, por 5 a 10 minutos, 3 a 5 vezes por dia. Após compressa, realizar massagem suave no local.",
+        "group": "Ambulatorial",
+        "quantity": "1 bisnaga"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 58–58). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 58
+  },
+  {
+    "id": "fv-25-conjuntivite-viral",
+    "code": "FV-25",
+    "slug": "fv-25-conjuntivite-viral",
+    "area": "upa",
+    "subarea": "Oftalmologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Conjuntivite Viral",
+    "cid10": "B30",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Aplicar 1 a 2 gotas em olho afetado, 3 a 4 vezes por dia. Manter colírio em # Compressa gelada + lavagem dos olhos Aplicar compressa gelada por 15 minutos, 4 vezes por dia. Lavar abundantemente os olhos com SF 0,9% gelado para alívio dos",
+    "exams": "CONJUNTIVITE VIRAL\nPRESCRIÇÃO AMBULATORIAL\n1) Ecofilm colírio -------------------------------------------------------------- 1fr\nAplicar 1 a 2 gotas em olho afetado, 3 a 4 vezes por dia. Manter colírio em\ngeladeira.\n# Compressa gelada + lavagem dos olhos\nAplicar compressa gelada por 15 minutos, 4 vezes por dia.\nLavar abundantemente os olhos com SF 0,9% gelado para alívio dos\nsintomas.\nCONJUNTIVITE BACTERIANA\nOPÇÕES DE TRATAMENTO\nOfloxacina (Oflox) 0,3% solução oftálmica - 1 gota em olho afetado,  de\n6/6 h, por 7 dias.\nOU\nTobramicina (Tobrex) 0,3% solução oftálmica - 1 gota em olho afetado, de\n6/6 h, por 7 dias.",
+    "prescriptions": [
+      {
+        "drug": "Ecofilm colírio",
+        "route": "Oftálmica",
+        "posology": "Aplicar 1 a 2 gotas em olho afetado, 3 a 4 vezes por dia. Manter colírio em geladeira. # Compressa gelada + lavagem dos olhos Aplicar compressa gelada por 15 minutos, 4 vezes por dia. Lavar abundantemente os olhos com SF 0,9% gelado para alívio dos sintomas. CONJUNTIVITE BACTERIANA OPÇÕES DE TRATAMENTO Ofloxacina (Oflox) 0,3% solução oftálmica - 1 gota em olho afetado,  de 6/6 h, por 7 dias.",
+        "group": "Ambulatorial",
+        "quantity": "1fr"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 59–59). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 59
+  },
+  {
+    "id": "fv-26-conjuntivite-bacteriana",
+    "code": "FV-26",
+    "slug": "fv-26-conjuntivite-bacteriana",
+    "area": "upa",
+    "subarea": "Oftalmologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Conjuntivite Bacteriana",
+    "cid10": "H10.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Aplicar 1 a 2 gotas em olho afetado, 3 a 4 vezes por dia. Manter colírio em # Compressa gelada + lavagem dos olhos Aplicar compressa gelada por 15 minutos, 4 vezes por dia. Lavar abundantemente os olhos com SF 0,9% gelado para alívio dos",
+    "exams": "CONJUNTIVITE VIRAL\nPRESCRIÇÃO AMBULATORIAL\n1) Ecofilm colírio -------------------------------------------------------------- 1fr\nAplicar 1 a 2 gotas em olho afetado, 3 a 4 vezes por dia. Manter colírio em\ngeladeira.\n# Compressa gelada + lavagem dos olhos\nAplicar compressa gelada por 15 minutos, 4 vezes por dia.\nLavar abundantemente os olhos com SF 0,9% gelado para alívio dos\nsintomas.\nCONJUNTIVITE BACTERIANA\nOPÇÕES DE TRATAMENTO\nOfloxacina (Oflox) 0,3% solução oftálmica - 1 gota em olho afetado,  de\n6/6 h, por 7 dias.\nOU\nTobramicina (Tobrex) 0,3% solução oftálmica - 1 gota em olho afetado, de\n6/6 h, por 7 dias.\n\nCONJUNTIVITE BACTERIANA\nPRESCRIÇÃO AMBULATORIAL\n1) Ofloxacina 0,3 % solução oftálmica ------------------------------------- 1 bisnaga\nAplicar 1 gota em olho afetado, de 6/6h, por 7 dias.\n# Lavagem dos olhos\nLavar os olhos com SF 0,9% gelado para higiene das pálpebras e dos cílios.",
+    "prescriptions": [
+      {
+        "drug": "Ecofilm colírio",
+        "route": "Oftálmica",
+        "posology": "Aplicar 1 a 2 gotas em olho afetado, 3 a 4 vezes por dia. Manter colírio em geladeira. # Compressa gelada + lavagem dos olhos Aplicar compressa gelada por 15 minutos, 4 vezes por dia. Lavar abundantemente os olhos com SF 0,9% gelado para alívio dos sintomas. CONJUNTIVITE BACTERIANA OPÇÕES DE TRATAMENTO Ofloxacina (Oflox) 0,3% solução oftálmica - 1 gota em olho afetado,  de 6/6 h, por 7 dias.",
+        "group": "Ambulatorial",
+        "quantity": "1fr"
+      },
+      {
+        "drug": "Ofloxacina 0,3 % solução oftálmica",
+        "route": "Oftálmica",
+        "posology": "Aplicar 1 gota em olho afetado, de 6/6h, por 7 dias. # Lavagem dos olhos Lavar os olhos com SF 0,9% gelado para higiene das pálpebras e dos cílios.",
+        "group": "Ambulatorial",
+        "quantity": "1 bisnaga"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 59–60). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 59
+  },
+  {
+    "id": "fv-27-dor-lombar-mecanica",
+    "code": "FV-27",
+    "slug": "fv-27-dor-lombar-mecanica",
+    "area": "upa",
+    "subarea": "Ortopedia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Dor Lombar Mecânica",
+    "cid10": "M54.5",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Escolha uma classe de medicamentos ou associações entre elas. Cada paciente pode responder de forma individual a cada terapêutica Dipirona 500 mg/cp – 1 a 2 cp, VO, de 6/6h Paracetamol 750 mg/cp – 1 cp, VO, de 6/6h",
+    "exams": "DOR LOMBAR MECÂNICA\nESQUEMA DE TRATAMENTO\nEscolha uma classe de medicamentos ou associações entre elas.\nCada paciente pode responder de forma individual a cada terapêutica\ninstituida.\nAnalgésico comum:\nVia oral\nDipirona 500 mg/cp – 1 a 2 cp, VO, de 6/6h\nParacetamol 750 mg/cp – 1 cp, VO, de 6/6h\nVia parenteral\nDipirona injetável 1g/2mL – 2 mL + 18 mL AD EV 6/6h\nDipirona injetável 1g/2mL – 2 mL via IM\nAnti-inflamatório não esteroidal (AINE):\nVia oral\nDiclofenaco 50 mg/cp – 1 cp, VO, 8/8h, por até 5 dias\nIbuprofeno 400 mg/cp – 1 cp, VO, 8/8h, por até 5 dias\nTenoxicam 20 mg/cp – 1 cp, VO, 1 vez por dia, por até 5 dias\nCetorolaco 10 mg/cp – 1 cp, via sublingual, 1 vez por dia, ou de 8/8h,\npor até 5 dias\nVia parenteral\nCetoprofeno 100mg/fr – 1 fr + SF0,9% 100 mL EV em 30 min (12/12h)\nCetoprofeno 100mg/2mL – 2 mL via IM\nTenoxicam 20mg/fr – 1 fr + 2 mL AD EV lento (1 vez por dia)\nDiclofenaco 75 mg/3mL – 3 mL IM\nCetorolaco 30mg/mL – 0,5 mL a 1 mL via EV em bolus\n\nDOR LOMBAR MECÂNICA\nESQUEMA DE TRATAMENTO\nRelaxante muscular:\nVia oral\nCiclobenzaprina 5 mg/cp – 1 cp VO 8/8h\nVia parenteral\nTiocolchicosídeo 4 mg/2mL – 2 mL via IM 12/12h por até 5 dias\nAssociações:\nParacetamol 300 mg + Diclofenaco 50 mg + Carisoprodol 125 mg + cafeína\n30 mg\nTandene - 1 cp, VO, 12/12h, por até 7 dias seguidos\nTrimusk - 1 cp, VO, 12/12h, por até 7 dias seguidos\nTorsilax - 1 cp, VO, 12/12h, por até 7 dias seguidos\nMioflex A - 1 cp, VO, 12/12h, por até 7 dias seguidos\nOpioide:\nVia oral (receita controle especial)\nCodeína 30 mg/cp – 1 cp, VO, 6/6h\nTramadol 50 mg/cp – 1 cp, VO, 6/6h\nAssociações\nParacetamol 500 mg + Codeína 30 mg - 1 cp, VO, 4/4h\nParacetamol 325 mg + Tramadol 37,5 mg - 1 cp, VO, 4/4h\nVia parenteral\nTramadol 50mg/mL (ampola com 1 mL e 2 mL) – 2 mL + SF0,9% 100\nmL EV em 30 min\nTramadol 50 mg/mL – 1 a 2 mL via IM\nOrientações gerais\nRepouso absoluto é contraindicado\nCompressa morna em por 20 min, em local afetado, 4 vezes por dia\nCorreção postural e ergonômica\n\nDOR LOMBAR MECÂNICA\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Dipirona 1000 mg/2mL – 2 mL + 18 mL AD via EV\n2) Diclofenaco 75 mg/3mL – 3 mL via IM\n3) Tiocolchicosídeo 4 mg/2mL – 2 mL via IM\nSe dor muito intensa, ou refratariedade:\n1) Tramadol 50 mg/mL – 2 mL + SF0,9% 100 mL via EV\nPRESCRIÇÃO AMBULATORIAL\n1) Paracetamol 750 mg -------------------------- 1 cx\nTomar 1 comprimido, via oral, de 6/6h, se dor.\n2) Ibuprofeno 400 mg ---------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor\nintensa.\n3) Ciclobenzaprina 5 mg -------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, por até 5 dias.\n# Aplicar compressa morna por 20 minutos, em local afetado, 4 vezes por\ndia.",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 1000 mg/2mL",
+        "route": "EV",
+        "posology": "2 mL + 18 mL AD via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Diclofenaco 75 mg/3mL",
+        "route": "IM",
+        "posology": "3 mL via IM",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Tiocolchicosídeo 4 mg/2mL – 2 mL via IM",
+        "route": "IM",
+        "posology": "Se dor muito intensa, ou refratariedade:",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Tramadol 50 mg/mL",
+        "route": "EV",
+        "posology": "2 mL + SF0,9% 100 mL via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Paracetamol 750 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, se dor.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Ibuprofeno 400 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias seguidos, se dor intensa.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Ciclobenzaprina 5 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, por até 5 dias. # Aplicar compressa morna por 20 minutos, em local afetado, 4 vezes por dia.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• Orientações gerais\n• Repouso absoluto é contraindicado\n• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "• Cada paciente pode responder de forma individual a cada terapêutica\n• Repouso absoluto é contraindicado",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 62–64). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 62
+  },
+  {
+    "id": "fv-28-cerume-impactado",
+    "code": "FV-28",
+    "slug": "fv-28-cerume-impactado",
+    "area": "upa",
+    "subarea": "Otorrinolaringologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Cerume Impactado",
+    "cid10": "H61.2",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Cerumin (Hidroxiquinolina + trolamina 0,4 + 140 mg/mL) – pingar 5 gotas em ouvido afetado e deixar agir por 5 minutos. Aplicar de 8/8h Aceratum (Peróxido de carbamida 100 mg/mL) – pingar 5 gotas em ouvido afetado de 12/12h por até 4 dias consecutivos",
+    "exams": "CERUME IMPACTADO\nOPÇÕES DE TRATAMENTO\nCerumin (Hidroxiquinolina + trolamina 0,4 + 140 mg/mL) – pingar 5\ngotas em ouvido afetado e deixar agir por 5 minutos. Aplicar de 8/8h\npor 5-7 dias\nOU\nAceratum (Peróxido de carbamida 100 mg/mL) – pingar 5 gotas em\nouvido afetado de 12/12h por até 4 dias consecutivos\nOU\nOticerim (Peróxido de ureia 100 mg/mL) – pingar 5 gotas em ouvido\nafetado 8/8h por 4 dias\nPRESCRIÇÃO AMBULATORIAL\n1) Cerumin --------------------------------------------------------------------------------- 1 cx\nPingar 5 gotas em ouvido afetado e deixar agir por 5 minutos. Aplicar de 8/8h\npor 5-7 dias.\n# Após 5-7 dias, retornar para reavaliação médica e lavagem otológica.",
+    "prescriptions": [
+      {
+        "drug": "Cerumin",
+        "route": "Otológica",
+        "posology": "Pingar 5 gotas em ouvido afetado e deixar agir por 5 minutos. Aplicar de 8/8h por 5-7 dias. # Após 5-7 dias, retornar para reavaliação médica e lavagem otológica.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "• ouvido afetado de 12/12h por até 4 dias consecutivos",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 66–66). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 66
+  },
+  {
+    "id": "fv-29-faringoamigdalite-estreptococica",
+    "code": "FV-29",
+    "slug": "fv-29-faringoamigdalite-estreptococica",
+    "area": "upa",
+    "subarea": "Otorrinolaringologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Faringoamigdalite Estreptocócica",
+    "cid10": "J03.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, de 8/8h por 10 dias. AD e administrar via IM, dose única. (para ≤ 27 kg: 600.000 unidades) Otociriax (ciprofloxacino + hidrocortisona 2+10mg/mL) – 3 gts no canal auditivo afetado, de 12/12h, por 7 dias.",
+    "exams": "FARINGOAMIGDALITE ESTREPTOCÓCICA\nPRESCRIÇÃO AMBULATORIAL\n1) Amoxicilina 500 mg ---------------------------------------------------- 30 cp\nTomar 1 comprimido, via oral, de 8/8h por 10 dias.\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Penicilina G benzatina 1.200.000 unidades – reconstituir 1 fr em 4 mL de\nAD e administrar via IM, dose única.\n(para ≤ 27 kg: 600.000 unidades)\nOTITE EXTERNA\nOPÇÕES DE TRATAMENTO\nOtociriax (ciprofloxacino + hidrocortisona 2+10mg/mL) – 3 gts no canal\nauditivo afetado, de 12/12h, por 7 dias.\nOU\nCiprofloxacino solução otológica 3 mg/mL – 3 gts no canal auditivo\nafetado, de 12/12h, por 7 dias.\nOU\nElotin (fluocinolona + neomicina + polimixina B + lidocaína 0,275 mg +\n3,85 mg + 11.000 UI + 20 mg/mL)  - 3 gts no canal auditivo afetado, de\n8/8h, por 7 dias.",
+    "prescriptions": [
+      {
+        "drug": "Amoxicilina 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h por 10 dias.",
+        "group": "Ambulatorial",
+        "quantity": "30 cp"
+      },
+      {
+        "drug": "Penicilina G benzatina 1.200.000 unidades – reconstituir 1 fr em 4 mL de",
+        "route": "IM",
+        "posology": "AD e administrar via IM, dose única. (para ≤ 27 kg: 600.000 unidades) OTITE EXTERNA OPÇÕES DE TRATAMENTO Otociriax (ciprofloxacino + hidrocortisona 2+10mg/mL) – 3 gts no canal auditivo afetado, de 12/12h, por 7 dias.",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 67–67). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 67
+  },
+  {
+    "id": "fv-30-otite-externa-aguda",
+    "code": "FV-30",
+    "slug": "fv-30-otite-externa-aguda",
+    "area": "upa",
+    "subarea": "Otorrinolaringologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Otite Externa Aguda",
+    "cid10": "H60",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, de 8/8h por 10 dias. AD e administrar via IM, dose única. (para ≤ 27 kg: 600.000 unidades) Otociriax (ciprofloxacino + hidrocortisona 2+10mg/mL) – 3 gts no canal auditivo afetado, de 12/12h, por 7 dias.",
+    "exams": "FARINGOAMIGDALITE ESTREPTOCÓCICA\nPRESCRIÇÃO AMBULATORIAL\n1) Amoxicilina 500 mg ---------------------------------------------------- 30 cp\nTomar 1 comprimido, via oral, de 8/8h por 10 dias.\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Penicilina G benzatina 1.200.000 unidades – reconstituir 1 fr em 4 mL de\nAD e administrar via IM, dose única.\n(para ≤ 27 kg: 600.000 unidades)\nOTITE EXTERNA\nOPÇÕES DE TRATAMENTO\nOtociriax (ciprofloxacino + hidrocortisona 2+10mg/mL) – 3 gts no canal\nauditivo afetado, de 12/12h, por 7 dias.\nOU\nCiprofloxacino solução otológica 3 mg/mL – 3 gts no canal auditivo\nafetado, de 12/12h, por 7 dias.\nOU\nElotin (fluocinolona + neomicina + polimixina B + lidocaína 0,275 mg +\n3,85 mg + 11.000 UI + 20 mg/mL)  - 3 gts no canal auditivo afetado, de\n8/8h, por 7 dias.\n\nOTITE EXTERNA\nPRESCRIÇÃO AMBULATORIAL\n1) Elotin solução otológica ---------------------------------------------------------- 01 fr\nInstilar 3 gotas no canal auditivo afetado (deixar agir por 30 segundos), de\n8/8h, por 7 dias.\n#Manter canal auditivo limpo e seco. Proteger ouvido afetado com algodão\nembebido em óleo durante o banho.\nPARALISIA DE BELL\nESQUEMA DE TRATAMENTO\n1) Corticoterapia\nPrednisona ou Prednisolona: 60 mg/dia por 5 dias, seguido de 10 mg/dia\npor mais 5 dias OU 60 mg/dia por 7 dias.\n2) Lubrificação ocular\nCarmelose sódica 0,5% (Ecofilm) – pingar 1-2 gotas em olho afetado 4 a 6\nvezes por dia\n3) Antiviral (se sintomas severos)\nAciclovir 400 mg VO 5x/dia por 10 dias\nOU\nValaciclovir 1000 mg VO 3x/dia por 7 dias",
+    "prescriptions": [
+      {
+        "drug": "Amoxicilina 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h por 10 dias.",
+        "group": "Ambulatorial",
+        "quantity": "30 cp"
+      },
+      {
+        "drug": "Penicilina G benzatina 1.200.000 unidades – reconstituir 1 fr em 4 mL de",
+        "route": "IM",
+        "posology": "AD e administrar via IM, dose única. (para ≤ 27 kg: 600.000 unidades) OTITE EXTERNA OPÇÕES DE TRATAMENTO Otociriax (ciprofloxacino + hidrocortisona 2+10mg/mL) – 3 gts no canal auditivo afetado, de 12/12h, por 7 dias.",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Elotin solução otológica",
+        "route": "Otológica",
+        "posology": "Instilar 3 gotas no canal auditivo afetado (deixar agir por 30 segundos), de 8/8h, por 7 dias. #Manter canal auditivo limpo e seco. Proteger ouvido afetado com algodão embebido em óleo durante o banho. PARALISIA DE BELL ESQUEMA DE TRATAMENTO",
+        "group": "Ambulatorial",
+        "quantity": "01 fr"
+      },
+      {
+        "drug": "Corticoterapia",
+        "route": "Conduta / Uso",
+        "posology": "Prednisona ou Prednisolona: 60 mg/dia por 5 dias, seguido de 10 mg/dia por mais 5 dias OU 60 mg/dia por 7 dias.",
+        "group": "Ambulatorial"
+      },
+      {
+        "drug": "Lubrificação ocular",
+        "route": "VO",
+        "posology": "Carmelose sódica 0,5% (Ecofilm) – pingar 1-2 gotas em olho afetado 4 a 6 vezes por dia",
+        "group": "Ambulatorial"
+      },
+      {
+        "drug": "Antiviral (se sintomas severos)",
+        "route": "VO",
+        "posology": "Aciclovir 400 mg VO 5x/dia por 10 dias",
+        "group": "Ambulatorial"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 67–68). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 67
+  },
+  {
+    "id": "fv-31-paralisia-facial-periferica-paralisia-de",
+    "code": "FV-31",
+    "slug": "fv-31-paralisia-facial-periferica-paralisia-de-bell",
+    "area": "upa",
+    "subarea": "Otorrinolaringologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Paralisia Facial Periférica (Paralisia de Bell)",
+    "cid10": "G51.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Instilar 3 gotas no canal auditivo afetado (deixar agir por 30 segundos), de #Manter canal auditivo limpo e seco. Proteger ouvido afetado com algodão embebido em óleo durante o banho. Prednisona ou Prednisolona: 60 mg/dia por 5 dias, seguido de 10 mg/dia",
+    "exams": "OTITE EXTERNA\nPRESCRIÇÃO AMBULATORIAL\n1) Elotin solução otológica ---------------------------------------------------------- 01 fr\nInstilar 3 gotas no canal auditivo afetado (deixar agir por 30 segundos), de\n8/8h, por 7 dias.\n#Manter canal auditivo limpo e seco. Proteger ouvido afetado com algodão\nembebido em óleo durante o banho.\nPARALISIA DE BELL\nESQUEMA DE TRATAMENTO\n1) Corticoterapia\nPrednisona ou Prednisolona: 60 mg/dia por 5 dias, seguido de 10 mg/dia\npor mais 5 dias OU 60 mg/dia por 7 dias.\n2) Lubrificação ocular\nCarmelose sódica 0,5% (Ecofilm) – pingar 1-2 gotas em olho afetado 4 a 6\nvezes por dia\n3) Antiviral (se sintomas severos)\nAciclovir 400 mg VO 5x/dia por 10 dias\nOU\nValaciclovir 1000 mg VO 3x/dia por 7 dias\n\nPARALISIA DE BELL\nPRESCRIÇÃO AMBULATORIAL\n1) Predinisona 20 mg ----------------------------------------------------------- 25 cp\nTomar 3 comprimidos, via oral, por 5 dias, seguido de ½ comprimido, via\noral, por mais 5 dias.\n2) Carmelose sódica 0,5% ------------------------------------------------------- 1fr\nPingar 1 gota em olho afetado 4 a 6 vezes por dia\n3) Aciclovir 400 mg ------------------------------------------------------------- 50 cp\nTomar 1 comprimido, via oral, de 4/4h, por 10 dias. Não tomar a dose da\nmadrugada.\nSugestão de horário: 6h, 10h, 14h, 18h, 22h\nRINITE ALÉRGICA INTERMITENTE\nPRESCRIÇÃO AMBULATORIAL\n1) Bilastina 20 mg -------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas\napós a refeição), enquanto persistirem sintomas.\n2) SF 0,9% ----------------------------------------------------------------- 1 fr\nRealizar lavagem nasal com solução fisiológica 3 vezes ao dia.",
+    "prescriptions": [
+      {
+        "drug": "Elotin solução otológica",
+        "route": "Otológica",
+        "posology": "Instilar 3 gotas no canal auditivo afetado (deixar agir por 30 segundos), de 8/8h, por 7 dias. #Manter canal auditivo limpo e seco. Proteger ouvido afetado com algodão embebido em óleo durante o banho. PARALISIA DE BELL ESQUEMA DE TRATAMENTO",
+        "group": "Ambulatorial",
+        "quantity": "01 fr"
+      },
+      {
+        "drug": "Corticoterapia",
+        "route": "Conduta / Uso",
+        "posology": "Prednisona ou Prednisolona: 60 mg/dia por 5 dias, seguido de 10 mg/dia por mais 5 dias OU 60 mg/dia por 7 dias.",
+        "group": "Ambulatorial"
+      },
+      {
+        "drug": "Lubrificação ocular",
+        "route": "VO",
+        "posology": "Carmelose sódica 0,5% (Ecofilm) – pingar 1-2 gotas em olho afetado 4 a 6 vezes por dia",
+        "group": "Ambulatorial"
+      },
+      {
+        "drug": "Antiviral (se sintomas severos)",
+        "route": "VO",
+        "posology": "Aciclovir 400 mg VO 5x/dia por 10 dias",
+        "group": "Ambulatorial"
+      },
+      {
+        "drug": "Predinisona 20 mg",
+        "route": "VO",
+        "posology": "Tomar 3 comprimidos, via oral, por 5 dias, seguido de ½ comprimido, via oral, por mais 5 dias.",
+        "group": "Ambulatorial",
+        "quantity": "25 cp"
+      },
+      {
+        "drug": "Carmelose sódica 0,5%",
+        "route": "Conduta / Uso",
+        "posology": "Pingar 1 gota em olho afetado 4 a 6 vezes por dia",
+        "group": "Ambulatorial",
+        "quantity": "1fr"
+      },
+      {
+        "drug": "Aciclovir 400 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 4/4h, por 10 dias. Não tomar a dose da madrugada. Sugestão de horário: 6h, 10h, 14h, 18h, 22h RINITE ALÉRGICA INTERMITENTE",
+        "group": "Ambulatorial",
+        "quantity": "50 cp"
+      },
+      {
+        "drug": "Bilastina 20 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas após a refeição), enquanto persistirem sintomas.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "SF 0,9%",
+        "route": "Nasal",
+        "posology": "Realizar lavagem nasal com solução fisiológica 3 vezes ao dia.",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 68–69). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 68
+  },
+  {
+    "id": "fv-32-rinite-alergica-intermitente-e-persisten",
+    "code": "FV-32",
+    "slug": "fv-32-rinite-alergica-intermitente-e-persistente",
+    "area": "upa",
+    "subarea": "Otorrinolaringologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Rinite Alérgica Intermitente e Persistente",
+    "cid10": "J30.4",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 3 comprimidos, via oral, por 5 dias, seguido de ½ comprimido, via Pingar 1 gota em olho afetado 4 a 6 vezes por dia Tomar 1 comprimido, via oral, de 4/4h, por 10 dias. Não tomar a dose da Sugestão de horário: 6h, 10h, 14h, 18h, 22h",
+    "exams": "PARALISIA DE BELL\nPRESCRIÇÃO AMBULATORIAL\n1) Predinisona 20 mg ----------------------------------------------------------- 25 cp\nTomar 3 comprimidos, via oral, por 5 dias, seguido de ½ comprimido, via\noral, por mais 5 dias.\n2) Carmelose sódica 0,5% ------------------------------------------------------- 1fr\nPingar 1 gota em olho afetado 4 a 6 vezes por dia\n3) Aciclovir 400 mg ------------------------------------------------------------- 50 cp\nTomar 1 comprimido, via oral, de 4/4h, por 10 dias. Não tomar a dose da\nmadrugada.\nSugestão de horário: 6h, 10h, 14h, 18h, 22h\nRINITE ALÉRGICA INTERMITENTE\nPRESCRIÇÃO AMBULATORIAL\n1) Bilastina 20 mg -------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas\napós a refeição), enquanto persistirem sintomas.\n2) SF 0,9% ----------------------------------------------------------------- 1 fr\nRealizar lavagem nasal com solução fisiológica 3 vezes ao dia.\n\nRINITE ALÉRGICA PERSISTENTE\nPRESCRIÇÃO AMBULATORIAL\n1) Bilastina 20 mg -------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas\napós a refeição), enquanto persistirem sintomas.\n2) Mometasona 50 mcg spray ----------------------------------------- 1 un\nAplicar 1 a 2 jatos em cada narina, 1 vez por dia, por 30 dias.\n3) SF 0,9% -------------------------------------------------------------------- 1 fr\nRealizar lavagem nasal com 20 mL de solução fisiológica 3 vezes ao dia.\nRINOSSINUSITE BACTERIANA\nOPÇÕES DE TRATAMENTO\nAmoxacilina 500mg – 1 cp VO de 8/8h por 7 dias\nOU\nAmoxacilina-Clavulanato 875/125mg – 1 cp VO de 12/12h por 7 dias\nOU\nLevofloxacino 500mg – 1 cp VO 1x/dia por 7 dias",
+    "prescriptions": [
+      {
+        "drug": "Predinisona 20 mg",
+        "route": "VO",
+        "posology": "Tomar 3 comprimidos, via oral, por 5 dias, seguido de ½ comprimido, via oral, por mais 5 dias.",
+        "group": "Ambulatorial",
+        "quantity": "25 cp"
+      },
+      {
+        "drug": "Carmelose sódica 0,5%",
+        "route": "Conduta / Uso",
+        "posology": "Pingar 1 gota em olho afetado 4 a 6 vezes por dia",
+        "group": "Ambulatorial",
+        "quantity": "1fr"
+      },
+      {
+        "drug": "Aciclovir 400 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 4/4h, por 10 dias. Não tomar a dose da madrugada. Sugestão de horário: 6h, 10h, 14h, 18h, 22h RINITE ALÉRGICA INTERMITENTE",
+        "group": "Ambulatorial",
+        "quantity": "50 cp"
+      },
+      {
+        "drug": "Bilastina 20 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas após a refeição), enquanto persistirem sintomas.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "SF 0,9%",
+        "route": "Nasal",
+        "posology": "Realizar lavagem nasal com solução fisiológica 3 vezes ao dia.",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      },
+      {
+        "drug": "Mometasona 50 mcg spray",
+        "route": "Nasal",
+        "posology": "Aplicar 1 a 2 jatos em cada narina, 1 vez por dia, por 30 dias.",
+        "group": "Ambulatorial",
+        "quantity": "1 un"
+      },
+      {
+        "drug": "SF 0,9%",
+        "route": "Nasal",
+        "posology": "Realizar lavagem nasal com 20 mL de solução fisiológica 3 vezes ao dia. RINOSSINUSITE BACTERIANA OPÇÕES DE TRATAMENTO Amoxacilina 500mg – 1 cp VO de 8/8h por 7 dias",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 69–70). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 69
+  },
+  {
+    "id": "fv-33-rinossinusite-bacteriana-aguda",
+    "code": "FV-33",
+    "slug": "fv-33-rinossinusite-bacteriana-aguda",
+    "area": "upa",
+    "subarea": "Otorrinolaringologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Rinossinusite Bacteriana Aguda",
+    "cid10": "J01",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Tomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas após a refeição), enquanto persistirem sintomas. Aplicar 1 a 2 jatos em cada narina, 1 vez por dia, por 30 dias. Realizar lavagem nasal com 20 mL de solução fisiológica 3 vezes ao dia.",
+    "exams": "RINITE ALÉRGICA PERSISTENTE\nPRESCRIÇÃO AMBULATORIAL\n1) Bilastina 20 mg -------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas\napós a refeição), enquanto persistirem sintomas.\n2) Mometasona 50 mcg spray ----------------------------------------- 1 un\nAplicar 1 a 2 jatos em cada narina, 1 vez por dia, por 30 dias.\n3) SF 0,9% -------------------------------------------------------------------- 1 fr\nRealizar lavagem nasal com 20 mL de solução fisiológica 3 vezes ao dia.\nRINOSSINUSITE BACTERIANA\nOPÇÕES DE TRATAMENTO\nAmoxacilina 500mg – 1 cp VO de 8/8h por 7 dias\nOU\nAmoxacilina-Clavulanato 875/125mg – 1 cp VO de 12/12h por 7 dias\nOU\nLevofloxacino 500mg – 1 cp VO 1x/dia por 7 dias\n\nRINOSSINUSITE BACTERIANA\nPRESCRIÇÃO AMBULATORIAL\n1) Amoxicilina-Clavulanato 875/125mg ------------------------------------------ 14 cp\nTomar 1 comprimido, via oral, de 12/12h, por 7 dias",
+    "prescriptions": [
+      {
+        "drug": "Bilastina 20 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, uma vez por dia (uma hora antes ou 2 horas após a refeição), enquanto persistirem sintomas.",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Mometasona 50 mcg spray",
+        "route": "Nasal",
+        "posology": "Aplicar 1 a 2 jatos em cada narina, 1 vez por dia, por 30 dias.",
+        "group": "Ambulatorial",
+        "quantity": "1 un"
+      },
+      {
+        "drug": "SF 0,9%",
+        "route": "Nasal",
+        "posology": "Realizar lavagem nasal com 20 mL de solução fisiológica 3 vezes ao dia. RINOSSINUSITE BACTERIANA OPÇÕES DE TRATAMENTO Amoxacilina 500mg – 1 cp VO de 8/8h por 7 dias",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      },
+      {
+        "drug": "Amoxicilina-Clavulanato 875/125mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 12/12h, por 7 dias",
+        "group": "Ambulatorial",
+        "quantity": "14 cp"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 70–71). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 70
+  },
+  {
+    "id": "fv-34-crise-asmatica-no-ps",
+    "code": "FV-34",
+    "slug": "fv-34-crise-asmatica-no-ps",
+    "area": "upa",
+    "subarea": "Pneumologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Crise Asmática no PS",
+    "cid10": "J45",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "cada 20 minutos na primeira hora), seguido de 4 a 10 jatos a cada hora, até (Começar com 4 jatos e ajustar +2 jatos em cada etapa, se necessário) (uma a cada 20 minutos na primeira hora), seguido de 1 etapa a cada hora,",
+    "exams": "CRISE ASMÁTICA\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Salbutamol aerossol 100 mcg/dose – inalar 4 a 10 jatos em 3 etapas (uma a\ncada 20 minutos na primeira hora), seguido de 4 a 10 jatos a cada hora, até\nmelhora clínica\n(Começar com 4 jatos e ajustar +2 jatos em cada etapa, se necessário)\n2) Ipratrópio 0,25 mg/mL - nebulizar 40 gotas com SF 0,9% 5 mL em 3 etapas\n(uma a cada 20 minutos na primeira hora), seguido de 1 etapa a cada hora,\naté melhora clínica\n3) Prednisona ou Prednisolona 20 mg – 2 a 3 cp VO agora\nOU\n3) Hidrocortisona 100 mg/fr – diluir 2 fr em SF0,9% 50 mL e administrar via EV\nem 15 min\nOU\n3) Metilprednisolona 125 mg/2mL – diluir 1 mL em SF0,9% 50mL e\nadministrar via EV\n4) Oxigênio suplementar, se SatO2 < 92%\nPRESCRIÇÃO AMBULATORIAL (APÓS ALTA DO PS)\n1) Salbutamol aerossol 100 mcg/dose ----------------------------- 1 un\nInalar 8 jatos a cada 20 minutos, se exacerbação do quadro. Utilizar\nmedicamento de resgate por até 7 dias.\nNa ausência de melhorar, procurar serviço de urgência e emergência\n2) Prednisona 20 mg  --------------------------------------------------- 10 cp\nTomar 2 comprimidos, via oral, 1 vez por dia, pela manhã, por 5 dias\n# Manter medicações de controle e retornar ao ambulatório para avaliar\najuste do tratamento",
+    "prescriptions": [
+      {
+        "drug": "Salbutamol aerossol 100 mcg/dose – inalar 4 a 10 jatos em 3 etapas (uma a",
+        "route": "Inalatória",
+        "posology": "cada 20 minutos na primeira hora), seguido de 4 a 10 jatos a cada hora, até melhora clínica (Começar com 4 jatos e ajustar +2 jatos em cada etapa, se necessário)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Ipratrópio 0,25 mg/mL - nebulizar 40 gotas com SF 0,9% 5 mL em 3 etapas",
+        "route": "Inalatória",
+        "posology": "(uma a cada 20 minutos na primeira hora), seguido de 1 etapa a cada hora, até melhora clínica",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Prednisona ou Prednisolona 20 mg",
+        "route": "VO",
+        "posology": "2 a 3 cp VO agora",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Hidrocortisona 100 mg/fr – diluir 2 fr em SF0,9% 50 mL e administrar via EV",
+        "route": "EV",
+        "posology": "em 15 min",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Metilprednisolona 125 mg/2mL – diluir 1 mL em SF0,9% 50mL e",
+        "route": "EV",
+        "posology": "administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Oxigênio suplementar, se SatO2 < 92%",
+        "route": "Conduta / Uso",
+        "posology": "Oxigênio suplementar, se SatO2 < 92%",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Salbutamol aerossol 100 mcg/dose",
+        "route": "Inalatória",
+        "posology": "Inalar 8 jatos a cada 20 minutos, se exacerbação do quadro. Utilizar medicamento de resgate por até 7 dias. Na ausência de melhorar, procurar serviço de urgência e emergência",
+        "group": "Ambulatorial · (APÓS ALTA DO PS)",
+        "quantity": "1 un"
+      },
+      {
+        "drug": "Prednisona 20 mg",
+        "route": "VO",
+        "posology": "Tomar 2 comprimidos, via oral, 1 vez por dia, pela manhã, por 5 dias # Manter medicações de controle e retornar ao ambulatório para avaliar ajuste do tratamento",
+        "group": "Ambulatorial · (APÓS ALTA DO PS)",
+        "quantity": "10 cp"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL (APÓS ALTA DO PS)",
+    "red_flags": "• Inalar 8 jatos a cada 20 minutos, se exacerbação do quadro. Utilizar\n• Na ausência de melhorar, procurar serviço de urgência e emergência",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 73–73). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 73
+  },
+  {
+    "id": "fv-35-pneumonia-adquirida-na-comunidade-ambula",
+    "code": "FV-35",
+    "slug": "fv-35-pneumonia-adquirida-na-comunidade-ambulatorial-e-hospitalar",
+    "area": "upa",
+    "subarea": "Pneumologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "enfermaria",
+      "ambulatorio"
+    ],
+    "title": "Pneumonia Adquirida na Comunidade (Ambulatorial e Hospitalar)",
+    "cid10": "J18",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Amoxicilina 500mg – 2 cp VO 8/8h por 7 dias Amoxicilina-Clavulanato 875/125mg – 1 cp VO 12/12h por 7 dias Levofloxacino 750 mg 1 cp VO 1x/dia por 5 dias Amoxicilina-Clavulanato 875/125mg – 1 cp VO 12/12h por 7 dias",
+    "exams": "PNEUMONIA\nOPÇÕES DE TRATAMENTO AMBULATORIAL\nPACIENTE SEM COMORBIDADES\nAmoxicilina 500mg – 2 cp VO 8/8h por 7 dias\nOU\nAmoxicilina-Clavulanato 875/125mg – 1 cp VO 12/12h por 7 dias\nOU\nLevofloxacino 750 mg 1 cp VO 1x/dia por 5 dias\nPACIENTE COM COMORBIDADES\nAssociação:\nAmoxicilina-Clavulanato 875/125mg – 1 cp VO 12/12h por 7 dias\n+\nAzitromicina 500 mg – 1 cp VO 1x/dia por 5 dias\nOU\nMonoterapia:\nLevofloxacino 750 mg – 1 cp VO 1x/dia por 5 dias\nOPÇÕES DE TRATAMENTO HOSPITALAR\nAssociação:\nCeftriaxona 1g EV de 12/12h OU Cefotaxima 2g EV 8/8h OU\nAmpicilina/Sulbactam 3g EV 6/6h\n+\nAzitromicina 500 mg VO 1x/dia por 5 dias OU Claritromicina 500 mg EV\n12/12h por 7 dias\nMonoterapia:\nLevofloxacino 750 mg VO ou EV 1x/dia\n\nPNEUMONIA\nPRESCRIÇÃO AMBULATORIAL\nPACIENTE SEM COMORBIDADES:\n1) Amoxicilina-Clavulanato 875/125mg ------------------------------------------ 14 cp\nTomar 1 comprimido, via oral, de 12/12h, por 7 dias.\nPACIENTE COM COMORBIDADES:\n1) Amoxicilina-Clavulanato 875/125mg ------------------------------------------ 14 cp\nTomar 1 comprimido, via oral, de 12/12h, por 7 dias.\n2) Azitromicina 500 mg --------------------------------------------------------------- 5 cp\nTomar 1 comprimido, via oral, 1 vez por dia, por 5 dias.\nPRESCRIÇÃO HOSPITALAR\n1) Ceftriaxona 1 g/fr – reconstituir 1 fr em 10 mL AD e diluir em SF 0,9% 100\nmL – administrar via EV em 30 min. de 12/12h por 7 dias\n2) Claritromicina 500 mg/fr – reconstituir 1 fr em 10 mL AD e diluir em SF 0,9%\n250 mL – administrar via EV em 60 min. de 12/12h por 7 dias",
+    "prescriptions": [
+      {
+        "drug": "Amoxicilina-Clavulanato 875/125mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 12/12h, por 7 dias. PACIENTE COM COMORBIDADES:",
+        "group": "Ambulatorial",
+        "quantity": "14 cp"
+      },
+      {
+        "drug": "Amoxicilina-Clavulanato 875/125mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 12/12h, por 7 dias.",
+        "group": "Ambulatorial",
+        "quantity": "14 cp"
+      },
+      {
+        "drug": "Azitromicina 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, 1 vez por dia, por 5 dias.",
+        "group": "Ambulatorial",
+        "quantity": "5 cp"
+      },
+      {
+        "drug": "Ceftriaxona 1 g/fr – reconstituir 1 fr em 10 mL AD e diluir em SF 0,9% 100",
+        "route": "EV",
+        "posology": "mL – administrar via EV em 30 min. de 12/12h por 7 dias",
+        "group": "Hospitalar"
+      },
+      {
+        "drug": "Claritromicina 500 mg/fr – reconstituir 1 fr em 10 mL AD e diluir em SF 0,9%",
+        "route": "EV",
+        "posology": "250 mL – administrar via EV em 60 min. de 12/12h por 7 dias",
+        "group": "Hospitalar"
+      }
+    ],
+    "patient_guidance": "• OPÇÕES DE TRATAMENTO AMBULATORIAL\n• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 74–75). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 74
+  },
+  {
+    "id": "fv-36-agitacao-psicomotora",
+    "code": "FV-36",
+    "slug": "fv-36-agitacao-psicomotora",
+    "area": "upa",
+    "subarea": "Psiquiatria",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "sala_vermelha"
+    ],
+    "title": "Agitação Psicomotora",
+    "cid10": "R45.1",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Haloperidol 5mg/mL – 1 mL IM a cada 30 min, se necessário Prometazina 50mg/2mL – 2 mL IM, dose única Diazepam 10 mg VO, a cada hora, até melhora (Máx.: 4 cp - 40mg/dia) Lorazepam 2 mg VO, a cada hora até melhora (Máx.: 5 cp – 10 mg/dia)",
+    "exams": "AGITAÇÃO PSICOMOTORA\nESQUEMA DE TRATAMENTO\nHaloperidol 5mg/mL – 1 mL IM a cada 30 min, se necessário\n(Máx.: 15-30mg/dia)\nPodendo ser associado a:\nPrometazina 50mg/2mL – 2 mL IM, dose única\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Haloperidol 5 mg/mL – administrar 1 mL via IM\n2) Prometazina 50 mg/2mL – administrar 2 mL via IM\nSÍNDROME DE ABSTINÊNCIA ALCOÓLICA\nESQUEMA DE TRATAMENTO\nABSTINÊNCIA MODERADA\nDiazepam 10 mg VO, a cada hora, até melhora (Máx.: 4 cp - 40mg/dia)\nOU\nLorazepam 2 mg VO, a cada hora até melhora (Máx.: 5 cp – 10 mg/dia)\nABSTINÊNCIA GRAVE\nDiazepam 10 mg/2mL – 1 a 2 mL via EV a cada 10 minutos até melhora\n(Máx.: 4 mL – 20 mg/dia)",
+    "prescriptions": [
+      {
+        "drug": "Haloperidol 5 mg/mL",
+        "route": "IM",
+        "posology": "administrar 1 mL via IM",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Prometazina 50 mg/2mL – administrar 2 mL via IM",
+        "route": "IM",
+        "posology": "SÍNDROME DE ABSTINÊNCIA ALCOÓLICA ESQUEMA DE TRATAMENTO ABSTINÊNCIA MODERADA Diazepam 10 mg VO, a cada hora, até melhora (Máx.: 4 cp - 40mg/dia)",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 77–77). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 77
+  },
+  {
+    "id": "fv-37-sindrome-de-abstinencia-alcoolica",
+    "code": "FV-37",
+    "slug": "fv-37-sindrome-de-abstinencia-alcoolica",
+    "area": "upa",
+    "subarea": "Psiquiatria",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "enfermaria"
+    ],
+    "title": "Síndrome de Abstinência Alcoólica",
+    "cid10": "F10.3",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Haloperidol 5mg/mL – 1 mL IM a cada 30 min, se necessário Prometazina 50mg/2mL – 2 mL IM, dose única Diazepam 10 mg VO, a cada hora, até melhora (Máx.: 4 cp - 40mg/dia) Lorazepam 2 mg VO, a cada hora até melhora (Máx.: 5 cp – 10 mg/dia)",
+    "exams": "AGITAÇÃO PSICOMOTORA\nESQUEMA DE TRATAMENTO\nHaloperidol 5mg/mL – 1 mL IM a cada 30 min, se necessário\n(Máx.: 15-30mg/dia)\nPodendo ser associado a:\nPrometazina 50mg/2mL – 2 mL IM, dose única\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Haloperidol 5 mg/mL – administrar 1 mL via IM\n2) Prometazina 50 mg/2mL – administrar 2 mL via IM\nSÍNDROME DE ABSTINÊNCIA ALCOÓLICA\nESQUEMA DE TRATAMENTO\nABSTINÊNCIA MODERADA\nDiazepam 10 mg VO, a cada hora, até melhora (Máx.: 4 cp - 40mg/dia)\nOU\nLorazepam 2 mg VO, a cada hora até melhora (Máx.: 5 cp – 10 mg/dia)\nABSTINÊNCIA GRAVE\nDiazepam 10 mg/2mL – 1 a 2 mL via EV a cada 10 minutos até melhora\n(Máx.: 4 mL – 20 mg/dia)\n\nSÍNDROME DE ABSTINÊNCIA ALCOÓLICA\nPRESCRIÇÃO NO PRONTO SOCORRO\nABSTINÊNCIA GRAVE\n1) Diazepam 10 mg/2mL – administrar 2 mL via EV\nCRISE DE ANSIEDADE E CRISE DE PÂNICO\nOPÇÕES DE TRATAMENTO\nAlprazolam 0,25-0,5mg VO\nApresentação 0,25mg/cp – 1 a 2 cp VO\nApresentação 0,5mg/cp – ½ a 2 cp VO\nOU\nClonazepam 0,25-0,5mg VO\nApresentação 2,5mg/mL: - 3 a 6 gotas VO\nApresentação 0,5 mg/cp: 1/2 a 1 cp VO\nOU\nDiazepam 5 mg VO\nApresentação 5 mg/cp: 1 cp VO\nApresentação 10 mg/cp: ½ cp VO\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Clonazepam 2,5 mg/mL – administrar 5 gotas via oral",
+    "prescriptions": [
+      {
+        "drug": "Haloperidol 5 mg/mL",
+        "route": "IM",
+        "posology": "administrar 1 mL via IM",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Prometazina 50 mg/2mL – administrar 2 mL via IM",
+        "route": "IM",
+        "posology": "SÍNDROME DE ABSTINÊNCIA ALCOÓLICA ESQUEMA DE TRATAMENTO ABSTINÊNCIA MODERADA Diazepam 10 mg VO, a cada hora, até melhora (Máx.: 4 cp - 40mg/dia)",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Diazepam 10 mg/2mL – administrar 2 mL via EV",
+        "route": "EV",
+        "posology": "CRISE DE ANSIEDADE E CRISE DE PÂNICO OPÇÕES DE TRATAMENTO Alprazolam 0,25-0,5mg VO Apresentação 0,25mg/cp – 1 a 2 cp VO Apresentação 0,5mg/cp – ½ a 2 cp VO",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Clonazepam 2,5 mg/mL",
+        "route": "VO",
+        "posology": "administrar 5 gotas via oral",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 77–78). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 77
+  },
+  {
+    "id": "fv-38-crise-de-ansiedade-e-crise-de-panico",
+    "code": "FV-38",
+    "slug": "fv-38-crise-de-ansiedade-e-crise-de-panico",
+    "area": "upa",
+    "subarea": "Psiquiatria",
+    "setting": "ps",
+    "settings": [
+      "ps"
+    ],
+    "title": "Crise de Ansiedade e Crise de Pânico",
+    "cid10": "F41.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Apresentação 0,25mg/cp – 1 a 2 cp VO Apresentação 0,5mg/cp – ½ a 2 cp VO Apresentação 2,5mg/mL: - 3 a 6 gotas VO Apresentação 0,5 mg/cp: 1/2 a 1 cp VO Apresentação 5 mg/cp: 1 cp VO Apresentação 10 mg/cp: ½ cp VO",
+    "exams": "SÍNDROME DE ABSTINÊNCIA ALCOÓLICA\nPRESCRIÇÃO NO PRONTO SOCORRO\nABSTINÊNCIA GRAVE\n1) Diazepam 10 mg/2mL – administrar 2 mL via EV\nCRISE DE ANSIEDADE E CRISE DE PÂNICO\nOPÇÕES DE TRATAMENTO\nAlprazolam 0,25-0,5mg VO\nApresentação 0,25mg/cp – 1 a 2 cp VO\nApresentação 0,5mg/cp – ½ a 2 cp VO\nOU\nClonazepam 0,25-0,5mg VO\nApresentação 2,5mg/mL: - 3 a 6 gotas VO\nApresentação 0,5 mg/cp: 1/2 a 1 cp VO\nOU\nDiazepam 5 mg VO\nApresentação 5 mg/cp: 1 cp VO\nApresentação 10 mg/cp: ½ cp VO\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Clonazepam 2,5 mg/mL – administrar 5 gotas via oral",
+    "prescriptions": [
+      {
+        "drug": "Diazepam 10 mg/2mL – administrar 2 mL via EV",
+        "route": "EV",
+        "posology": "CRISE DE ANSIEDADE E CRISE DE PÂNICO OPÇÕES DE TRATAMENTO Alprazolam 0,25-0,5mg VO Apresentação 0,25mg/cp – 1 a 2 cp VO Apresentação 0,5mg/cp – ½ a 2 cp VO",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Clonazepam 2,5 mg/mL",
+        "route": "VO",
+        "posology": "administrar 5 gotas via oral",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 78–78). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 78
+  },
+  {
+    "id": "fv-39-colica-nefretica",
+    "code": "FV-39",
+    "slug": "fv-39-colica-nefretica",
+    "area": "upa",
+    "subarea": "Urologia",
+    "setting": "ps",
+    "settings": [
+      "ps"
+    ],
+    "title": "Cólica Nefrética",
+    "cid10": "N23",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Dipirona 1 g/2mL – 2 mL + 18 mL AD EV Paracetamol 500 mg/cp – 1 cp VO Diclofenaco 75mg/3mL – 3 mL IM Cetoprofeno 100mg/fr – 1fr + SF0,9% 100mL EV Cetorolaco 30mg/mL – 0,5 a 1mL EV ·Tramadol 50mg/mL – 2 mL + SF0,9% 100mL EV",
+    "exams": "CÓLICA NEFRÉTICA\nOPÇÕES DE TRATAMENTO\nAnalgesia simples + AINE\nDipirona 1 g/2mL – 2 mL + 18 mL AD EV\nOU\nParacetamol 500 mg/cp – 1 cp VO\n+\nDiclofenaco 75mg/3mL – 3 mL IM\nOU\nCetoprofeno 100mg/fr – 1fr + SF0,9% 100mL EV\nOU\nCetorolaco 30mg/mL – 0,5 a 1mL EV\nSe refratariedade:\n·Tramadol 50mg/mL – 2 mL + SF0,9% 100mL EV\nOU\n·Morfina 10mg/mL – 1mL + 9mL SF0,9%, administrar 2 a 5 mL EV\nPRESCRIÇÃO NO PRONTO SOCORRO\n1) Dipirona 1 g/2mL – diluir 2 mL em 18 mL AD e administrar via EV\n2) Cetoprofeno 100 mg/fr – reconstituir 1 fr em SF 0,9% 100 mL e\nadministrar via EV em 30 minutos\nSe refratariedade:\n1) Tramadol 50mg/mL – 2 mL + SF0,9% 100mL via EV em 30 minutos",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 1 g/2mL",
+        "route": "EV",
+        "posology": "diluir 2 mL em 18 mL AD e administrar via EV",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Cetoprofeno 100 mg/fr – reconstituir 1 fr em SF 0,9% 100 mL e",
+        "route": "EV",
+        "posology": "administrar via EV em 30 minutos Se refratariedade:",
+        "group": "Pronto Socorro"
+      },
+      {
+        "drug": "Tramadol 50mg/mL",
+        "route": "EV",
+        "posology": "2 mL + SF0,9% 100mL via EV em 30 minutos",
+        "group": "Pronto Socorro"
+      }
+    ],
+    "patient_guidance": "Orientar sinais de alarme, adesão rigorosa às medicações prescritas e retorno imediato em caso de piora clínica.",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 80–80). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 80
+  },
+  {
+    "id": "fv-40-cistite-aguda-itu-baixa",
+    "code": "FV-40",
+    "slug": "fv-40-cistite-aguda-itu-baixa",
+    "area": "upa",
+    "subarea": "Urologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Cistite Aguda (ITU Baixa)",
+    "cid10": "N30.0",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Escolha uma opção de antibiótico: Nitrofurantoína 100mg – 1 cp, VO, 6/6h, por 5 dias Fosfomicina 3g – conteúdo de 1 envelope, VO, dose única Ciprofloxacino 500mg – 1 cp, VO, 12/12h, por 3 dias Amoxicilina-Clavulanato 875-125mg – 1 cp VO 12/12h por 7 dias",
+    "exams": "CISTITE\n(ITU BAIXA)\nOPÇÕES DE TRATAMENTO\nEscolha uma opção de antibiótico:\nNitrofurantoína 100mg – 1 cp, VO, 6/6h, por 5 dias\nOU\nFosfomicina 3g – conteúdo de 1 envelope, VO, dose única\nOU\nCiprofloxacino 500mg – 1 cp, VO, 12/12h, por 3 dias\nOU\nAmoxicilina-Clavulanato 875-125mg – 1 cp VO 12/12h por 7 dias\nOU\nCefalexina 500mg – 1 cp, VO, 6/6h, por 7 dias\nAnalgesia:\nFenazopiridina (Pyridium) 200mg - 1 cp, VO, 8/8h, por até 2 dias, se dor\nao urinar (disúria)\nPRESCRIÇÃO AMBULATORIAL\n1) Nitrofurantoína 100 mg -------------------------------------------------- 20 cp\nTomar 1 comprimido, via oral, de 6/6h, por 5 dias.\n2) Fenazopiridina 200 mg --------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 8/8h, por até dois dias, se dor ao urinar",
+    "prescriptions": [
+      {
+        "drug": "Nitrofurantoína 100 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, por 5 dias.",
+        "group": "Ambulatorial",
+        "quantity": "20 cp"
+      },
+      {
+        "drug": "Fenazopiridina 200 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 8/8h, por até dois dias, se dor ao urinar",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 81–81). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 81
+  },
+  {
+    "id": "fv-41-pielonefrite-aguda-itu-alta",
+    "code": "FV-41",
+    "slug": "fv-41-pielonefrite-aguda-itu-alta",
+    "area": "upa",
+    "subarea": "Urologia",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "enfermaria",
+      "ambulatorio"
+    ],
+    "title": "Pielonefrite Aguda (ITU Alta)",
+    "cid10": "N10",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Ciprofloxacino 500mg – 1 cp VO 12/12h por 7 dias Levofloxacino 750mg – 1 cp VO 1x/dia por 7 dias Ceftriaxona 1g EV ou IM de 24/24h por 7 dias Ciprofloxacino 400 mg EV de 12/12h por 7 dias Tomar 1 comprimido, via oral, por 7 dias.",
+    "exams": "PIELONEFRITE\n(ITU ALTA)\nOPÇÕES DE TRATAMENTO\nVia Oral\nCiprofloxacino 500mg – 1 cp VO 12/12h por 7 dias\nLevofloxacino 750mg – 1 cp VO 1x/dia por 7 dias\nVia endovenosa\nCeftriaxona 1g EV ou IM de 24/24h por 7 dias\nCiprofloxacino 400 mg EV de 12/12h por 7 dias\nPRESCRIÇÃO AMBULATORIAL\n1) Ciprofloxacino 500 mg --------------------------------------------- 14 cp\nTomar 1 comprimido, via oral, por 7 dias.\nPRESCRIÇÃO HOSPITALAR\n1) Ceftriaxona 1 g/fr – reconstituir 1 fr em 10 mL de AD e diluir em SF 0,9%\n100 mL – administrar a solução via EV em 30 min a cada 24h",
+    "prescriptions": [
+      {
+        "drug": "Ciprofloxacino 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, por 7 dias.",
+        "group": "Ambulatorial",
+        "quantity": "14 cp"
+      },
+      {
+        "drug": "Ceftriaxona 1 g/fr – reconstituir 1 fr em 10 mL de AD e diluir em SF 0,9%",
+        "route": "EV",
+        "posology": "100 mL – administrar a solução via EV em 30 min a cada 24h",
+        "group": "Hospitalar"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "Reavaliar sinais vitais continuamente. Na presença de instabilidade hemodinâmica, rebaixamento do nível de consciência ou insuficiência respiratória, acionar Sala Vermelha.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 82–82). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 82
+  },
+  {
+    "id": "fv-42-dengue-estadiamento-grupos-a-b-c-e-d",
+    "code": "FV-42",
+    "slug": "fv-42-dengue-estadiamento-grupos-a-b-c-e-d",
+    "area": "upa",
+    "subarea": "Infecções Virais",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio",
+      "enfermaria"
+    ],
+    "title": "Dengue — Estadiamento Grupos A, B, C e D",
+    "cid10": "A90",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Grupos A e B = acompanhamento ambulatorial 1/3 com Sais de Reidratação Oral (SRO); 2/3 com líquidos caseiros (água, suco de frutas, soro caseiro, chás, Manter a hidratação durante todo o período febril e por até 24 a 48",
+    "exams": "DENGUE\nESQUEMA DE TRATAMENTO\nGrupos A e B = acompanhamento ambulatorial\nHIDRATAÇÃO ORAL\n1/3 com Sais de Reidratação Oral (SRO);\n2/3 com líquidos caseiros (água, suco de frutas, soro caseiro, chás,\nágua de coco, etc.).\nManter a hidratação durante todo o período febril e por até 24 a 48\nhoras, após a defervescência da febre.\nAdulto\n60 mL/kg/dia\nTabela com quantidade em mL de SRO e líquidos caseiros para ser ingerido\nem 24h de acordo com o peso em kg do paciente:\n\nDENGUE\nESQUEMA DE TRATAMENTO\nCriança\nAté 10 kg: 130 mL/kg/dia\n10 kg a 20 kg: 100 mL/kg/dia\n> 20 kg: 80 mL/kg/dia\nTabela com quantidade em mL de SRO e líquidos caseiros para ser ingerido\nem 24h de acordo com o peso em kg do paciente:\nGrupo C = internação hospitalar em leito de enfermaria, por pelo\nmenos 48h, até estabilização clínica e critérios de alta\nFase de expansão: Hidratação Venosa Imediata\nSF 0,9% 20mL/kg via EV em 2 horas\nFase de expansão pode ser repetida por até 3 vezes, se não houver\nmelhora clínica\nFase de manutenção:\nPrimeira fase:\nSF0,9% 25 mL/kg em 6 horas. Se houver melhora, iniciar segunda\nfase\nSegunda fase:\nSF 0,9% 25 mL/kg em 8 horas\n\nDENGUE\nESQUEMA DE TRATAMENTO\nGrupo D = internação hospitalar em leito de UTI, por pelo menos 48h,\naté estabilização clínica\nFase de expansão rápida\nSF 0,9% 20mL/kg via EV em 20 minutos\nFase de expansão rápida pode ser repetida por até 3 vezes, se não\nhouver melhora clínica\nSe melhora, seguir com fase de expansão do Grupo C\nSe resposta inadequada, avaliar hematócrito\nHematócrito em elevação = Albumina 0,5-1g/kg - preparar solução de\nalbumina 5% e administrar EV a 3 mL/kg/h (para cada 100 mL desta\nsolução, usar 25 mL de albumina a 20% e 75 mL de SF a 0,9%)\nEx: Paciente 70 kg (0,5g/kg) - Albumina 5% - diluir 175 mL de\nAlbumina 20% em SF 0,9% 525 mL e administrar via E\nHematócrito em queda\nPersistência do choque?\nSim = investigar hemorragia e coagulopatia de consumo\nNão = avaliar sinais de gravidade como: sinais de desconforto\nrespiratório, sinais de ICC e investigar hiperhidratação\nSe reposta adequada, tratar como grupo C\nInterromper ou reduzir a infusão de líquidos à velocidade mínima\nnecessária se: Houver término do extravasamento plasmático;\nNormalização da PA, do pulso e da perfusão periférica;  Diminuição do\nhematócrito, na ausência de sangramento; Diurese normalizada;\nResolução dos sintomas abdominais.\nATENÇÃO: pacientes idosos ou na presença de comorbidades, como as\ncardiopatias e insuficiência renal, precisam adequar os volumes de\nhidratação caso a caso, evitando sobrecargas de volume.\n\nDENGUE\nPRESCRIÇÃO AMBULATORIAL\nGRUPO A E GRUPO B\nPaciente 70 kg:\n1) Dipirona 500 mg --------------------------------------------------- 1 cx\nTomar 1 cp, via oral, de 6/6h, se dor ou febre.\n2) Bromoprida 10 mg ------------------------------------------------ 1 cx\nTomar 1 cp, via oral, de 8/8h, se náusea ou vômito.\n# Ingerir 4200 mL de líquido por dia, sendo:\n1400 mL de Soro de Reidratação Oral\n2800 mL com líquidos caseiros (água, soro caseiro, suco de frutas,\nágua de coco, chás, etc)\nManter hidratação durante todo o período febril e por 24-48h após o\ndesaparecimento da febre\nNão utilizar AAS ou outros anti-inflamatórios\nProcurar imediatamente o serviço de urgência na presença de sinais de\nalarme\n# SINAIS DE ALARME:\n• Dor abdominal intensa (referida ou à palpação) e contínua.\n• Vômitos persistentes.\n• Acúmulo de líquidos (ascite, derrame pleural, derrame pericárdico).\n• Hipotensão postural e/ou lipotimia.\n• Hepatomegalia maior do que 2 cm abaixo do rebordo costal.\n• Sangramento de mucosa.\n• Letargia e/ou irritabilidade.\n• Aumento progressivo do hematócrito.\n\nDENGUE\nPRESCRIÇÃO NO PRONTO SOCORRO\nGRUPO C\nPaciente 70 kg:\nFase de expansão – 2h:\n1) SF 0,9% 1400 mL via EV em BIC 700 mL/h\nFase de manutenção – primeira fase – 6h:\n1) SF 0,9% 1750 mL via EV a 97gts/min\nFase de manutenção – segunda fase – 8h:\n1) SF 0,9% 1750 mL via EV a 73 gts/min\nGRUPO D\nPaciente 70 kg:\nFase de expansão rápida – 20 min.:\n1) SF 0,9% 1400 mL via EV em 20 minutos\nSe resposta inadequada e hematócrito em elevação:\n1) Albumina 20 % 175 mL + SF 0,9% 525 mL - administrar via EV a 210 mL/h",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 500 mg",
+        "route": "VO",
+        "posology": "Tomar 1 cp, via oral, de 6/6h, se dor ou febre.",
+        "group": "Grupo A e Grupo B",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Bromoprida 10 mg",
+        "route": "VO",
+        "posology": "Tomar 1 cp, via oral, de 8/8h, se náusea ou vômito. # Ingerir 4200 mL de líquido por dia, sendo: 1400 mL de Soro de Reidratação Oral 2800 mL com líquidos caseiros (água, soro caseiro, suco de frutas, água de coco, chás, etc) Manter hidratação durante todo o período febril e por 24-48h após o desaparecimento da febre Não utilizar AAS ou outros anti-inflamatórios Procurar imediatamente o serviço de urgência na presença de sinais de alarme",
+        "group": "Grupo A e Grupo B",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "SF 0,9% 1400 mL via EV em BIC 700 mL/h",
+        "route": "EV",
+        "posology": "Fase de manutenção – primeira fase – 6h:",
+        "group": "Grupo C"
+      },
+      {
+        "drug": "SF 0,9% 1750 mL via EV a 97gts/min",
+        "route": "EV",
+        "posology": "Fase de manutenção – segunda fase – 8h:",
+        "group": "Grupo C"
+      },
+      {
+        "drug": "SF 0,9% 1750 mL via EV a 73 gts/min",
+        "route": "EV",
+        "posology": "SF 0,9% 1750 mL via EV a 73 gts/min",
+        "group": "Grupo C"
+      },
+      {
+        "drug": "SF 0,9% 1400 mL via EV em 20 minutos",
+        "route": "EV",
+        "posology": "Se resposta inadequada e hematócrito em elevação:",
+        "group": "Grupo D"
+      },
+      {
+        "drug": "Albumina 20 % 175 mL + SF 0,9% 525 mL",
+        "route": "EV",
+        "posology": "administrar via EV a 210 mL/h",
+        "group": "Grupo D"
+      }
+    ],
+    "patient_guidance": "• Grupos A e B = acompanhamento ambulatorial\n• HIDRATAÇÃO ORAL\n• menos 48h, até estabilização clínica e critérios de alta\n• Fase de expansão: Hidratação Venosa Imediata\n• hidratação caso a caso, evitando sobrecargas de volume.\n• PRESCRIÇÃO AMBULATORIAL\n• Manter hidratação durante todo o período febril e por 24-48h após o\n• Procurar imediatamente o serviço de urgência na presença de sinais de",
+    "red_flags": "• Grupo C = internação hospitalar em leito de enfermaria, por pelo\n• Grupo D = internação hospitalar em leito de UTI, por pelo menos 48h,\n• Persistência do choque?\n• ATENÇÃO: pacientes idosos ou na presença de comorbidades, como as\n• Não utilizar AAS ou outros anti-inflamatórios\n• # SINAIS DE ALARME:",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 84–88). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 84
+  },
+  {
+    "id": "fv-43-resfriado-comum-ivas",
+    "code": "FV-43",
+    "slug": "fv-43-resfriado-comum-ivas",
+    "area": "upa",
+    "subarea": "Infecções Virais",
+    "setting": "ps",
+    "settings": [
+      "ps",
+      "ambulatorio"
+    ],
+    "title": "Resfriado Comum / IVAS",
+    "cid10": "J00",
+    "recipe_type": "PRONTO SOCORRO · PROTOCOLO COMPLETO",
+    "summary": "Analgesia/Febre: cefaleia, febre ou estado febril, mialgia, otalgia, odinofagia - Dipirona 500 mg – 1 cp VO 6/6h Paracetamol 500 mg – 1 cp VO 6/6h Ibuprofeno 400 mg – 1 cp VO 8/8h Coriza, espirro, congestão nasal: - ESCOLHA UMA OPÇÃO",
+    "exams": "RESFRIADO\nESQUEMA DE TRATAMENTO\nAnalgesia/Febre: cefaleia, febre ou estado febril, mialgia, otalgia, odinofagia -\nESCOLHA UMA OPÇÃO\nDipirona 500 mg – 1 cp VO 6/6h\nParacetamol 500 mg – 1 cp VO 6/6h\nIbuprofeno 400 mg – 1 cp VO 8/8h\nCoriza, espirro, congestão nasal: - ESCOLHA UMA OPÇÃO\nVia oral:\nDecongex Plus (bronfeniramina + fenilefina 12+15mg/cp) - 1 cp VO\n12/12h\nDescon (bronfeniramina + fenilefina 2+5mg/5mL) – 10 mL VO 6/6h\nVia nasal:\nRilan Nasal 2% (cromoglicato de sódio spray nasal) - 2 aplicações em\ncada narina 4x/dia\nVia inalatória:\nBrometo de ipratrópio 0,25mg/mL: NBZ com 20-40 gts + SF0,9% 5 mL\n3x/dia\nCombinações (Analgésico + Anti-histamínico + Descongestionante):\nBenegripe (dipirona 500 mg+ clorfeniramina 2 mg + cafeína 30 mg) - 1\ndose (1 cp verde + 1 cp amarelo) VO de 6/6h\nCimegripe OU  Gripalcê OU Resfenol OU Fluviral (paracetamol 400 mg\n+ clorfeniramina 4 mg + fenilefrina 4 mg) – 1 cp VO 6/6h\nCoristina D (AAS 400 mg + Dexclorfeniramina 10 mg + cafeína 30 mg) –\n1 cp VO 6/6h\n\nRESFRIADO\nOdinofagia (Faringite; Amigdalite): - ESCOLHA UMA OPÇÃO\nPastilhas:\nCiflogex (benzidamina 3 mg/pastilha) – dissolver 1 pastilha na boca,\nse desconforto em garganta\n(máx.: 10 pastilhas/dia)\nStrepsils (flurbiprofeno 8,75 mg/pastilha) – dissolver 1 pastilha na\nboca, a cada 3-6h, se desconforto em garganta\n(máx.: 5 pastilhas/dia)\nNeopiridin (benzocaína 10 mg + cetilpiridínio 1,46 mg/pastilha) -\ndissolver 1 pastilha na boca, se desconforto em garganta\n(máx.: 06 pastilhas/dia)\nComprimidos:\nIbuprofeno 400 mg/cp – 1 cp VO 8/8h\nParacetamol 500 mg/cp – 1 cp VO 6/6h\nDipirona 500 mg/cp – 1 cp VO 6/6h\nTOSSE\n(pouca evidência – não apresentam benefícios – grau de recomendação D;\nnível de evidência 5D): - ESCOLHA UMA OPÇÃO\nTosse seca (antitussígenos):\nDropropizina 3mg/ml – 10 mL VO de 8/8h\nCloperastina 3,54mg/ml – 10 mL VO de 8/8h\nLevodropropizina 30 mg/5mL - 10 mL VO de 8/8h\n\nRESFRIADO\nTosse produtiva (expectorante)\nGuaifenesina 200mg/15mL – 10mL VO de 6/6h\nAmbroxol 30mg/5mL – 5 mL VO de 8/8h\nXarope de Guaco – 10 mL VO de 8/8h\nTosse produtiva (mucolítico)\nAcetilcisteína xarope 40 mg/mL – 15 mL VO antes de dormir\nCarbocisteína 50mg/mL – 5 mL VO de 8/8h\nBromexina 8mg/5mL – 5 mL VO de 8/8h\nCombinações:\nExpectorante + antitussígeno:\nVick 44E (guaifenesina + dextrometorfano 13,33+1,33 mg/mL) - 15\nmL VO de 6/6h\nTosse seca\nExpec (cloridrato de oxomemazina + iodeto de potássio + benzoato\nde sódio + guaifenesina 2+100+20+30 mg/5mL) - 5 mL VO de 4/4h\nHytós (clobutinol + doxilamina 4+0,75mg/mL) – 10 mL VO de 8/8h\n\nRESFRIADO\nPRESCRIÇÃO AMBULATORIAL\nEscolha o medicamento de acordo com os sintomas do paciente:\nFebre e analgesia:\n1) Dipirona 500 mg --------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 6/6h, se dor ou febre.\nCoriza, espirro e congestão nasal – via oral:\n1) Descon ---------------------------------------------------------------- 1 fr\nTomar 10 mL, via oral, de 6/6h, se congestão nasal, coriza e/ou espirro.\nFebre, analgesia, coriza, espirro e congestão nasal (combinação):\n1) Cimegripe ------------------------------------------------------------- 1 cx\nTomar 1 comprimido, via oral, de 6/6h, se sintomas de resfriado.\nOdinofagia:\n1) Strepsils ---------------------------------------------------------------- 1 cx\nDissolver 1 pastilha na boca, a cada 3-6h, se desconforto em garganta.\n(máx.: 5 pastilhas/dia)\nTosse seca:\n1) Dropropizina 3mg/mL ---------------------------------------------- 1 fr\nTomar 10 mL, via oral, de 8/8h, se tosse seca.\nTosse produtiva:\n1) Ambroxol 30 mg/5mL ---------------------------------------------- 1 fr\nTomar 5 mL, via oral, de 8/8h, se tosse produtiva.",
+    "prescriptions": [
+      {
+        "drug": "Dipirona 500 mg",
+        "route": "Nasal",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, se dor ou febre. Coriza, espirro e congestão nasal – via oral:",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Descon",
+        "route": "Nasal",
+        "posology": "Tomar 10 mL, via oral, de 6/6h, se congestão nasal, coriza e/ou espirro. Febre, analgesia, coriza, espirro e congestão nasal (combinação):",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      },
+      {
+        "drug": "Cimegripe",
+        "route": "VO",
+        "posology": "Tomar 1 comprimido, via oral, de 6/6h, se sintomas de resfriado. Odinofagia:",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Strepsils",
+        "route": "Conduta / Uso",
+        "posology": "Dissolver 1 pastilha na boca, a cada 3-6h, se desconforto em garganta. (máx.: 5 pastilhas/dia) Tosse seca:",
+        "group": "Ambulatorial",
+        "quantity": "1 cx"
+      },
+      {
+        "drug": "Dropropizina 3mg/mL",
+        "route": "VO",
+        "posology": "Tomar 10 mL, via oral, de 8/8h, se tosse seca. Tosse produtiva:",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      },
+      {
+        "drug": "Ambroxol 30 mg/5mL",
+        "route": "VO",
+        "posology": "Tomar 5 mL, via oral, de 8/8h, se tosse produtiva.",
+        "group": "Ambulatorial",
+        "quantity": "1 fr"
+      }
+    ],
+    "patient_guidance": "• PRESCRIÇÃO AMBULATORIAL",
+    "red_flags": "• Tosse produtiva (expectorante)\n• Tosse produtiva (mucolítico)\n• Hytós (clobutinol + doxilamina 4+0,75mg/mL) – 10 mL VO de 8/8h\n• Tosse produtiva:\n• Tomar 5 mL, via oral, de 8/8h, se tosse produtiva.",
+    "sus_alternative": "Protocolo completo extraído integralmente de Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO) (páginas 89–92). Confirmar disponibilidade de fármacos e diluições na padronização local da unidade.",
+    "is_pediatric": false,
+    "dose_formulas": [],
+    "source_file": "Prescrição no Pronto Socorro — Ficha Verde Adulto (_PRESCREVENDO)",
+    "source_page": 89
+  }
+]

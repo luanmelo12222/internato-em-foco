@@ -3,20 +3,29 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BottomNav } from "@/components/internato/BottomNav";
 import { CalculatorsTab } from "@/components/internato/CalculatorsTab";
+import { CommandSearch } from "@/components/internato/CommandSearch";
 import { HomeTab } from "@/components/internato/HomeTab";
 import { ProtocolDetail } from "@/components/internato/ProtocolDetail";
+import {
+  GlossaryModal,
+  QuickGuideModal,
+} from "@/components/internato/ReferenceModals";
 import { SearchTab } from "@/components/internato/SearchTab";
 import { TemplatesTab } from "@/components/internato/TemplatesTab";
-import { STARTER_PROTOCOLS, STARTER_TEMPLATES } from "@/data/starter-data";
+import { FULL_CATALOG_PROTOCOLS } from "@/data/catalog";
+import { STARTER_TEMPLATES } from "@/data/starter-data";
 import {
-  getCachedProtocols,
   getCachedTemplates,
   getCurrentRotation,
   getFavoriteProtocolIds,
-  setCachedProtocols,
+  getRecentProtocolIds,
+  getStoredTheme,
+  pushRecentProtocolId,
   setCachedTemplates,
   setCurrentRotation,
   setFavoriteProtocolIds,
+  setStoredTheme,
+  type ThemeMode,
 } from "@/lib/storage";
 import {
   createTemplateInSupabase,
@@ -40,13 +49,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Consulta rápida em 10 segundos no plantão e ambulatório: protocolos clínicos, doses pediátricas por peso, modelos de evolução com IA e calculadoras offline.",
+          "Consulta rápida em 10 segundos no plantão e ambulatório: 540+ protocolos clínicos completos, doses pediátricas por peso, modelos de evolução com IA e calculadoras offline.",
       },
       { property: "og:title", content: "Internato de Bolso" },
       {
         property: "og:description",
         content:
-          "Protocolos clínicos, modelos com IA e calculadoras offline para o internato médico.",
+          "540+ protocolos clínicos completos, modelos com IA e calculadoras offline para o internato médico.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -54,27 +63,42 @@ export const Route = createFileRoute("/")({
   component: InternatoApp,
 });
 
+function mergeProtocols(base: Protocol[], remote: Protocol[]): Protocol[] {
+  if (remote.length === 0) return base;
+  const map = new Map<string, Protocol>();
+  for (const p of base) map.set(p.slug, p);
+  for (const p of remote) map.set(p.slug, p);
+  return Array.from(map.values());
+}
+
 function InternatoApp() {
   const [activeTab, setActiveTab] = useState<NavTab>("inicio");
   const [selectedArea, setSelectedArea] = useState<AreaId | null>(null);
   const [openProtocol, setOpenProtocol] = useState<Protocol | null>(null);
 
-  const [protocols, setProtocols] = useState<Protocol[]>(STARTER_PROTOCOLS);
+  const [protocols, setProtocols] = useState<Protocol[]>(FULL_CATALOG_PROTOCOLS);
   const [templates, setTemplates] = useState<ClinicalTemplate[]>(STARTER_TEMPLATES);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
   const [currentRotation, setRotationState] = useState<AreaId | "todos">("todos");
   const [supabaseConnected, setSupabaseConnected] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Hidrata cache local offline + busca dados reais do Supabase se configurado
+  const [theme, setTheme] = useState<ThemeMode>("light");
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [quickGuideOpen, setQuickGuideOpen] = useState(false);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+
+  // Hidrata preferências locais (tema, favoritos, recentes, modelos) + sync opcional Supabase
   useEffect(() => {
     setFavoriteIds(getFavoriteProtocolIds());
+    setRecentIds(getRecentProtocolIds());
     setRotationState(getCurrentRotation());
 
-    const cachedP = getCachedProtocols();
-    if (cachedP.length > 0) {
-      setProtocols(cachedP);
-    }
+    const storedTheme = getStoredTheme();
+    setTheme(storedTheme);
+    document.documentElement.classList.toggle("dark", storedTheme === "dark");
+
     const cachedT = getCachedTemplates();
     if (cachedT.length > 0) {
       setTemplates(cachedT);
@@ -96,8 +120,7 @@ function InternatoApp() {
         if (protoRes.status === "fulfilled") {
           anyOk = true;
           if (protoRes.value.length > 0) {
-            setProtocols(protoRes.value);
-            setCachedProtocols(protoRes.value);
+            setProtocols(mergeProtocols(FULL_CATALOG_PROTOCOLS, protoRes.value));
           }
         }
 
@@ -119,6 +142,23 @@ function InternatoApp() {
       cancelled = true;
     };
   }, []);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === "dark" ? "light" : "dark";
+      setStoredTheme(next);
+      document.documentElement.classList.toggle("dark", next === "dark");
+      return next;
+    });
+  };
+
+  const handleOpenProtocol = (protocol: Protocol) => {
+    setOpenProtocol(protocol);
+    setRecentIds(pushRecentProtocolId(protocol.id));
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const handleToggleFavorite = (id: string) => {
     setFavoriteIds((prev) => {
@@ -164,57 +204,95 @@ function InternatoApp() {
   const handleTabChange = (tab: NavTab) => {
     setOpenProtocol(null);
     setActiveTab(tab);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {openProtocol ? (
-        <ProtocolDetail
-          protocol={openProtocol}
-          isFavorite={favoriteIds.includes(openProtocol.id)}
-          onToggleFavorite={handleToggleFavorite}
-          onBack={() => setOpenProtocol(null)}
-        />
-      ) : (
-        <>
-          {activeTab === "inicio" && (
-            <HomeTab
-              protocols={protocols}
-              favoriteIds={favoriteIds}
-              selectedArea={selectedArea}
-              currentRotation={currentRotation}
-              supabaseConnected={supabaseConnected}
-              isLoading={isLoading}
-              onSelectArea={setSelectedArea}
-              onSelectRotation={handleSelectRotation}
-              onOpenProtocol={setOpenProtocol}
-              onToggleFavorite={handleToggleFavorite}
-              onJumpToSearch={() => setActiveTab("buscar")}
-            />
-          )}
+    <div className="subtle-grid min-h-screen bg-background text-foreground">
+      <BottomNav
+        activeTab={activeTab}
+        onChange={handleTabChange}
+        totalProtocols={protocols.length}
+        supabaseConnected={supabaseConnected}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onOpenCommand={() => setCommandOpen(true)}
+        onOpenQuickGuide={() => setQuickGuideOpen(true)}
+        onOpenGlossary={() => setGlossaryOpen(true)}
+      />
 
-          {activeTab === "buscar" && (
-            <SearchTab
-              protocols={protocols}
-              favoriteIds={favoriteIds}
-              onOpenProtocol={setOpenProtocol}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          )}
+      <main className="min-h-screen md:pl-64">
+        {openProtocol ? (
+          <ProtocolDetail
+            protocol={openProtocol}
+            isFavorite={favoriteIds.includes(openProtocol.id)}
+            onToggleFavorite={handleToggleFavorite}
+            onBack={() => setOpenProtocol(null)}
+          />
+        ) : (
+          <>
+            {activeTab === "inicio" && (
+              <HomeTab
+                protocols={protocols}
+                favoriteIds={favoriteIds}
+                recentIds={recentIds}
+                selectedArea={selectedArea}
+                currentRotation={currentRotation}
+                supabaseConnected={supabaseConnected}
+                isLoading={isLoading}
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+                onSelectArea={setSelectedArea}
+                onSelectRotation={handleSelectRotation}
+                onOpenProtocol={handleOpenProtocol}
+                onToggleFavorite={handleToggleFavorite}
+                onJumpToSearch={() => handleTabChange("buscar")}
+                onJumpToCalculators={() => handleTabChange("calculadoras")}
+                onOpenCommand={() => setCommandOpen(true)}
+                onOpenQuickGuide={() => setQuickGuideOpen(true)}
+                onOpenGlossary={() => setGlossaryOpen(true)}
+              />
+            )}
 
-          {activeTab === "modelos" && (
-            <TemplatesTab
-              templates={templates}
-              onCreateTemplate={handleCreateTemplate}
-              onDeleteTemplate={handleDeleteTemplate}
-            />
-          )}
+            {activeTab === "buscar" && (
+              <SearchTab
+                protocols={protocols}
+                favoriteIds={favoriteIds}
+                onOpenProtocol={handleOpenProtocol}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            )}
 
-          {activeTab === "calculadoras" && <CalculatorsTab />}
-        </>
-      )}
+            {activeTab === "modelos" && (
+              <TemplatesTab
+                templates={templates}
+                onCreateTemplate={handleCreateTemplate}
+                onDeleteTemplate={handleDeleteTemplate}
+              />
+            )}
 
-      <BottomNav activeTab={activeTab} onChange={handleTabChange} />
+            {activeTab === "calculadoras" && <CalculatorsTab />}
+          </>
+        )}
+      </main>
+
+      {/* Modais globais: Busca ⌘K, Guia Rápido DVA & IOT e Siglas Médicas */}
+      <CommandSearch
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        protocols={protocols}
+        onSelectProtocol={handleOpenProtocol}
+        onNavigateTab={handleTabChange}
+        onOpenQuickGuide={() => setQuickGuideOpen(true)}
+        onOpenGlossary={() => setGlossaryOpen(true)}
+      />
+      <QuickGuideModal
+        open={quickGuideOpen}
+        onOpenChange={setQuickGuideOpen}
+      />
+      <GlossaryModal open={glossaryOpen} onOpenChange={setGlossaryOpen} />
     </div>
   );
 }

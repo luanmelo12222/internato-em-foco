@@ -49,6 +49,7 @@ export interface DoseFormula {
 
 export interface Protocol {
   id: string;
+  code?: string | undefined;
   slug: string;
   area: AreaId;
   subarea: string;
@@ -70,6 +71,18 @@ export interface Protocol {
   created_at?: string | undefined;
 }
 
+export interface QuickGuideSection {
+  id: string;
+  title: string;
+  pages: string;
+  content: string;
+}
+
+export interface MedicalAbbreviation {
+  abbr: string;
+  meaning: string;
+}
+
 export interface ClinicalTemplate {
   id: string;
   slug?: string | null | undefined;
@@ -89,64 +102,87 @@ export interface AreaMeta {
   subtitle: string;
   badgeClass: string;
   accentClass: string;
+  iconBgClass: string;
+  gradientClass: string;
 }
 
 export const AREAS: AreaMeta[] = [
   {
-    id: "ubs",
-    label: "UBS / MFC",
-    shortLabel: "UBS",
-    subtitle: "Atenção primária, crônicos e demanda espontânea",
-    badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-200",
-    accentClass: "border-l-emerald-600",
-  },
-  {
     id: "clinica",
     label: "Clínica Médica",
     shortLabel: "Clínica",
-    subtitle: "Ambulatório, enfermaria e 200 receitas",
-    badgeClass: "bg-sky-100 text-sky-900 border-sky-200",
-    accentClass: "border-l-sky-600",
-  },
-  {
-    id: "pediatria",
-    label: "Pediatria",
-    shortLabel: "Pediatria",
-    subtitle: "Doses por peso (kg) em mL e gotas",
-    badgeClass: "bg-amber-100 text-amber-900 border-amber-200",
-    accentClass: "border-l-amber-500",
+    subtitle: "200 receitas completas em 10 capítulos (APS e plantão)",
+    badgeClass:
+      "bg-sky-500/12 text-sky-700 border-sky-500/25 dark:bg-sky-400/15 dark:text-sky-300 dark:border-sky-400/25",
+    accentClass: "border-l-sky-500",
+    iconBgClass: "bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sky-500/25",
+    gradientClass: "from-sky-500/10 via-transparent to-transparent",
   },
   {
     id: "go",
     label: "Gineco & Obstetrícia",
     shortLabel: "G.O.",
-    subtitle: "Pré-natal, queixas ginecológicas e puerpério",
-    badgeClass: "bg-rose-100 text-rose-900 border-rose-200",
+    subtitle: "120 receitas — ISTs, pré-natal, puerpério e climatério",
+    badgeClass:
+      "bg-rose-500/12 text-rose-700 border-rose-500/25 dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/25",
     accentClass: "border-l-rose-500",
+    iconBgClass: "bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-rose-500/25",
+    gradientClass: "from-rose-500/10 via-transparent to-transparent",
   },
   {
     id: "dermato",
     label: "Dermatologia",
     shortLabel: "Dermato",
-    subtitle: "Formulações tópicas, infecções e alergias",
-    badgeClass: "bg-violet-100 text-violet-900 border-violet-200",
+    subtitle: "120 receitas — tópicos, micoses, acne, psoríase e feridas",
+    badgeClass:
+      "bg-violet-500/12 text-violet-700 border-violet-500/25 dark:bg-violet-400/15 dark:text-violet-300 dark:border-violet-400/25",
     accentClass: "border-l-violet-500",
+    iconBgClass: "bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-violet-500/25",
+    gradientClass: "from-violet-500/10 via-transparent to-transparent",
   },
   {
     id: "upa",
-    label: "UPA / PS",
+    label: "UPA / Pronto Socorro",
     shortLabel: "UPA / PS",
-    subtitle: "Ficha verde e amarela — conduta rápida",
-    badgeClass: "bg-orange-100 text-orange-900 border-orange-200",
+    subtitle: "Ficha Verde completa — analgesia, Dengue, TB e condutas",
+    badgeClass:
+      "bg-orange-500/12 text-orange-700 border-orange-500/25 dark:bg-orange-400/15 dark:text-orange-300 dark:border-orange-400/25",
     accentClass: "border-l-orange-500",
+    iconBgClass: "bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-orange-500/25",
+    gradientClass: "from-orange-500/10 via-transparent to-transparent",
   },
   {
     id: "sala_vermelha",
     label: "Sala Vermelha",
     shortLabel: "Emergência",
-    subtitle: "Emergências, estabilização e drogas vasoativas",
-    badgeClass: "bg-red-100 text-red-900 border-red-200",
+    subtitle: "Ficha Amarela/Vermelha — sepse, IOT, PCR, DVA e intoxicações",
+    badgeClass:
+      "bg-red-500/12 text-red-700 border-red-500/25 dark:bg-red-400/15 dark:text-red-300 dark:border-red-400/25",
     accentClass: "border-l-red-600",
+    iconBgClass: "bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-red-500/25",
+    gradientClass: "from-red-500/10 via-transparent to-transparent",
+  },
+  {
+    id: "pediatria",
+    label: "Pediatria",
+    shortLabel: "Pediatria",
+    subtitle: "Doses automáticas por peso (kg) em mL e gotas",
+    badgeClass:
+      "bg-amber-500/12 text-amber-800 border-amber-500/25 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/25",
+    accentClass: "border-l-amber-500",
+    iconBgClass: "bg-gradient-to-br from-amber-500 to-yellow-600 text-white shadow-amber-500/25",
+    gradientClass: "from-amber-500/10 via-transparent to-transparent",
+  },
+  {
+    id: "ubs",
+    label: "UBS / MFC",
+    shortLabel: "UBS",
+    subtitle: "Atenção primária, crônicos e demanda espontânea",
+    badgeClass:
+      "bg-emerald-500/12 text-emerald-700 border-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/25",
+    accentClass: "border-l-emerald-600",
+    iconBgClass: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-emerald-500/25",
+    gradientClass: "from-emerald-500/10 via-transparent to-transparent",
   },
 ];
 

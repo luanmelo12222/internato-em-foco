@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   Baby,
+  BookOpenCheck,
   Check,
   ClipboardCheck,
   Copy,
@@ -22,6 +23,7 @@ import { calcularDoseFormula } from "@/lib/calculos";
 import {
   AREA_MAP,
   SETTING_LABELS,
+  type PrescriptionItem,
   type Protocol,
 } from "@/types/clinical";
 import { cn } from "@/lib/utils";
@@ -33,7 +35,9 @@ interface ProtocolDetailProps {
   onBack: () => void;
 }
 
-function renderMultiline(text: string) {
+const PRESET_PED_WEIGHTS = [10, 15, 20, 25, 30];
+
+function renderFormattedText(text: string) {
   if (!text.trim()) {
     return (
       <p className="text-sm text-muted-foreground">
@@ -41,17 +45,74 @@ function renderMultiline(text: string) {
       </p>
     );
   }
+  const paragraphs = text
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-foreground">
-      {text
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line, i) => (
-          <p key={i} className="whitespace-pre-line">
-            {line}
-          </p>
-        ))}
+    <div className="space-y-3 text-sm leading-relaxed text-foreground">
+      {paragraphs.map((block, idx) => {
+        const lines = block
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
+        const first = lines[0] ?? "";
+        const isHeading =
+          first.startsWith("• ") &&
+          first.endsWith(":") &&
+          lines.length > 1;
+        const isWarning = first.startsWith("⚠️");
+
+        if (isWarning) {
+          return (
+            <div
+              key={idx}
+              className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm font-semibold text-red-800 dark:text-red-200"
+            >
+              {lines.join(" ")}
+            </div>
+          );
+        }
+
+        if (isHeading) {
+          return (
+            <div
+              key={idx}
+              className="rounded-xl border bg-muted/40 p-3.5"
+            >
+              <p className="text-xs font-bold tracking-wide text-primary uppercase">
+                {first.replace(/^•\s*/, "").replace(/:$/, "")}
+              </p>
+              <div className="mt-1.5 space-y-1 text-sm text-foreground/95">
+                {lines.slice(1).map((line, li) => (
+                  <p key={li}>{line}</p>
+                ))}
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <div key={idx} className="space-y-1.5">
+            {lines.map((line, li) => (
+              <p
+                key={li}
+                className={cn(
+                  line === line.toUpperCase() &&
+                    line.length > 4 &&
+                    line.length < 70 &&
+                    /[A-ZÁÉÍÓÚÃÕÇ]/.test(line)
+                    ? "pt-1.5 text-xs font-bold tracking-wide text-primary uppercase"
+                    : "whitespace-pre-line",
+                )}
+              >
+                {line}
+              </p>
+            ))}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -66,9 +127,11 @@ export function ProtocolDetail({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const areaMeta = AREA_MAP[protocol.area];
-  const isPediatric = protocol.is_pediatric || protocol.dose_formulas.length > 0;
+  const isPediatric =
+    protocol.is_pediatric || protocol.dose_formulas.length > 0;
   const parsedWeight = parseFloat(weightInput.replace(",", "."));
-  const validWeight = Number.isFinite(parsedWeight) && parsedWeight > 0 ? parsedWeight : null;
+  const validWeight =
+    Number.isFinite(parsedWeight) && parsedWeight > 0 ? parsedWeight : null;
 
   const calculatedFormulas = useMemo(() => {
     if (!validWeight || protocol.dose_formulas.length === 0) return [];
@@ -78,25 +141,42 @@ export function ProtocolDetail({
     }));
   }, [protocol.dose_formulas, validWeight]);
 
+  // Agrupa prescrições por cenário/bloco quando houver múltiplos grupos
+  const groupedPrescriptions = useMemo(() => {
+    const groups: { name: string | null; items: { item: PrescriptionItem; index: number }[] }[] = [];
+    protocol.prescriptions.forEach((item, index) => {
+      const grp = item.group?.trim() || null;
+      const last = groups.at(-1);
+      if (last && last.name === grp) {
+        last.items.push({ item, index });
+      } else {
+        groups.push({ name: grp, items: [{ item, index }] });
+      }
+    });
+    return groups;
+  }, [protocol.prescriptions]);
+
   const buildRecipeText = () => {
     const lines: string[] = [];
     lines.push(`${protocol.title.toUpperCase()}`);
-    if (validWeight) {
-      lines.push(`Peso de referência: ${validWeight} kg`);
-    }
+    if (protocol.cid10) lines.push(`CID-10: ${protocol.cid10}`);
+    if (validWeight) lines.push(`Peso de referência: ${validWeight} kg`);
     lines.push("");
 
     if (validWeight && calculatedFormulas.length > 0) {
       lines.push("PRESCRIÇÃO CALCULADA POR PESO:");
       calculatedFormulas.forEach(({ formula, result }, idx) => {
         lines.push(`${idx + 1}. ${formula.drug}`);
-        lines.push(`   ${result.displayText}${result.clampedByMax ? " [DOSE MÁXIMA ATINGIDA]" : ""}`);
+        lines.push(
+          `   ${result.displayText}${result.clampedByMax ? " [DOSE MÁXIMA ATINGIDA]" : ""}`,
+        );
         if (formula.notes) lines.push(`   Obs: ${formula.notes}`);
       });
     } else if (protocol.prescriptions.length > 0) {
       protocol.prescriptions.forEach((item, idx) => {
         const qty = item.quantity ? ` — ${item.quantity}` : "";
-        lines.push(`${idx + 1}. ${item.drug} (${item.route})${qty}`);
+        const grp = item.group ? `[${item.group}] ` : "";
+        lines.push(`${idx + 1}. ${grp}${item.drug} (${item.route})${qty}`);
         lines.push(`   ${item.posology}`);
         if (item.notes) lines.push(`   Obs: ${item.notes}`);
       });
@@ -117,25 +197,31 @@ export function ProtocolDetail({
   };
 
   return (
-    <div className="mx-auto max-w-3xl pb-24">
-      {/* Cabeçalho fixo do protocolo */}
-      <div className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur-md">
-        <div className="flex items-start gap-2 px-4 py-3">
+    <div className="mx-auto max-w-4xl pb-28 md:pb-14">
+      {/* Frosted Sticky Header */}
+      <div className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-xl">
+        <div className="flex items-start gap-2.5 px-4 py-3.5 sm:px-6">
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             size="icon"
             onClick={onBack}
             aria-label="Voltar"
-            className="mt-0.5 shrink-0"
+            className="mt-0.5 h-9 w-9 shrink-0 rounded-xl"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ArrowLeft className="h-4 w-4" />
           </Button>
+
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
+              {protocol.code && (
+                <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] font-bold text-muted-foreground">
+                  {protocol.code}
+                </span>
+              )}
               <Badge
                 variant="outline"
-                className={cn("text-[11px] font-medium", areaMeta.badgeClass)}
+                className={cn("text-[11px] font-semibold", areaMeta.badgeClass)}
               >
                 {areaMeta.shortLabel}
               </Badge>
@@ -149,29 +235,33 @@ export function ProtocolDetail({
               )}
               {isPediatric && (
                 <Badge className="bg-amber-500 text-[11px] text-white hover:bg-amber-500">
-                  <Baby className="mr-1 h-3 w-3" />
-                  Pediatria
+                  <Baby className="mr-1 h-3 w-3" /> Pediatria
                 </Badge>
               )}
             </div>
-            <h1 className="mt-1.5 font-serif text-xl leading-snug text-foreground">
+            <h1 className="mt-1.5 font-serif text-xl leading-snug font-semibold text-foreground sm:text-2xl">
               {protocol.title}
             </h1>
             {protocol.subarea && (
-              <p className="text-xs text-muted-foreground">{protocol.subarea}</p>
+              <p className="text-xs font-medium text-muted-foreground">
+                {protocol.subarea}
+              </p>
             )}
           </div>
+
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             size="icon"
             onClick={() => onToggleFavorite(protocol.id)}
-            aria-label={isFavorite ? "Remover dos favoritos" : "Favoritar protocolo"}
-            className="shrink-0"
+            aria-label={
+              isFavorite ? "Remover dos favoritos" : "Favoritar protocolo"
+            }
+            className="h-9 w-9 shrink-0 rounded-xl"
           >
             <Star
               className={cn(
-                "h-5 w-5 transition-colors",
+                "h-4 w-4 transition-colors",
                 isFavorite
                   ? "fill-amber-400 text-amber-500"
                   : "text-muted-foreground",
@@ -182,11 +272,11 @@ export function ProtocolDetail({
 
         {/* Barra fixa do Modo Pediátrico */}
         {isPediatric && (
-          <div className="border-t bg-amber-50/90 px-4 py-2.5 dark:bg-amber-950/30">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 text-amber-900 dark:text-amber-200">
+          <div className="border-t bg-amber-500/10 px-4 py-2.5 sm:px-6">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
                 <Scale className="h-4 w-4 shrink-0" />
-                <span className="text-xs font-semibold">Modo Pediátrico — Peso (kg):</span>
+                <span className="text-xs font-bold">Peso (kg):</span>
               </div>
               <Input
                 type="text"
@@ -195,78 +285,138 @@ export function ProtocolDetail({
                 value={weightInput}
                 onChange={(e) => setWeightInput(e.target.value)}
                 aria-label="Peso da criança em kg"
-                className="h-8 w-28 bg-background text-sm font-semibold"
+                className="h-8 w-24 rounded-lg bg-background font-mono text-sm font-bold"
               />
-              {validWeight && (
-                <span className="text-xs font-medium text-amber-800 dark:text-amber-300">
-                  Doses recalculadas
-                </span>
-              )}
+              <div className="flex flex-wrap gap-1">
+                {PRESET_PED_WEIGHTS.map((w) => (
+                  <button
+                    key={w}
+                    type="button"
+                    onClick={() => setWeightInput(String(w))}
+                    className={cn(
+                      "rounded-lg border px-2 py-0.5 font-mono text-[11px] font-semibold transition-colors",
+                      validWeight === w
+                        ? "border-amber-500 bg-amber-500 text-white"
+                        : "bg-background/80 text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {w}kg
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Resumo clínico rápido (leitura em 10s) */}
-      <div className="px-4 pt-4">
-        {protocol.recipe_type && (
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-muted px-2.5 py-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-            <FileCheck2 className="h-3.5 w-3.5" />
-            {protocol.recipe_type}
+      {/* Conteúdo */}
+      <div className="px-4 pt-5 sm:px-6">
+        {/* Recipe type & Clinical Summary */}
+        <div className="rounded-2xl border bg-card p-4 shadow-2xs sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {protocol.recipe_type ? (
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-accent-foreground uppercase">
+                <FileCheck2 className="h-3.5 w-3.5" />
+                {protocol.recipe_type}
+              </span>
+            ) : (
+              <span />
+            )}
+            <Button
+              type="button"
+              size="sm"
+              onClick={() =>
+                void handleCopy(
+                  buildRecipeText(),
+                  "top-recipe",
+                  "Receita copiada para a área de transferência!",
+                )
+              }
+              className="gap-1.5 rounded-xl shadow-xs"
+            >
+              {copiedKey === "top-recipe" ? (
+                <>
+                  <Check className="h-3.5 w-3.5" /> Copiado!
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" /> Copiar Receita
+                </>
+              )}
+            </Button>
           </div>
-        )}
-        {protocol.summary && (
-          <div className="rounded-xl border bg-card p-3.5 text-sm leading-relaxed text-foreground shadow-xs">
-            {protocol.summary}
-          </div>
-        )}
+          {protocol.summary && (
+            <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+              {protocol.summary}
+            </p>
+          )}
+        </div>
 
-        {/* Abas internas do protocolo (5 abas exigidas) */}
-        <Tabs defaultValue="prescricao" className="mt-4">
-          <TabsList className="grid h-auto w-full grid-cols-5 gap-1 bg-muted/70 p-1">
-            <TabsTrigger value="prescricao" className="px-1.5 py-2 text-[11px] sm:text-xs">
+        {/* 5 Abas Clínicas */}
+        <Tabs defaultValue="prescricao" className="mt-5">
+          <TabsList className="grid h-auto w-full grid-cols-5 gap-1 rounded-2xl bg-muted/80 p-1.5">
+            <TabsTrigger
+              value="prescricao"
+              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+            >
               Prescrição
             </TabsTrigger>
-            <TabsTrigger value="exames" className="px-1.5 py-2 text-[11px] sm:text-xs">
+            <TabsTrigger
+              value="exames"
+              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+            >
               Exames
             </TabsTrigger>
-            <TabsTrigger value="orientacoes" className="px-1.5 py-2 text-[11px] sm:text-xs">
+            <TabsTrigger
+              value="orientacoes"
+              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+            >
               Orientações
             </TabsTrigger>
-            <TabsTrigger value="alertas" className="px-1.5 py-2 text-[11px] sm:text-xs">
+            <TabsTrigger
+              value="alertas"
+              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+            >
               Alertas
             </TabsTrigger>
-            <TabsTrigger value="sus" className="px-1.5 py-2 text-[11px] sm:text-xs">
+            <TabsTrigger
+              value="sus"
+              className="rounded-xl px-1.5 py-2 text-[11px] font-semibold sm:text-xs"
+            >
               SUS
             </TabsTrigger>
           </TabsList>
 
           {/* 1. PRESCRIÇÃO */}
-          <TabsContent value="prescricao" className="mt-4 space-y-3">
+          <TabsContent value="prescricao" className="mt-4 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+              <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <Pill className="h-4 w-4 text-primary" />
-                <span>Prescrição Sugerida</span>
+                <span>
+                  Prescrição ({protocol.prescriptions.length}{" "}
+                  {protocol.prescriptions.length === 1 ? "item" : "itens"})
+                </span>
               </div>
               <Button
                 type="button"
+                variant="outline"
                 size="sm"
                 onClick={() =>
                   void handleCopy(
                     buildRecipeText(),
                     "full-recipe",
-                    "Receita copiada para a área de transferência!",
+                    "Receita completa copiada!",
                   )
                 }
-                className="gap-1.5"
+                className="gap-1.5 rounded-xl"
               >
                 {copiedKey === "full-recipe" ? (
                   <>
-                    <Check className="h-3.5 w-3.5" /> Copiado
+                    <Check className="h-3.5 w-3.5 text-emerald-600" /> Copiado
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" /> Copiar Receita
+                    <Copy className="h-3.5 w-3.5" /> Copiar tudo
                   </>
                 )}
               </Button>
@@ -274,27 +424,26 @@ export function ProtocolDetail({
 
             {/* Bloco dinâmico de doses pediátricas calculadas */}
             {isPediatric && protocol.dose_formulas.length > 0 && (
-              <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 dark:border-amber-800 dark:bg-amber-950/30">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-wide text-amber-900 uppercase dark:text-amber-200">
-                    {validWeight
-                      ? `Doses Calculadas para ${validWeight} kg`
-                      : "Cálculo Automático por Peso (digite o peso acima)"}
-                  </span>
-                </div>
+              <div className="rounded-2xl border border-amber-500/35 bg-amber-500/8 p-4">
+                <p className="text-xs font-bold tracking-wide text-amber-800 uppercase dark:text-amber-300">
+                  {validWeight
+                    ? `Doses Calculadas para ${validWeight} kg`
+                    : "Cálculo Automático por Peso — digite o peso acima"}
+                </p>
+
                 {validWeight ? (
-                  <div className="space-y-2.5">
+                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                     {calculatedFormulas.map(({ formula, result }, idx) => (
                       <div
                         key={`${formula.drug}-${idx}`}
-                        className="rounded-lg border border-amber-200 bg-card p-3 shadow-2xs dark:border-amber-900"
+                        className="rounded-xl border border-amber-500/25 bg-card p-3.5 shadow-2xs"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <p className="text-sm font-semibold text-foreground">
+                            <p className="text-sm font-bold text-foreground">
                               {formula.drug}
                             </p>
-                            <p className="mt-0.5 text-sm font-bold text-primary">
+                            <p className="mt-1 font-mono text-sm font-bold text-primary">
                               {result.displayText}
                             </p>
                           </div>
@@ -302,7 +451,7 @@ export function ProtocolDetail({
                             type="button"
                             variant="outline"
                             size="sm"
-                            className="h-7 shrink-0 px-2 text-xs"
+                            className="h-7 shrink-0 rounded-lg px-2 text-xs"
                             onClick={() =>
                               void handleCopy(
                                 `${formula.drug} — ${result.displayText}`,
@@ -312,22 +461,24 @@ export function ProtocolDetail({
                             }
                           >
                             {copiedKey === `dose-${idx}` ? (
-                              <Check className="h-3.5 w-3.5" />
+                              <Check className="h-3.5 w-3.5 text-emerald-600" />
                             ) : (
                               <Copy className="h-3.5 w-3.5" />
                             )}
                           </Button>
                         </div>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                          <span>Dose diária: {Math.round(result.dailyMg)} mg/dia</span>
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                          <span className="font-mono">
+                            {Math.round(result.dailyMg)} mg/dia
+                          </span>
                           {result.clampedByMax && (
                             <Badge variant="destructive" className="text-[10px]">
-                              Teto de dose máxima aplicado
+                              Teto de dose máxima
                             </Badge>
                           )}
                         </div>
                         {formula.notes && (
-                          <p className="mt-1 text-xs text-muted-foreground">
+                          <p className="mt-1.5 text-xs text-muted-foreground">
                             {formula.notes}
                           </p>
                         )}
@@ -335,73 +486,109 @@ export function ProtocolDetail({
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-amber-800 dark:text-amber-300">
-                    Este protocolo possui {protocol.dose_formulas.length} fórmula(s) por peso. Informe o peso em kg no campo superior para obter volumes em mL e gotas automaticamente.
+                  <p className="mt-1.5 text-xs text-amber-800/90 dark:text-amber-200/90">
+                    Este protocolo possui {protocol.dose_formulas.length} fórmula(s) por peso. Selecione um peso acima para recalcular mL e gotas instantaneamente.
                   </p>
                 )}
               </div>
             )}
 
-            {/* Lista padrão de prescrições */}
-            <div className="space-y-2.5">
-              {protocol.prescriptions.map((item, idx) => (
-                <div
-                  key={`${item.drug}-${idx}`}
-                  className="rounded-xl border bg-card p-3.5 shadow-2xs"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">
-                        {idx + 1}
-                      </span>
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {item.drug}
+            {/* Prescrições agrupadas */}
+            <div className="space-y-4">
+              {groupedPrescriptions.map((group, gIdx) => (
+                <div key={`${group.name ?? "default"}-${gIdx}`} className="space-y-2.5">
+                  {group.name && (
+                    <div className="flex items-center gap-2 pt-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                      <h3 className="text-xs font-bold tracking-wider text-primary uppercase">
+                        {group.name}
                       </h3>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      {item.group && (
-                        <Badge variant="secondary" className="text-[10px]">
-                          {item.group}
-                        </Badge>
-                      )}
-                      <Badge variant="outline" className="text-[10px] font-semibold">
-                        {item.route}
-                      </Badge>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-sm text-foreground">{item.posology}</p>
-                  {(item.quantity || item.notes) && (
-                    <div className="mt-2 space-y-1 border-t pt-2 text-xs text-muted-foreground">
-                      {item.quantity && (
-                        <p>
-                          <strong className="text-foreground">Dispensar:</strong>{" "}
-                          {item.quantity}
-                        </p>
-                      )}
-                      {item.notes && <p>{item.notes}</p>}
-                    </div>
                   )}
+                  {group.items.map(({ item, index }) => {
+                    const itemText = `${item.drug} (${item.route})${item.quantity ? ` — ${item.quantity}` : ""}\n${item.posology}`;
+                    const copyId = `rx-${index}`;
+                    return (
+                      <div
+                        key={`${item.drug}-${index}`}
+                        className="rounded-2xl border bg-card p-4 shadow-2xs transition-colors hover:border-primary/35"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-accent font-mono text-xs font-bold text-accent-foreground">
+                              {index + 1}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-sm leading-snug font-bold text-foreground">
+                                {item.drug}
+                              </h4>
+                              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">
+                                {item.posology}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <Badge
+                              variant="outline"
+                              className="font-mono text-[10px] font-semibold"
+                            >
+                              {item.route}
+                            </Badge>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void handleCopy(itemText, copyId, "Item copiado!")
+                              }
+                              aria-label="Copiar item"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                            >
+                              {copiedKey === copyId ? (
+                                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                              ) : (
+                                <Copy className="h-3.5 w-3.5" />
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        {(item.quantity || item.notes) && (
+                          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-2.5 text-xs text-muted-foreground">
+                            {item.quantity && (
+                              <span>
+                                <strong className="font-semibold text-foreground">
+                                  Dispensar:
+                                </strong>{" "}
+                                <span className="font-mono">{item.quantity}</span>
+                              </span>
+                            )}
+                            {item.notes && <span>{item.notes}</span>}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               ))}
             </div>
           </TabsContent>
 
-          {/* 2. EXAMES & CRITÉRIOS */}
+          {/* 2. EXAMES & CRITÉRIOS / CONDUTA */}
           <TabsContent value="exames" className="mt-4">
-            <div className="rounded-xl border bg-card p-4 shadow-2xs">
-              <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
+            <div className="rounded-2xl border bg-card p-5 shadow-2xs">
+              <div className="mb-4 flex items-center gap-2 text-sm font-bold text-foreground">
                 <Stethoscope className="h-4 w-4 text-primary" />
-                <span>Exames, Critérios Diagnósticos & Escores</span>
+                <span>Exames, Critérios Diagnósticos, Conduta & Seguimento</span>
               </div>
-              {renderMultiline(protocol.exams)}
+              {renderFormattedText(protocol.exams)}
             </div>
           </TabsContent>
 
           {/* 3. ORIENTAÇÕES */}
           <TabsContent value="orientacoes" className="mt-4">
-            <div className="rounded-xl border bg-card p-4 shadow-2xs">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <div className="rounded-2xl border bg-card p-5 shadow-2xs">
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                   <ClipboardCheck className="h-4 w-4 text-primary" />
                   <span>Orientações ao Paciente</span>
                 </div>
@@ -410,7 +597,7 @@ export function ProtocolDetail({
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-7 gap-1 text-xs"
+                    className="h-8 gap-1.5 rounded-xl text-xs"
                     onClick={() =>
                       void handleCopy(
                         protocol.patient_guidance,
@@ -419,42 +606,50 @@ export function ProtocolDetail({
                       )
                     }
                   >
-                    <Copy className="h-3 w-3" /> Copiar
+                    {copiedKey === "guidance" ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    Copiar
                   </Button>
                 )}
               </div>
-              {renderMultiline(protocol.patient_guidance)}
+              {renderFormattedText(protocol.patient_guidance)}
             </div>
           </TabsContent>
 
           {/* 4. ALERTAS / ENCAMINHAR */}
           <TabsContent value="alertas" className="mt-4">
-            <div className="rounded-xl border border-red-200 bg-red-50/60 p-4 dark:border-red-900 dark:bg-red-950/30">
-              <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-red-800 dark:text-red-300">
+            <div className="rounded-2xl border border-red-500/25 bg-red-500/5 p-5">
+              <div className="mb-4 flex items-center gap-2 text-sm font-bold text-red-700 dark:text-red-300">
                 <AlertTriangle className="h-4 w-4" />
-                <span>Sinais de Alarme, Internação & Encaminhamento</span>
+                <span>Sinais de Alarme, Populações Especiais & Encaminhamento</span>
               </div>
-              {renderMultiline(protocol.red_flags)}
+              {renderFormattedText(protocol.red_flags)}
             </div>
           </TabsContent>
 
-          {/* 5. ALTERNATIVA SUS */}
+          {/* 5. ALTERNATIVA SUS & REFERÊNCIA */}
           <TabsContent value="sus" className="mt-4">
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900 dark:bg-emerald-950/30">
-              <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-emerald-900 dark:text-emerald-300">
+            <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-5">
+              <div className="mb-4 flex items-center gap-2 text-sm font-bold text-emerald-800 dark:text-emerald-300">
                 <HeartPulse className="h-4 w-4" />
-                <span>Alternativa SUS / RENAME (se faltar na unidade)</span>
+                <span>Alternativa SUS / Se faltar na unidade & Referência</span>
               </div>
-              {renderMultiline(protocol.sus_alternative)}
+              {renderFormattedText(protocol.sus_alternative)}
             </div>
           </TabsContent>
         </Tabs>
 
         {protocol.source_file && (
-          <p className="mt-5 text-[11px] text-muted-foreground">
-            Fonte: {protocol.source_file}
-            {protocol.source_page ? ` (p. ${protocol.source_page})` : ""}
-          </p>
+          <div className="mt-6 flex items-center gap-2 rounded-xl border bg-muted/40 px-3.5 py-2.5 text-[11px] text-muted-foreground">
+            <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-primary" />
+            <span>
+              Fonte: <strong className="font-medium text-foreground/80">{protocol.source_file}</strong>
+              {protocol.source_page ? ` · p. ${protocol.source_page}` : ""}
+            </span>
+          </div>
         )}
       </div>
     </div>

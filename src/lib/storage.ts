@@ -5,10 +5,12 @@
 import type { AreaId, ClinicalTemplate, Protocol } from "@/types/clinical";
 
 const KEYS = {
-  protocolsCache: "internato_bolso_v1_protocols",
-  templatesCache: "internato_bolso_v1_templates",
+  protocolsCache: "internato_bolso_v2_protocols",
+  templatesCache: "internato_bolso_v2_templates",
   favoriteProtocols: "internato_bolso_v1_favorite_protocols",
   currentRotation: "internato_bolso_v1_current_rotation",
+  theme: "internato_bolso_v1_theme",
+  recentProtocols: "internato_bolso_v1_recent_protocols",
 } as const;
 
 function hasStorage(): boolean {
@@ -65,4 +67,33 @@ export function getCurrentRotation(): AreaId | "todos" {
 
 export function setCurrentRotation(area: AreaId | "todos"): void {
   writeJson(KEYS.currentRotation, area);
+}
+
+export type ThemeMode = "light" | "dark";
+
+export function getStoredTheme(): ThemeMode {
+  if (!hasStorage()) return "light";
+  const raw = window.localStorage.getItem(KEYS.theme);
+  if (raw === "dark" || raw === "light") return raw;
+  return "light";
+}
+
+export function setStoredTheme(theme: ThemeMode): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.setItem(KEYS.theme, theme);
+  } catch {
+    // Ignora falha em navegação privada
+  }
+}
+
+export function getRecentProtocolIds(): string[] {
+  return readJson<string[]>(KEYS.recentProtocols, []);
+}
+
+export function pushRecentProtocolId(id: string): string[] {
+  const prev = getRecentProtocolIds().filter((item) => item !== id);
+  const next = [id, ...prev].slice(0, 8);
+  writeJson(KEYS.recentProtocols, next);
+  return next;
 }

@@ -53,15 +53,19 @@ function CalcCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border bg-card p-4 shadow-2xs">
-      <div className="mb-3 flex items-start gap-2">
-        {icon && <div className="mt-0.5 text-primary">{icon}</div>}
+    <section className="rounded-2xl border bg-card p-5 shadow-2xs">
+      <div className="mb-3.5 flex items-start gap-2.5">
+        {icon && (
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+            {icon}
+          </div>
+        )}
         <div>
-          <h3 className="font-serif text-lg leading-snug text-foreground">
+          <h3 className="font-serif text-lg leading-snug font-semibold text-foreground">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs text-muted-foreground">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>
           )}
         </div>
       </div>
@@ -192,32 +196,32 @@ export function CalculatorsTab() {
   ];
 
   return (
-    <div className="mx-auto max-w-3xl pb-24">
-      <div className="sticky top-0 z-20 border-b bg-background/95 px-4 pt-4 pb-3 backdrop-blur-md">
+    <div className="mx-auto max-w-5xl pb-28 md:pb-12">
+      <div className="sticky top-0 z-20 border-b bg-background/85 px-4 pt-5 pb-4 backdrop-blur-xl sm:px-6">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h1 className="font-serif text-xl text-foreground">
+            <h1 className="font-serif text-2xl font-semibold text-foreground">
               Calculadoras Clínicas
             </h1>
             <p className="text-xs text-muted-foreground">
-              Cálculo instantâneo para plantão e ambulatório
+              Cálculo instantâneo para plantão, pediatria e ambulatório
             </p>
           </div>
-          <Badge variant="secondary" className="gap-1 text-[11px]">
-            <WifiOff className="h-3 w-3" /> 100% Offline
+          <Badge variant="secondary" className="gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold">
+            <WifiOff className="h-3 w-3 text-primary" /> 100% Offline
           </Badge>
         </div>
 
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-0.5">
+        <div className="no-scrollbar mt-3.5 flex gap-1.5 overflow-x-auto pb-0.5">
           {PILLS.map((p) => (
             <button
               key={p.id}
               type="button"
               onClick={() => setSection(p.id)}
               className={cn(
-                "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
                 section === p.id
-                  ? "border-primary bg-primary text-primary-foreground"
+                  ? "border-primary bg-primary text-primary-foreground shadow-2xs"
                   : "bg-card text-muted-foreground hover:text-foreground",
               )}
             >
@@ -227,7 +231,7 @@ export function CalculatorsTab() {
         </div>
       </div>
 
-      <div className="space-y-4 px-4 pt-4">
+      <div className="space-y-5 px-4 pt-5 sm:px-6">
         {/* 1. DOSES PEDIÁTRICAS POR PESO */}
         {section === "pediatria" && (
           <CalcCard
