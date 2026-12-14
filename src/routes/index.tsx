@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { AiAssistantModal } from "@/components/internato/AiAssistantModal";
 import { BottomNav } from "@/components/internato/BottomNav";
 import { CalculatorsTab } from "@/components/internato/CalculatorsTab";
 import { CommandSearch } from "@/components/internato/CommandSearch";
@@ -12,7 +13,7 @@ import {
 } from "@/components/internato/ReferenceModals";
 import { SearchTab } from "@/components/internato/SearchTab";
 import { TemplatesTab } from "@/components/internato/TemplatesTab";
-import { FULL_CATALOG_PROTOCOLS } from "@/data/catalog";
+import { getInitialProtocols, loadFullCatalog } from "@/data/catalog";
 import { STARTER_TEMPLATES } from "@/data/starter-data";
 import {
   clearRecentProtocolIds,
@@ -50,13 +51,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Consulta rápida em 10 segundos no plantão e ambulatório: 840+ protocolos clínicos completos dos 8 manuais, doses pediátricas por peso, modelos de evolução com IA e calculadoras offline.",
+          "Consulta rápida em 10 segundos no plantão e ambulatório: 840+ protocolos clínicos completos dos 8 manuais, assistente IA, doses pediátricas por peso, modelos de evolução e calculadoras offline.",
       },
       { property: "og:title", content: "Internato de Bolso" },
       {
         property: "og:description",
         content:
-          "840+ protocolos clínicos completos, modelos com IA e calculadoras offline para o internato médico.",
+          "840+ protocolos clínicos completos, assistente IA, modelos e calculadoras offline para o internato médico.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -80,7 +81,6 @@ function mergeTemplates(
   const map = new Map<string, ClinicalTemplate>();
   for (const t of base) map.set(t.slug ?? t.id, t);
   for (const t of extra) map.set(t.slug ?? t.id, t);
-  // Customizados do usuário primeiro, depois os modelos padrão
   return Array.from(map.values()).sort(
     (a, b) => Number(b.is_custom) - Number(a.is_custom),
   );
@@ -91,20 +91,25 @@ function InternatoApp() {
   const [selectedArea, setSelectedArea] = useState<AreaId | null>(null);
   const [openProtocol, setOpenProtocol] = useState<Protocol | null>(null);
 
-  const [protocols, setProtocols] = useState<Protocol[]>(FULL_CATALOG_PROTOCOLS);
-  const [templates, setTemplates] = useState<ClinicalTemplate[]>(STARTER_TEMPLATES);
+  const [protocols, setProtocols] = useState<Protocol[]>(() =>
+    getInitialProtocols(),
+  );
+  const [templates, setTemplates] =
+    useState<ClinicalTemplate[]>(STARTER_TEMPLATES);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [currentRotation, setRotationState] = useState<AreaId | "todos">("todos");
   const [supabaseConnected, setSupabaseConnected] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickGuideOpen, setQuickGuideOpen] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiInitialView, setAiInitialView] = useState<"chat" | "settings">("chat");
 
-  // Hidrata preferências locais (tema, favoritos, recentes, modelos) + sync opcional Supabase
+  // Hidrata preferências locais + carrega os 842 protocolos em paralelo (bundle inicial ultraleve!)
   useEffect(() => {
     setFavoriteIds(getFavoriteProtocolIds());
     setRecentIds(getRecentProtocolIds());
@@ -119,36 +124,46 @@ function InternatoApp() {
       setTemplates(mergeTemplates(STARTER_TEMPLATES, cachedT));
     }
 
-    if (!isSupabaseConfigured()) return;
-
     let cancelled = false;
     setIsLoading(true);
 
-    Promise.allSettled([
-      fetchProtocolsFromSupabase(),
-      fetchTemplatesFromSupabase(),
-    ])
-      .then(([protoRes, tplRes]) => {
+    const catalogPromise = loadFullCatalog();
+    const supabasePromises = isSupabaseConfigured()
+      ? Promise.allSettled([
+          fetchProtocolsFromSupabase(),
+          fetchTemplatesFromSupabase(),
+        ])
+      : Promise.resolve(null);
+
+    Promise.all([catalogPromise, supabasePromises])
+      .then(([fullCatalog, supaRes]) => {
         if (cancelled) return;
-        let anyOk = false;
+        let nextProtocols = fullCatalog;
 
-        if (protoRes.status === "fulfilled") {
-          anyOk = true;
-          if (protoRes.value.length > 0) {
-            setProtocols(mergeProtocols(FULL_CATALOG_PROTOCOLS, protoRes.value));
+        if (supaRes) {
+          const [protoRes, tplRes] = supaRes;
+          let anyOk = false;
+
+          if (protoRes.status === "fulfilled") {
+            anyOk = true;
+            if (protoRes.value.length > 0) {
+              nextProtocols = mergeProtocols(fullCatalog, protoRes.value);
+            }
           }
+
+          if (tplRes.status === "fulfilled") {
+            anyOk = true;
+            if (tplRes.value.length > 0) {
+              const merged = mergeTemplates(STARTER_TEMPLATES, tplRes.value);
+              setTemplates(merged);
+              setCachedTemplates(merged);
+            }
+          }
+
+          setSupabaseConnected(anyOk);
         }
 
-        if (tplRes.status === "fulfilled") {
-          anyOk = true;
-          if (tplRes.value.length > 0) {
-            const merged = mergeTemplates(STARTER_TEMPLATES, tplRes.value);
-            setTemplates(merged);
-            setCachedTemplates(merged);
-          }
-        }
-
-        setSupabaseConnected(anyOk);
+        setProtocols(nextProtocols);
       })
       .finally(() => {
         if (!cancelled) setIsLoading(false);
@@ -167,14 +182,20 @@ function InternatoApp() {
         openProtocol &&
         !commandOpen &&
         !quickGuideOpen &&
-        !glossaryOpen
+        !glossaryOpen &&
+        !aiOpen
       ) {
         setOpenProtocol(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openProtocol, commandOpen, quickGuideOpen, glossaryOpen]);
+  }, [openProtocol, commandOpen, quickGuideOpen, glossaryOpen, aiOpen]);
+
+  const handleOpenAi = (view: "chat" | "settings" = "chat") => {
+    setAiInitialView(view);
+    setAiOpen(true);
+  };
 
   const handleClearRecents = () => {
     clearRecentProtocolIds();
@@ -260,6 +281,7 @@ function InternatoApp() {
         onOpenCommand={() => setCommandOpen(true)}
         onOpenQuickGuide={() => setQuickGuideOpen(true)}
         onOpenGlossary={() => setGlossaryOpen(true)}
+        onOpenAiAssistant={() => handleOpenAi("chat")}
       />
 
       <main className="min-h-[100dvh] w-full max-w-full overflow-x-clip md:pl-64">
@@ -292,6 +314,7 @@ function InternatoApp() {
                 onOpenCommand={() => setCommandOpen(true)}
                 onOpenQuickGuide={() => setQuickGuideOpen(true)}
                 onOpenGlossary={() => setGlossaryOpen(true)}
+                onOpenAiAssistant={() => handleOpenAi("chat")}
                 onClearRecents={handleClearRecents}
               />
             )}
@@ -310,6 +333,7 @@ function InternatoApp() {
                 templates={templates}
                 onCreateTemplate={handleCreateTemplate}
                 onDeleteTemplate={handleDeleteTemplate}
+                onOpenAiSettings={() => handleOpenAi("settings")}
               />
             )}
 
@@ -318,7 +342,7 @@ function InternatoApp() {
         )}
       </main>
 
-      {/* Modais globais: Busca ⌘K, Guia Rápido DVA & IOT e Siglas Médicas */}
+      {/* Modais globais: Busca ⌘K, Assistente IA, Guia Rápido DVA & IOT e Siglas Médicas */}
       <CommandSearch
         open={commandOpen}
         onOpenChange={setCommandOpen}
@@ -327,6 +351,14 @@ function InternatoApp() {
         onNavigateTab={handleTabChange}
         onOpenQuickGuide={() => setQuickGuideOpen(true)}
         onOpenGlossary={() => setGlossaryOpen(true)}
+        onOpenAiAssistant={() => handleOpenAi("chat")}
+      />
+      <AiAssistantModal
+        open={aiOpen}
+        onOpenChange={setAiOpen}
+        protocols={protocols}
+        onOpenProtocol={handleOpenProtocol}
+        initialView={aiInitialView}
       />
       <QuickGuideModal
         open={quickGuideOpen}

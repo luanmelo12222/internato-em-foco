@@ -33,10 +33,10 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  invokeCleanTemplate,
-  invokeFillTemplate,
-  isSupabaseConfigured,
-} from "@/lib/supabase";
+  cleanTemplateWithAi,
+  fillTemplateWithAi,
+  getAiStatusSummary,
+} from "@/lib/ai-engine";
 import {
   TEMPLATE_AREAS,
   TEMPLATE_CATEGORIES,
@@ -56,6 +56,7 @@ interface TemplatesTabProps {
     force_uppercase: boolean;
   }) => Promise<void>;
   onDeleteTemplate: (id: string) => Promise<void>;
+  onOpenAiSettings?: (() => void) | undefined;
 }
 
 function countPendingPlaceholders(text: string): number {
@@ -67,6 +68,7 @@ export function TemplatesTab({
   templates,
   onCreateTemplate,
   onDeleteTemplate,
+  onOpenAiSettings,
 }: TemplatesTabProps) {
   const [categoryFilter, setCategoryFilter] = useState<TemplateCategory | "todos">("todos");
   const [areaFilter, setAreaFilter] = useState<string>("todas");
@@ -77,6 +79,7 @@ export function TemplatesTab({
   const [rawNotes, setRawNotes] = useState("");
   const [keepNormalExam, setKeepNormalExam] = useState(true);
   const [aiResult, setAiResult] = useState("");
+  const [aiEngineLabel, setAiEngineLabel] = useState<string | null>(null);
   const [isFillingAi, setIsFillingAi] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isDictating, setIsDictating] = useState(false);
@@ -202,17 +205,11 @@ export function TemplatesTab({
       toast.error("Cole um exemplo de evolução ou admissão no campo de texto primeiro.");
       return;
     }
-    if (!isSupabaseConfigured()) {
-      toast.error(
-        "Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no .env para usar a limpeza com IA.",
-      );
-      return;
-    }
     setIsCleaningAi(true);
     try {
-      const cleaned = await invokeCleanTemplate(newBody, newUppercase);
-      setNewBody(cleaned);
-      toast.success("Exemplo limpo com sucesso! Revise e salve o esqueleto.");
+      const res = await cleanTemplateWithAi(newBody, newUppercase);
+      setNewBody(res.text);
+      toast.success(`Exemplo limpo (${res.engineLabel})! Revise e salve o esqueleto.`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao limpar com IA.");
     } finally {
@@ -255,28 +252,23 @@ export function TemplatesTab({
       toast.error("Digite ou cole as anotações do atendimento primeiro.");
       return;
     }
-    if (!isSupabaseConfigured()) {
-      toast.error(
-        "IA indisponível sem Supabase configurado. Use o Modo Manual (100% offline).",
-      );
-      return;
-    }
     setIsFillingAi(true);
     try {
-      const filled = await invokeFillTemplate({
+      const res = await fillTemplateWithAi({
         templateBody: selectedTemplate.body,
         notes: rawNotes,
         forceUppercase: selectedTemplate.force_uppercase,
         keepNormalExam,
       });
-      setAiResult(filled);
-      const pending = countPendingPlaceholders(filled);
+      setAiResult(res.text);
+      setAiEngineLabel(res.engineLabel);
+      const pending = countPendingPlaceholders(res.text);
       if (pending > 0) {
         toast.info(
-          `Gerado com trava anti-alucinação: ${pending} campo(s) marcado(s) como [PREENCHER].`,
+          `Gerado via ${res.engineLabel}: ${pending} campo(s) marcado(s) como [PREENCHER].`,
         );
       } else {
-        toast.success("Prontuário preenchido no formato do modelo!");
+        toast.success(`Prontuário preenchido via ${res.engineLabel}!`);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Erro ao preencher com IA.");
@@ -516,9 +508,16 @@ export function TemplatesTab({
               {aiResult && (
                 <div className="space-y-2.5 rounded-xl border bg-card p-3.5 shadow-2xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-foreground">
-                      Resultado gerado (editável)
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-foreground">
+                        Resultado gerado (editável)
+                      </span>
+                      {aiEngineLabel && (
+                        <Badge variant="secondary" className="text-[10px]">
+                          ⚡ {aiEngineLabel}
+                        </Badge>
+                      )}
+                    </div>
                     {aiPending > 0 && (
                       <Badge
                         variant="outline"
@@ -588,14 +587,29 @@ export function TemplatesTab({
               Esqueletos offline + preenchimento assistido por IA com trava anti-alucinação
             </p>
           </div>
-          <Button
-            type="button"
-            size="sm"
-            onClick={() => setNewOpen(true)}
-            className="gap-1.5 rounded-xl shadow-xs"
-          >
-            <Plus className="h-4 w-4" /> Novo Modelo
-          </Button>
+          <div className="flex items-center gap-1.5">
+            {onOpenAiSettings && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onOpenAiSettings}
+                className="gap-1.5 rounded-xl text-xs"
+                title={getAiStatusSummary().detail}
+              >
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+                <span className="hidden sm:inline">Configurar IA</span>
+              </Button>
+            )}
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setNewOpen(true)}
+              className="gap-1.5 rounded-xl shadow-xs"
+            >
+              <Plus className="h-4 w-4" /> Novo Modelo
+            </Button>
+          </div>
         </div>
 
         {/* Filtro por categoria */}

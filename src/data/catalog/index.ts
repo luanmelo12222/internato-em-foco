@@ -1,48 +1,72 @@
-import clinicaRaw from "./clinica.json";
-import goRaw from "./go.json";
-import dermatoRaw from "./dermato.json";
-import upaRaw from "./upa.json";
-import guiaUpaRaw from "./guia-upa.json";
-import salaVermelhaRaw from "./sala-vermelha.json";
-import ubsRaw from "./ubs.json";
-import pediatriaRaw from "./pediatria.json";
 import referenceRaw from "./reference.json";
+import { STARTER_PROTOCOLS } from "@/data/starter-data";
 import type {
   MedicalAbbreviation,
   Protocol,
   QuickGuideSection,
 } from "@/types/clinical";
 
-const clinicaProtocols = clinicaRaw as Protocol[];
-const goProtocols = goRaw as Protocol[];
-const dermatoProtocols = dermatoRaw as Protocol[];
-const upaProtocols = upaRaw as Protocol[];
-const guiaUpaProtocols = guiaUpaRaw as Protocol[];
-const salaVermelhaProtocols = salaVermelhaRaw as Protocol[];
-const ubsProtocols = ubsRaw as Protocol[];
-const pediatriaProtocols = pediatriaRaw as Protocol[];
+export const CATALOG_SHARDS = [
+  "/data/catalog/clinica.json",
+  "/data/catalog/ubs.json",
+  "/data/catalog/pediatria.json",
+  "/data/catalog/go.json",
+  "/data/catalog/dermato.json",
+  "/data/catalog/upa.json",
+  "/data/catalog/guia-upa.json",
+  "/data/catalog/sala-vermelha.json",
+] as const;
+
+let cachedFullCatalog: Protocol[] | null = null;
+let inflightCatalogPromise: Promise<Protocol[]> | null = null;
 
 /**
- * Catálogo completo embutido offline com TODOS os 8 PDFs (842 protocolos clínicos):
- * 1. Receituário de Clínica Médica (200 receitas)
- * 2. Receituário de Ginecologia & Obstetrícia (120 receitas)
- * 3. Receituário de Dermatologia Clínica (120 receitas)
- * 4. UBS de Bolso — Médicos do Futuro 2026 (120 protocolos)
- * 5. Prescrição no PS — Ficha Verde Adulto (43 protocolos)
- * 6. Guia da UPA 2026 — Médicos do Futuro (122 protocolos)
- * 7. Prescrição no PS — Ficha Amarela/Vermelha Adulto (60 protocolos + DVA/IOT + Siglas)
- * 8. Prescrição no PS — Pediatria Ficha Verde à Vermelha (57 protocolos com cálculo por peso)
+ * Carrega os 8 catálogos completos (842 protocolos) sob demanda via static assets
+ * em `/data/catalog/*.json` (cacheado pelo Service Worker para uso 100% offline),
+ * mantendo o bundle inicial leve e instantâneo no celular e Cloudflare Worker.
  */
-export const FULL_CATALOG_PROTOCOLS: Protocol[] = [
-  ...clinicaProtocols,
-  ...ubsProtocols,
-  ...pediatriaProtocols,
-  ...goProtocols,
-  ...dermatoProtocols,
-  ...upaProtocols,
-  ...guiaUpaProtocols,
-  ...salaVermelhaProtocols,
-];
+export async function loadFullCatalog(): Promise<Protocol[]> {
+  if (cachedFullCatalog && cachedFullCatalog.length > 0) {
+    return cachedFullCatalog;
+  }
+  if (inflightCatalogPromise) {
+    return inflightCatalogPromise;
+  }
+
+  inflightCatalogPromise = Promise.allSettled(
+    CATALOG_SHARDS.map(async (url) => {
+      const res = await fetch(url, { cache: "force-cache" }).catch(() =>
+        fetch(url),
+      );
+      if (!res.ok) {
+        throw new Error(`Falha ao carregar ${url}: ${res.status}`);
+      }
+      return (await res.json()) as Protocol[];
+    }),
+  )
+    .then((results) => {
+      const merged: Protocol[] = [];
+      for (const r of results) {
+        if (r.status === "fulfilled" && Array.isArray(r.value)) {
+          merged.push(...r.value);
+        }
+      }
+      if (merged.length > 0) {
+        cachedFullCatalog = merged;
+        return merged;
+      }
+      return STARTER_PROTOCOLS;
+    })
+    .finally(() => {
+      inflightCatalogPromise = null;
+    });
+
+  return inflightCatalogPromise;
+}
+
+export function getInitialProtocols(): Protocol[] {
+  return cachedFullCatalog ?? STARTER_PROTOCOLS;
+}
 
 export const QUICK_GUIDES: QuickGuideSection[] = (
   referenceRaw as {

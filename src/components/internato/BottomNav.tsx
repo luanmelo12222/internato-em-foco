@@ -8,6 +8,7 @@ import {
   Moon,
   Search,
   Siren,
+  Sparkles,
   Stethoscope,
   Sun,
 } from "lucide-react";
@@ -25,6 +26,7 @@ interface BottomNavProps {
   onOpenCommand?: (() => void) | undefined;
   onOpenQuickGuide?: (() => void) | undefined;
   onOpenGlossary?: (() => void) | undefined;
+  onOpenAiAssistant?: (() => void) | undefined;
 }
 
 const ITEMS: {
@@ -49,6 +51,7 @@ export function BottomNav({
   onOpenCommand,
   onOpenQuickGuide,
   onOpenGlossary,
+  onOpenAiAssistant,
 }: BottomNavProps) {
   return (
     <>
@@ -133,12 +136,24 @@ export function BottomNav({
           })}
 
           {/* Plantão Quick Tools */}
-          {(onOpenQuickGuide || onOpenGlossary) && (
+          {(onOpenAiAssistant || onOpenQuickGuide || onOpenGlossary) && (
             <div className="pt-5">
               <p className="px-2.5 pb-1.5 text-[10px] font-semibold tracking-wider text-muted-foreground/80 uppercase">
                 Atalhos de Plantão
               </p>
               <div className="space-y-1">
+                {onOpenAiAssistant && (
+                  <button
+                    type="button"
+                    onClick={onOpenAiAssistant}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                      <Sparkles className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="truncate">Assistente Clínico IA</span>
+                  </button>
+                )}
                 {onOpenQuickGuide && (
                   <button
                     type="button"

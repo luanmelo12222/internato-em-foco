@@ -1,14 +1,29 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  FULL_CATALOG_PROTOCOLS,
+  CATALOG_SHARDS,
   IOT_DRUGS,
   MEDICAL_ABBREVIATIONS,
   QUICK_GUIDES,
   VASOACTIVE_DRUGS,
 } from "@/data/catalog";
-import { AREAS } from "@/types/clinical";
+import { AREAS, type Protocol } from "@/types/clinical";
 
-describe("Catálogo clínico completo dos 8 PDFs", () => {
+function loadAllCatalogShardsFromPublic(): Protocol[] {
+  const publicDir = path.resolve(process.cwd(), "public");
+  const all: Protocol[] = [];
+  for (const rel of CATALOG_SHARDS) {
+    const filePath = path.join(publicDir, rel.replace(/^\//, ""));
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as Protocol[];
+    all.push(...parsed);
+  }
+  return all;
+}
+
+describe("Catálogo clínico completo dos 8 PDFs (static shards em public/data)", () => {
+  const FULL_CATALOG_PROTOCOLS = loadAllCatalogShardsFromPublic();
+
   it("contém todos os protocolos esperados de cada um dos 8 PDFs e cobre as 7 grandes áreas", () => {
     expect(FULL_CATALOG_PROTOCOLS.length).toBeGreaterThanOrEqual(840);
 

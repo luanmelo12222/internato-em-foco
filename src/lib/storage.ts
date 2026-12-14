@@ -13,6 +13,8 @@ const KEYS = {
   recentProtocols: "internato_bolso_v1_recent_protocols",
   protocolNotes: "internato_bolso_v1_protocol_notes",
   iosInstallDismissed: "internato_bolso_v1_ios_install_dismissed",
+  geminiApiKey: "internato_bolso_v1_gemini_api_key",
+  aiMode: "internato_bolso_v1_ai_mode",
 } as const;
 
 function hasStorage(): boolean {
@@ -130,6 +132,42 @@ export function setIosInstallDismissed(): void {
   if (!hasStorage()) return;
   try {
     window.localStorage.setItem(KEYS.iosInstallDismissed, "1");
+  } catch {
+    // Ignora falha em navegação privada
+  }
+}
+
+export type AiEngineMode = "auto" | "local";
+
+export function getStoredGeminiApiKey(): string {
+  if (!hasStorage()) return "";
+  return (window.localStorage.getItem(KEYS.geminiApiKey) ?? "").trim();
+}
+
+export function setStoredGeminiApiKey(key: string): void {
+  if (!hasStorage()) return;
+  try {
+    const trimmed = key.trim();
+    if (!trimmed) {
+      window.localStorage.removeItem(KEYS.geminiApiKey);
+    } else {
+      window.localStorage.setItem(KEYS.geminiApiKey, trimmed);
+    }
+  } catch {
+    // Ignora falha em navegação privada
+  }
+}
+
+export function getStoredAiMode(): AiEngineMode {
+  if (!hasStorage()) return "auto";
+  const v = window.localStorage.getItem(KEYS.aiMode);
+  return v === "local" ? "local" : "auto";
+}
+
+export function setStoredAiMode(mode: AiEngineMode): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.setItem(KEYS.aiMode, mode);
   } catch {
     // Ignora falha em navegação privada
   }

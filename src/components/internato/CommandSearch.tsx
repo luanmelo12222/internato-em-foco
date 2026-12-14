@@ -21,6 +21,7 @@ interface CommandSearchProps {
   onNavigateTab: (tab: NavTab) => void;
   onOpenQuickGuide: () => void;
   onOpenGlossary: () => void;
+  onOpenAiAssistant: () => void;
 }
 
 function normalize(text: string): string {
@@ -38,6 +39,7 @@ export function CommandSearch({
   onNavigateTab,
   onOpenQuickGuide,
   onOpenGlossary,
+  onOpenAiAssistant,
 }: CommandSearchProps) {
   const [query, setQuery] = useState("");
 
@@ -117,6 +119,17 @@ export function CommandSearch({
                 Atalhos Rápidos
               </p>
               <div className="grid grid-cols-2 gap-1.5 px-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOpenChange(false);
+                    onOpenAiAssistant();
+                  }}
+                  className="col-span-2 flex items-center gap-2.5 rounded-xl border border-primary/25 bg-primary/10 px-3 py-2.5 text-left text-xs font-bold text-primary transition-colors hover:bg-primary/15"
+                >
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="truncate">Perguntar ao Assistente Clínico IA (842 protocolos)</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

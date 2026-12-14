@@ -58,6 +58,7 @@ interface HomeTabProps {
   onOpenCommand: () => void;
   onOpenQuickGuide: () => void;
   onOpenGlossary: () => void;
+  onOpenAiAssistant: () => void;
   onClearRecents?: (() => void) | undefined;
 }
 
@@ -115,6 +116,7 @@ export function HomeTab({
   onOpenCommand,
   onOpenQuickGuide,
   onOpenGlossary,
+  onOpenAiAssistant,
   onClearRecents,
 }: HomeTabProps) {
   const [selectedSubarea, setSelectedSubarea] = useState<string>("todas");
@@ -520,11 +522,19 @@ export function HomeTab({
           <div className="no-scrollbar mt-4 flex max-w-full touch-pan-x gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
             <button
               type="button"
+              onClick={onOpenAiAssistant}
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-emerald-300/40 bg-emerald-400/25 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 hover:bg-emerald-400/35"
+            >
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-200" />
+              Assistente IA
+            </button>
+            <button
+              type="button"
               onClick={onOpenQuickGuide}
               className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-red-300/35 bg-red-500/25 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 hover:bg-red-500/35"
             >
               <Siren className="h-3.5 w-3.5 shrink-0 text-red-200" />
-              Drogas Vasoativas & IOT
+              DVA & IOT
             </button>
             <button
               type="button"
